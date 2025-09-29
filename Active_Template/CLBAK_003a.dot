@@ -1,0 +1,101 @@
+digraph "Raku regular expression literal match characters" {
+  rankdir=TB;
+  node [shape=plaintext, fontname="Courier New", fontsize=26 ];
+  nodesep=0.01         // very tight horizontal spacing
+  ranksep=-1.5           //tight vertical spacing between lines
+  clusterrank=local
+node [
+  shape=plaintext,
+  fontname="Courier New",
+  fontweight=bold,
+  fontsize=26,
+  margin=0,
+  width=0,
+  height=0,
+  fixedsize=false
+];
+  // Line 1
+  subgraph cluster_line1 {
+    style=invis
+    char026 [label=<<B>a</B>>];
+    char027 [label=<<B>b</B>>];
+    char028 [label=<<B>c</B>>];
+    char029 [label=<<B>d</B>>];
+    char030 [label=<<B>e</B>>];
+    char031 [label=<<B>f</B>>];
+    char032 [label=<<B>g</B>>];
+    char033 [label=<<B>h</B>>];
+    char034 [label=<<B>i</B>>];
+    char035 [label=<<B>j</B>>];
+    char036 [label=<<B>k</B>>];
+    char037 [label=<<B>l</B>>];
+    char038 [label=<<B>m</B>>];
+    char039 [label=<<B>n</B>>];
+    char040 [label=<<B>o</B>>];
+    char041 [label=<<B>p</B>>];
+    char042 [label=<<B>q</B>>];
+    char043 [label=<<B>r</B>>];
+    char044 [label=<<B>s</B>>];
+    char045 [label=<<B>t</B>>];
+    char046 [label=<<B>u</B>>];
+    char047 [label=<<B>v</B>>];
+    char048 [label=<<B>w</B>>];
+    char049 [label=<<B>x</B>>];
+    char050 [label=<<B>y</B>>];
+    char051 [label=<<B>z</B>>];
+  }
+
+  subgraph cluster_line2 {
+    style=invis
+    char052 [label=<<B>0</B>>];
+    char053 [label=<<B>1</B>>];
+    char054 [label=<<B>2</B>>];
+    char055 [label=<<B>3</B>>];
+    char056 [label=<<B>4</B>>];
+    char057 [label=<<B>5</B>>];
+    char058 [label=<<B>6</B>>];
+    char059 [label=<<B>7</B>>];
+    char060 [label=<<B>8</B>>];
+    char061 [label=<<B>9</B>>];
+  }
+
+  subgraph cluster_line3 {
+    style=invis
+    aluc000 [label=<<B>A</B>>];
+    aluc001 [label=<<B>B</B>>];
+    aluc002 [label=<<B>C</B>>];
+    aluc003 [label=<<B>D</B>>];
+    aluc004 [label=<<B>E</B>>];
+    aluc005 [label=<<B>F</B>>];
+    aluc006 [label=<<B>G</B>>];
+    aluc007 [label=<<B>H</B>>];
+    aluc008 [label=<<B>I</B>>];
+    aluc009 [label=<<B>J</B>>];
+    aluc010 [label=<<B>K</B>>];
+    aluc011 [label=<<B>L</B>>];
+    aluc012 [label=<<B>M</B>>];
+    aluc013 [label=<<B>N</B>>];
+    aluc014 [label=<<B>O</B>>];
+    aluc015 [label=<<B>P</B>>];
+    aluc016 [label=<<B>Q</B>>];
+    aluc017 [label=<<B>R</B>>];
+    aluc018 [label=<<B>S</B>>];
+    char000 [label=<<B>T</B>>];
+    aluc020 [label=<<B>U</B>>];
+    aluc021 [label=<<B>V</B>>];
+    aluc022 [label=<<B>W</B>>];
+    aluc023 [label=<<B>X</B>>];
+    aluc024 [label=<<B>Y</B>>];
+    aluc025 [label=<<B>Z</B>>];
+  }
+
+  subgraph cluster_line4 {
+    style=invis
+    u_score [label=<<B>_</B>>];
+  }
+
+  char034 -> char052 [color="white"]
+  char052 -> aluc008 [color="white"]
+  aluc012 -> u_score [color="white"]
+
+}

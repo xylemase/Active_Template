@@ -1,0 +1,617 @@
+#lang scribble/manual
+
+@(require scribble/text
+  racket
+  racket/format
+  racket/date
+  (for-label racket)
+  scribble/core
+  web-server/templates
+  scribble/html-properties 
+  scribble/latex-properties
+  (only-in scribble/core style)
+  (only-in scribble/html-properties attributes)
+  (only-in html make-div)
+
+ 
+)
+
+@(define new-window-style
+   (style #f (list (attributes '((target . "_blank"))))))
+
+@(define currentDate (date->string (current-date) #t))
+@(define version_string (string-join (list "0.1   (edition: " currentDate ")")))
+  
+@title["Contract Language Verification and Validation using Raku/Perl 6 Grammars" #:version @version_string]
+@author{Marty Gipson}
+
+@bold{BLUF}
+Standard contract language needs to be subject to the control of an
+authoritative process.
+
+@itemlist[#:style 'compact
+    @item{@bold{Who:}   Any authority responsible for maintaining or approving
+      contracts.}
+    @item{@bold{What:}  Should use the active-template process described here to vet contracts
+       and contract templates.}
+    @item{@bold{When:}  Upon changes to the contract language and at intervals of review, and
+       especially applied to the product of expert systems (LLM's such as
+       NIPRGPT)}
+    @item{@bold{Where:} This capability and the stored contract language templates should, most
+       likely reside on a data lake or in a database.}
+   
+    @item{@bold{How:}   With change control enabled.}
+]
+
+@;local-table-of-contents[#:style 'immediate-only]{}
+@table-of-contents{}
+@require[scriblib/footnote]
+@section[#:tag "Introduction"]{Introduction}
+A contract is an authoritative document that needs to be constructed with care,
+attention to detail, and recognition of what has served as appropriate language
+in the past. Failure to do so is likely to increase costs, or otherwise put the
+government at a disadvantage. A contract, itself an authoritative document,
+needs also to be subject to the control of an authoritative process.
+
+The format, structure, terminology and phrasing of a contract is necessarily
+variable for placement of required clauses, dates, entity names, acronyms
+(whether expanded or not), alternative phrasing choices, and so on. Yet, to
+maintain the desired legal effect, the language must remain tightly controlled.
+
+A computer language called Raku/Perl6 can search for particular language
+or formats, yet ignore specifics that necessarily vary from instance to
+instance.
+
+The Raku programming language contains two constructs oriented to the ends of
+verifying language:
+@itemlist[#:style 'compact
+    @item{regular expressions@linebreak{}
+          and}
+    @item{formal grammars}    
+]
+
+The regular expression is the simpler of the two. It uses a mixture of literal
+and generalized matching characters, along with alternation, or conditional
+use of possible sub-elements, to form robust matching expressions. It also
+allows arbitrary in-line code execution to inform the outcome of a match.
+
+The formal grammar is more complex. It builds on the already robust matching
+that a regular expression does, and allows the aggregation of several regular
+expression-like constructs. It also allows arbitrary in-line code execution to
+inform the outcome of a match, doing so either in-line, or with the use of a
+code construct known as "actions".
+
+A formal grammar could operate on a set of sample documents as a test of the
+test. The test documents would be human-readable examples (or counter-examples)
+of properly written contract language. 
+
+One or more grammars is embedded into working computer code. These form a
+template that can be applied to both test files and to actual documents.
+Responses to the comparison of an actual document to the template
+form the activity. The working term I use for this is an "active template".
+An active template would be applicable to many kinds of documents, but because
+of the tightly controlled language of contracts it is especially applicable to
+them. This would also be applicable to any templates for them.
+
+I give examples, code included, using contract language available in several
+presentations from the Delta 12 Contract Language Working Group's Sharepoint.
+
+In actual usage, contract language regular expressions or grammars could be
+stored in a database, or data lake, with their test documents. If authority
+to operate (ATO) can be obtained for the data lake system, for the Raku
+language, then the test of a contract could be automated on that system.
+
+Illustrating the benefit of automating this kind of test is part of the an
+argument, implicit in this prototype, to obtain ATO.
+
+@section[#:tag "Regular Expressions"]{Regular Expressions}
+
+@italic{Regular expressions} are "regular", not in the sense that they are
+ordinary, plain, or unadorned, but in that they @bold{regulate}.
+
+The thing that they regulate is text, or anything that can be expressed as text,
+such as gene sequences, IP addresses, MAC addresses, or even binary code.
+
+Regular expression is a feature originated in Perl 5, but adopted and found now
+in many programming languages.
+
+At present, there are two broad types of regular expressions:
+@itemlist[#:style 'compact
+    @item{Raku regular expressions, which are only implemented in Raku/Perl6,@linebreak{}and}
+    @item{perl-compliant regular expressions (PCRE). These are implemented
+        in various programming languages, and a text editor:
+        @itemlist[#:style 'compact
+            @item{Perl 5 (which originated them)}
+            @item{Ruby}
+            @item{Python}
+            @item{Java}
+            @item{JavaScript}
+            @item{Vim, a text editor}
+            @item{VSCode, a text editot, when operating with Vim bindings}
+            @item{Others}
+        ]
+    }
+]
+The two broad types, PCRE, and Raku, are similar, but different and
+incompatible. We will use Raku regular expressions because they are:
+@itemlist[#:style 'compact
+    @item{Better suited to complex tasks, such as finding overlapping
+        patterns, than PCRE.}
+    @item{Compatible with Raku grammars.}
+    @item{Generally easier to read and maintain than PCRE.}
+
+]
+
+My goal is to give you just enough awareness of regular expressions to
+understand the concepts involved in building a Raku grammar, and applying
+that grammar to a set of contract language required statements.
+
+@subsection[#:tag "\
+Some Basics About Regular Expressions\
+"]{Some Basics About Regular Expressions}
+
+The regulation provided by regular expressions can take the form of ensuring a
+precise character-for-character match. And, this is a reasonable mental image
+to start with. But, this is actually not very useful in the long run. Such an
+operation can be done with a much simpler string comparison.
+
+The stength of a regular expression or grammar comes from allowing variation
+in the text between precisely matched key terms and phrases, and within an
+overall structure. 
+
+You form a regular expression by mixing of specific literal, and
+generalized tokens. Each alphabetic character from American English is
+a literal-match token. Beyond that, however, characters are usually special,
+meaning something other than its traditionally accepted meaning.
+Particular non-alphabetic characters or sequences that include them translate to
+generalized meaning, such as "only at the beginning of a line", or "not before
+a particular literal sequence of characters".
+
+There are also @italic{adverbs} which are a particular string after a colon.
+These can declare a change of general starting assumptions, such as @italic{
+case-insensitivity}, that characters after this adverb will match either their
+upper-case or lower-case instance matched after the adverb
+
+For example, unless quoted or escaped, whitespace: a literal space,
+tab, or line end, is @bold{not significant} in writing a regular expressions.
+Punctuation marks are significant, but likely @bold{do not} mean what they do in
+English text. 
+
+@subsection[#:tag "\
+An Example of Contract Language in a Regular Expression\
+"]{An Example of Contract Language in a Regular Expression}
+
+Here, from the the Space Delta 12's SharePoint directory: @italic{@hyperlink[#:style new-window-style "\
+https://usaf.dps.mil/:f:/r/teams/SpaceDelta1212/Shared%20Documents/6.2%20Standard%20Contract%20Language?csf=1&web=1&e=fxMlYk
+"]{Documents/6.2 Standard Contract Language}}, within that, from the document @italic{@hyperlink[#:style new-window-style "\
+https://usaf.dps.mil/:w:/r/teams/SpaceDelta1212/Shared%20Documents/6.2%20Standard%20Contract%20Language/Contract%20Language%20FAQs.docx?d=w3281e4f66e7547fd83cc620bc505ee13&csf=1&web=1&e=7Ppue8
+"]{Contract Language FAQs}}, is an example of a contract language template phrase.
+This is the sole example of contract language in that document:
+
+@smaller{
+'The contractor shall grant noncommercial rights "[unlimited, government
+purpose, restricted, limited, SNLR, SBIR (Program will choose one of the data
+rights list in this bracket)] to all test related artifacts to
+the government who can use, modify, reproduce, release, or disclose technical
+data or computer software in whole or in part, in any manner, and for
+government test purposes, and to have or authorize others to do so IAW
+[DFARS 252.227]'}
+
+Here, in the context of a Raku sandbox, is the contract language phrase from
+above, converted into a regular expression:
+
+@verbatim{
+[0] > my $contract_pattern_001 = (/'The contractor shall grant noncommercial ' 
+ 'rights ' [unlimited|government\s+purpose|restricted|limited|SNLR|SBIR] 
+ ' to all test' <[\s_-]>+ 'related artifacts to the government who can use, ' 
+ 'modify, reproduce, release, or disclose technical data or computer software ' 
+ 'in whole or in part, in any manner, and for government test purposes, and to ' 
+ 'have or authorize others to do so IAW [DFARS 252.227]'/);
+ }
+
+You can just accept my statement that this is a conversion to a
+regular expression, and move past the details.
+
+However, if you want or need to fully understand, several things to know about
+the conversion:
+@itemlist[#:style 'compact
+    @item{The Raku sandbox, also known as a @bold{r}ead, @bold{e}valuate,
+        @bold{p}rint @bold{l}oop, or just REPL, provides a numbered prompt:
+        "@code{[0] >}". The REPL is available by just typing the name of the
+        language on the terminal command line. It's a great environment for
+        testing Raku/Perl6 code}
+    @item{So to not to require retyping the phrase/regular expression, it's placed into a
+        meaningfully named variable @code{$contract_pattern_001}. This variable
+        is introduced as a "my" variable (allows co-existence with another
+        variable of the same name), and is assigned by a single equals
+        sign ("@code{=}"): @code{my $contract_pattern_001 = }}
+    @item{The actual regular expression is contained between a pair of forward
+        slashes ("@code{//}")}
+    @item{In accordance with the fact that to be meaningful, regular expression
+        whitespace must be quoted or escaped, note that the regular expression
+        consists of a series of single-quoted phrases. Quoting does not affect 
+        the literal matching of the alphabetic letters, and allows the 
+        interposition of spaces.}
+    @item{The list that, in the FAQ text, is square bracketed, double quoted, comma delimited,
+        and accompanied by a note to the reader ... :
+        @itemlist[#:style 'compact
+            @item{"[unlimited, government purpose, restricted, limited, SNLR,
+                SBIR (Program will choose one of the data rights list in this
+                bracket)]"}]}
+                         
+    @item{... is converted to a sub-expression that @italic{alternates} on the
+        different possibilities of what the user may enter:
+        @itemlist[#:style 'compact
+            @item{@verbatim{[unlimited|government\s+purpose|restricted@"|"limited@"|"SNLR@"|"SBIR]}}
+            @item{Although we wrap the alternatives in a pair of square
+                brackets, just as in the FAQ text, there is a difference in the
+                function of square brackets between the FAQ, and the Raku code
+                that embodies them.
+
+                In the FAQ, and in templates, the
+                square brackets are a typographical convention to denote user
+                choice among the elements in the brackets.
+
+                @margin-note{In Raku regular expressions, parentheses ("()")
+                     denote a @italic{capturing} group, which briefly stores
+                     whatever was matched, so it can be acted on after the
+                     match. Square brackets ("[]") denote a
+                     @italic{non-capturing} group. Follow this link to see more
+                     about @italic{@hyperlink[#:style new-window-style "\
+https://docs.raku.org/language/regexes#Capturing\
+"]{Capturing}}.      Follow this link to see more about @italic{@hyperlink[#:style new-window-style "\
+https://docs.raku.org/language/regexes#Non-capturing_grouping\
+"]{Non-capturing grouping}}.
+                              }
+
+                     In the code snippet, they represent a grouping of
+                     alternatives for matching during a parse.}
+                
+                
+            @item{I omit the note, because the regular expression automatically verifies what
+                the note directed the user to do.}
+
+            @item{I introduce a character class for whitespace: @verbatim|{\s}|
+                It has a quantifier, a plus sign that denotes at least one, and
+                possibly any quantity of whitespace: @verbatim|{\s+}|
+                Quantifying whitespace as "at least one, possibly many" allows
+                there to be a linebreak or more than one space.}                           
+
+
+
+                              ]}]
+
+Here is an example of actually running a candidate phrase past the regular
+expression. The regular expression is now contained in the variable named
+@code{$contract_pattern_001}.
+
+@verbatim{
+[1] > say so 'The contractor shall grant noncommercial rights unlimited to '
+~ 'all test related artifacts to the government who can use, modify, '
+~ 'reproduce, release, or disclose technical data or computer software in '
+~ 'whole or in part, in any manner, and for government test purposes, and '
+~ 'to have or authorize others to do so IAW [DFARS 252.227]'
+~~ $contract_pattern_001;
+True
+}
+
+The "@code{True}" at the end is very significant, as it confirms that the text
+conforms to the regular expression. 
+
+@section[#:tag "Grammars"]{Grammars}
+
+@margin-note{The term "regex" is obviously a shortening of the longer term
+    "regular expression". In the Perl 5, or PCRE world, they could be used
+    interchangeably. But in the context of Raku/Perl 6, the two terms have
+    diverged slightly. The term "regular expression" is used for the non-grammar
+    matching device, and regex is one class of the three grammar matching
+    elements.}
+Grammars are an extension of the concept of a regular expression.
+
+With a grammar, marshall numerous regular expressions to work on a
+document. For grammars, the expressions are one of three types, named with the
+keywords:
+
+@itemlist[#:style 'compact
+    @item{token}
+    @item{regex}
+    @item{rule}
+]
+
+Each of these type of expressions starts a pattern match but each has it's own
+set of initial assumptions regarding:
+
+@itemlist[#:style 'compact
+    @item{whitespace}
+    @item{backtracking}
+    @item{anchoring}
+]
+
+A @bold{@italic{token}} assumes @bold{@italic{no} backtracking},
+@bold{whitespace @italic{in}significant}, and the expression is anchored to
+begin and end matching per anchors given in the expression.
+
+Because of no
+backtracking (which adds time), tokens are fastest to arrive at the answer of
+whether the expression fails to match. Tokens are often the most likely used
+expressions in a grammar.
+
+A @bold{@italic{regex}} assumes @bold{@italic{backtracking}},
+@bold{whitespace @italic{significant}}, and the expression is anchored to
+begin and end matching per anchors given in the expression.
+
+Because of backtracking, regexes are the most versatile way to allow several
+different ways of matching in one exprission.
+
+A @bold{@italic{rule}} assumes @bold{@italic{backtracking}},
+@bold{whitespace @italic{in}significant}, and the expression is anchored to
+the current start point to the end, or, at top-level usage it assumes anchoring
+at each end, meaning it tries to match the entire string.
+
+All three types can be made to deviate from their initial assumptions via
+the use of @bold{@italic{adverbs}} as described for regular expressions. 
+
+@subsection[#:tag "
+An Example of Contract Language in a Grammar
+"]{An Example of Contract Language in a Grammar}
+
+@index[ (list "OTTI" "(operational test & training infrastructure)") ]
+@index[ (list "operational test & training infrastructure" "(OTTI)") ]
+Here, from the Space Delta 12's SharePoint directory:
+@italic{@hyperlink[#:style new-window-style "\
+https://usaf.dps.mil/teams/SpaceDelta1212/Shared%20Documents/Forms/AllItems.aspx?csf=1&web=1&e=fxMlYk&CID=752984c8%2D1fed%2D4964%2Da261%2D1fd702ed4784&FolderCTID=0x01200068FB053FCE1CE64B8B3B2068214A9170&id=%2Fteams%2FSpaceDelta1212%2FShared%20Documents%2F6%2E2%20Standard%20Contract%20Language&viewid=3d842a8e%2Dcb3c%2D41fa%2Db24c%2Da67fa47c9539\
+"]{Documents/6.2 Standard Contract Language}},
+within that, from the PowerPoint slide deck named for the Standard Contract Language Working Group: @italic{@hyperlink[#:style new-window-style "\
+https://usaf.dps.mil/:p:/r/teams/SpaceDelta1212/Shared%20Documents/6.2%20Standard%20Contract%20Language/SCLWG%20-%209%20Aug%2023%20SIF.pptx?d=wf4f45312f8504bd3ad22bfee5463c2e5&csf=1&web=1&e=emvxwh\
+"]{SCLWG - 9 Aug 23 SIF.pptx}} are four examples of @italic{shall statements} in operational test & training infrastructure (OTTI) contract language phrasing, regarding:
+
+@itemlist[
+          
+@item{network access:
+
+@smaller{"The contractor shall grant government and associated support contractors access
+to networks, test software, simulation tools, and engineering models utilized
+in the test program upon contract initiation and throughout the system
+lifecycle."}}
+
+@item{planning:
+
+@smaller{"The contractor shall assemble, integrate, and test software and hardware, prior
+to installation."}}
+
+@item{SMEs:
+
+@smaller{"The contractor shall provide SME support to all Joint Reliability and
+Maintainability Evaluation Team (JRMET) activities, as requested by the
+government."}}
+
+@item{data rights:
+
+@smaller{'The contractor shall employ M&S capabilities for the development, test,
+verification, and validation of the item under test and provide
+"unlimited/government purpose" rights for all M&S capabilities developed
+for this purpose.'}}
+]
+
+These four statements range in complexity from simplest to moderately more
+complex, and form a ladder for staged explanation of how to convert them to
+grammar components.
+
+I need to choose one of the three types of components: token, regex, or rule.
+Since I don't want this script to be too slow, I choose token, which fails fast.
+
+The first statement, on network access, is repeated here for reference,
+
+@smaller{("The contractor shall grant government and associated support contractors access
+to networks, test software, simulation tools, and engineering models utilized
+in the test program upon contract initiation and throughout the system
+lifecycle.")}
+
+This statement doesn't have any internal list of alternatives, as the one from
+Contract Language FAQs had.
+
+From a grammar point of view, it's formed mostly by a chain of literal American
+English alphabetic characters. Remember that these are directly matchable by
+their exact regular expression counterpart. There are a
+few exceptions, one is the ending period, and the rest are commas. Commas and
+periods need to be quoted or escaped in the token, to allow them to match the
+character that they are. Escaping, in these cases, can be done either by quoting
+with single quotes, or by preceding the character with a backslash:
+
+@verbatim{
+...
+',' ... ',' ... ',' ...
+... \.
+...
+
+}
+
+I said earlier that backslash-s-plus ("@code{\s+}") is appropriate for matching
+a space, or more than one space, or a linebreak. I'll use that sequence to match
+interword spaces, since the words may occur on either side of one space, more
+than one space, or even a linebreak:
+
+@verbatim|{
+... grant \s+ government \s+ and \s+ associated \s+ support \s+ contractors ...
+}|
+
+Note that each of the shall statements begins with the same phrase:
+
+@smaller{"The contractor shall "}
+
+The word "shall" is important in a contract, and should never be replaced by
+similar-meaning words, such as "must", "should", "will" or others. For this
+reason, and because it's used throughout the corpus of statements, I'll abstract
+this phrase out, into its own token:
+
+@verbatim|{
+token contractor-shall {
+    The \s+ contractor \s+ shall \s+
+}
+}|
+
+This defines it in its own token, @code{<contractor-shall>} the critical terms.
+
+Here is what we have, so far:
+
+@verbatim|{
+    token network-access {
+        <contractor-shall> grant \s+ government \s+ and \s+ associated \s+
+        support \s+ contractors \s+ access \s+ to \s+ networks ',' \s+ test \s+
+        software ',' \s+ simulation \s+ tools ',' \s+ and \s+ engineering \s+
+        models \s+ utilized \s+ in \s+ the \s+ test \s+ program \s+ upon \s+
+        contract \s+ initiation \s+ and \s+ throughout \s+ the
+        \s+ system \s+ lifecycle \.
+    }
+}|
+
+This is almost done, but we have some environmental details to address.
+
+The text that we'll be comparing will coexist with other paragraphs, so
+they may be separated by one or more blank lines. To accomodate the possibility
+of none, one, or several blank lines before the paragraph, I add the symbol
+sequence @code{\n*} before the lines start. The sequence backslash-n
+("@code{\n}") is a line-end, and @code{*} is a quantifier denoting
+none, one, or several of whatever symbol preceded it:
+
+@verbatim|{
+    token network-access {
+        \n*
+        <contractor-shall> grant \s+ government \s+ and \s+
+        associated \s+ support \s+ contractors \s+ access \s+ to \s+ networks
+        ',' \s+ test \s+ software ',' \s+ simulation \s+ tools ',' \s+ and \s+
+        engineering \s+ models \s+ utilized \s+ in \s+ the \s+ test \s+ program
+        \s+ upon \s+ contract \s+ initiation \s+ and \s+ throughout \s+ the
+        \s+ system \s+ lifecycle \.
+    }
+}|
+
+Also, in building out the specific contract language tokens, I rely heavily on
+the @code{Grammar::Trace} module to confirm that it is finding and processing
+text related to each of contract-language-specific tokens. But, Grammar::Trace
+only shows the first line, or less, of each match, and does not display the
+whole.
+
+To force display of the whole match, we can use in-line code. Procedural
+code (as opposed to grammar code) can be inserted between a pair of curly 
+brackets ("@code{{}}"). Within these, the keyword @code{say} prints to the
+screen, and a pre-defined variable dollar-cent ("@code{$¢}") holds the matched
+value. The cent character ("@code{¢}") is difficult to type from a standard
+keyboard. This difficulty is the reason that I store the expression that
+contains it right in the code. I only want this expression to work while
+debugging, so it normally is commented, that is, it has a pound, or hash sign
+("@literal{#}") at the start, or leftward end, of the line.
+
+@margin-note{In MS-DOS, MS-CMD, or MS-PowerShell sessions, Unicode
+  characters such as ("@code{「}") and ("@code{」}") will show as printable
+  sequences of ASCII and upper_ASCII characters. "@code{「}" will show as:
+  "@code{πÇî}", and "@code{」}" will show as "@code{πÇì}"
+
+  It's a known shortcoming of the Microsoft terminal windows that they do not
+  support Unicode. There seems to be no way to set them to do so.
+
+  In a Linux or Unix terminal session, characters such as ("@code{「}") and
+  ("@code{」}") appear as intended.}
+
+To delimit this output from surrounding text output, I use special brackets.
+These look like an
+upper-left corner ("@code{「}"), and a lower right corner ("@code{」}"). Since
+these are not players in Raku's literal match character repertoire, they each
+need to be quoted between a pair of single quotes ("@literal{ ' ' }").
+I also use a concatenation operator, a single tilde ("@code{~}"), to chain
+everything together:
+
+@racketfont{
+#{say '「' ~ $¢ ~ '」';}
+}
+
+This completes the overall pattern for a contract-language-specific token:
+
+@verbatim|{
+    token network-access {
+        \n*
+        <contractor-shall> grant \s+ government \s+ and \s+
+        associated \s+ support \s+ contractors \s+ access \s+ to \s+ networks
+        ',' \s+ test \s+ software ',' \s+ simulation \s+ tools ',' \s+ and \s+
+        engineering \s+ models \s+ utilized \s+ in \s+ the \s+ test \s+ program
+        \s+ upon \s+ contract \s+ initiation \s+ and \s+ throughout \s+ the
+        \s+ system \s+ lifecycle \.
+
+        #{say '「' ~ $¢ ~ '」';}
+    }
+}|
+
+The tokens on @bold{@code{<planning>}}, @bold{@code{<sme-support>}} and @bold{
+@code{<data-rights>}} all follow the same pattern as @code{network-access}, with
+the addition of two more :w
+subordinate tokens that are useful:
+
+@itemlist[#:style 'compact
+    @item{@bold{@code{<binom-and>}} for "binomial and" is useable wherever pairs
+        of nouns, like "software" and "hardware", occur together so often that
+        the "and" between them is often, but not necessarily, summarized to an
+        ampersand ("@code{&}"). It's deifined like this:
+        @verbatim{
+    token binom-and {
+        |and
+        |'&' 
+    }
+        }
+        
+                  
+          }
+    @item{@bold{@code{<m-and-s>}} for any of "modeling and simulation", or
+        "modeling and simulation (M&S)", "mod & sim", or "M&S". It's defined
+        like this:
+        @verbatim{
+    token m-and-s {
+        :i M[od[eling]?]? \s* ['&'|and] \s* S[im[ulation]?]? :!i [\s '(M&S)']?
+    }
+            
+          }}
+]
+    
+@subsection[#:tag "
+Interactive Code Exposition of the Grammar\
+"]{Interactive Code Exposition of the Grammar}
+
+The following numbered lines represent the entire program, or active template
+for our toy contract language checker.
+
+You can mouse over the numbered lines from the right-hand margin and see
+tooltips that explain them. Moving leftward toward a given section, paragraph,
+or line will highlight that section, or line and give increasingly detailed
+notes on each. 
+
+Much of what I detail in the tooltips is mentioned in the body of this
+documentation. An actively responding code sample like this is intended
+to focus the explanations into tight apposition with the code text it explains. 
+
+As practical notes,
+@itemlist[#:style 'compact
+    @item{To peruse the code with tooltips, a corded mouse may cause the cursor
+      to rebound or wander due to residual springiness it its wire. This is a
+      good place to use your fingers on a trackpad, if your computer has one.}
+    @item{If you mouse over the code, and see a gray highlight, but no tooltip,
+      that's because the browser is not selected. Just click on the document in
+      the browser, and the tooltips will start to appear with the gray
+      highlights.}
+    @item{Generally, you should mouse over inter-text space to see the highlight
+      and associated tooltip. But, some of the more arcane text symbols are also
+      tool-tipped as well. When there are repeated instances of a tool-tipped
+      text, the first one, usually highest in the code exposition, is the only
+      one tool-tipped.}
+]
+
+<!-- Replace with active template language -->
+
+@subsection[#:tag "
+Interactive Code Exposition of the Sample Contract Language File\
+"]{Interactive Code Exposition of the Sample Contract Language}
+
+<!-- Replace with sample contract language -->
+
+@section[#:tag "Workflow"]{Workflow}
+
+
+@index-section{}

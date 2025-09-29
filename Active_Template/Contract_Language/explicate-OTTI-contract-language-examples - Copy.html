@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>OTTI Contract Language Examples Explanation via SVG</title>
+</head>
+<body>
+ 
+<svg width="1000" height="700"
+     viewBox="0 0 1000 700"
+     xmlns="http://www.w3.org/2000/svg">
+ 
+  <style>
+    /* Hover blocks are initially transparent */
+    .hover-block {
+      fill: transparent;
+      transition: fill 0.2s;
+    }
+    /* On hover, slightly gray the region */
+    .hover-block:hover {
+      fill: #e0e0e0;
+    }
+    text {
+      font-family: monospace;
+      font-size: 14px;
+    }
+  </style>
+ 
+  <g id="entireFile">
+    <rect class="hover-block"
+          x="5" y="5"
+          width="825" height="685">
+      <title>Lines 1-33 constitute the contract language test library we use with the
+active template in this prototype.
+      
+The test library consists simply of paragraphs sampling variations that should
+be permitted by the active template.
+
+For this prototype, I just chain instances of language together, separated by 
+blank lines. In actual use, we could use headers, or some other visual device
+to separate different tokens.
+
+But, for this prototype, I don't make such effort, as it would require tokens 
+to account for the headers.</title>
+    </rect>
+ 
+  <!--
+    1) Top-level group representing the entire function definition
+       - The rectangle extends ~570px to the right (x=5, width=570)
+       - Enough to show an obvious region to the right of the text
+  -->
+  <g id="networkAccessGroup">
+    <rect class="hover-block"
+          x="5" y="5"
+          width="775" height="86">
+      <title>Lines 1-4 are the "grouping" of paragraphs that deal with network 
+access. Grouping is in irony quotes here, because it's a "grouping" of just one
+paragraph.
+
+Since there is no variation permissible from this language, other than spaces
+between words, there is only one paragraph needed in this positive example.</title>
+    </rect>
+  <g id="networkAccess_01_of_01">
+    <rect class="hover-block"
+          x="5" y="5"
+          width="750" height="86">
+      <title>Because we don't allow variation, there is only this one test
+paragraph within the grouping.
+
+Overall, this is paragraph 1 of 8 total.</title>
+    </rect>
+  <!--
+    2) Nested group highlighting the 'if' statement
+       - This rectangle is slightly shorter in height (covers y=35..85)
+       - Extends similarly far to the right (width=500 instead of 570)
+  -->
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="110"
+          width="775" height="100">
+      <title>This is the grouping of language variations that tests the presence and propriety
+of an "planning" clause in the contract. I've included two variations, to
+account for written out "a", "n", "d" for "and", and for the alternative
+ampersand ("&") in the language.</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="110"
+          width="750" height="40">
+      <title>This instance of the "planning" statement contains, between the terms "software"
+and "hardware", the word "and" spelled out.
+
+This is paragraph 2 of 8.</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="170"
+          width="750" height="40">
+      <title>This instance of the "planning" statement contains, between the terms "software"
+and "hardware", the abbreviation of "and" as an ampersand ("&").
+
+This is paragraph 3 of 8.</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="230"
+          width="775" height="60">
+      <title>Lines 12-14 test the presence and propriety of an "sme-support" clause in the
+contract language. 
+
+I probably should have included a separate version with a lowercase "SME", 
+since that is permitted by the token.
+
+I probably should have also built more flexibility into the the token, to allow
+for variations on the name "Joint Reliability and Maintainability Evaluation
+Team" as it could be spelled out, abbreviated, or a combination of the two.
+      
+Each of these "I probably should have ..." statements can be addressed fairly
+easily.
+
+The first statement requires only a change to the contract language test 
+library, to add "The contractor shall provide sme support ..." (the only 
+difference from the existing paragraph is the lower-case "sme"). 
+
+The second statement can be addressed by adding alternative parsing to the
+token, either directly within the token, or in a reference to a new token, that
+says, in effect, either "Joint Reliability and Maintainability Evaluation Team"
+or "JRMET", or both, as in "Joint Reliability and Maintainability Evaluation
+Team (JRMET)". A way this could be expressed in code is:
+
+`:i Joint \s+ Reliability \s+ &lt;conj-and&gt; \s+ Maintainability Evaluation Team :!i
+[\s '(JRMET)']? | JRMET`
+
+This is paragraph 4 of 8.</title>
+
+    </rect>
+  <!--
+    2) Nested group highlighting the 'contractual-element' token
+       - This rectangle is slightly shorter in height (covers y=35..85)
+       - Extends similarly far to the right (width=500 instead of 570)
+  -->
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="310"
+          width="800" height="360">
+      <title>Lines 16-33 comprise a section to test data-rights clauses. This is the token
+with the most possible variation, so, it has more test paragraphs than the
+others.
+
+There are several opportunities for variation within each sample paragraph.
+To avoid unnecessary proliferation of sample paragraphs, I test a few instances
+in each:
+
+    One is "unlimited" vs. "government".
+
+    Another is the choice of "and" or ampersand ("&") where it appears between
+    "verification" and "validation". The original example language containing
+    "verification" and "validation" comes with a comma between them, as is
+    included here. The placement of a comma in contract language can be
+    (famously) problematic if not correct, so we faithfully keep the comma.
+
+    The third, with the most possible variation, is represented by "modeling 
+    and simulation", and all its permutations.  </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="310"
+          width="775" height="60">
+      <title>Lines 16-18 test "modeling and simulation" as "M&S" in both instances where
+it occurs. They test "government" over "unlimited" purpose rights.
+
+This is paragraph 5 of 8.  </title>
+    </rect>
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="390"
+          width="775" height="80">
+      <title>Lines 20-23 test "modeling and simulation" as "mod & sim" in both instances where
+it occurs. They test "government" over "unlimited" purpose rights.
+
+This is paragraph 6 of 8.  </title>
+    </rect>
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="490"
+          width="775" height="80">
+      <title>Lines 25-28 test "mod and sim" as "m & s" in both instances where
+it occurs. They test "government" over "unlimited" purpose rights.
+
+This is paragraph 7 of 8.  </title>
+    </rect>
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="590"
+          width="775" height="80">
+      <title>Lines 30-33 test "modeling and simulation (M&S)" as well as just "M&S".
+They also test "unlimited" over "government" purpose rights.
+
+This is paragraph 8 of 8, the final paragraph in the sample file.  </title>
+    </rect>
+  </g>
+  
+    <!-- Code text lines -->
+ 
+  </g>
+  <text xml:space='preserve' x="20" y="0025">  1     The contractor shall grant government and associated support contractors access</text>
+  <text xml:space='preserve' x="20" y="0045">  2     to networks, test software, simulation tools, and engineering models utilized</text>
+  <text xml:space='preserve' x="20" y="0065">  3     in the test program upon contract initiation and throughout the system</text>
+  <text xml:space='preserve' x="20" y="0085">  4     lifecycle.</text>
+  <text xml:space='preserve' x="20" y="0105">  5     </text>
+  <text xml:space='preserve' x="20" y="0125">  6     The contractor shall assemble, integrate, and test software and hardware, prior</text>
+  <text xml:space='preserve' x="20" y="0145">  7     to installation.</text>
+  <text xml:space='preserve' x="20" y="0165">  8     </text>
+  <text xml:space='preserve' x="20" y="0185">  9     The contractor shall assemble, integrate, and test software & hardware, prior</text>
+  <text xml:space='preserve' x="20" y="0205"> 10     to installation.</text>
+  <text xml:space='preserve' x="20" y="0225"> 11     </text>
+  <text xml:space='preserve' x="20" y="0245"> 12     The contractor shall provide <tspan>SME<title>"SME" here could also be lowercase</title></tspan> support to all Joint Reliability and</text>
+  <text xml:space='preserve' x="20" y="0265"> 13     Maintainability Evaluation Team (JRMET) activities, as requested by the</text>
+  <text xml:space='preserve' x="20" y="0285"> 14     government.</text>
+  <text xml:space='preserve' x="20" y="0305"> 15     </text>
+  <text xml:space='preserve' x="20" y="0325"> 16     The contractor shall employ M&S capabilities for the development, test,</text>
+  <text xml:space='preserve' x="20" y="0345"> 17     verification, and validation of the item under test and provide government</text>
+  <text xml:space='preserve' x="20" y="0365"> 18     purpose rights for all M&S capabilities developed for this purpose.</text>
+  <text xml:space='preserve' x="20" y="0385"> 19     </text>
+  <text xml:space='preserve' x="20" y="0405"> 20     The contractor shall employ modeling and simulation capabilities for the</text>
+  <text xml:space='preserve' x="20" y="0425"> 21     development, test, verification, and validation of the item under test and</text>
+  <text xml:space='preserve' x="20" y="0445"> 22     provide government purpose rights for all mod & sim capabilities developed for</text>
+  <text xml:space='preserve' x="20" y="0465"> 23     this purpose.</text>
+  <text xml:space='preserve' x="20" y="0485"> 24     </text>
+  <text xml:space='preserve' x="20" y="0505"> 25     The contractor shall employ mod and sim capabilities for the development,</text>
+  <text xml:space='preserve' x="20" y="0525"> 26     test, verification, and validation of the item under test and provide </text>
+  <text xml:space='preserve' x="20" y="0545"> 27     government purpose rights for all m & s capabilities developed for this</text>
+  <text xml:space='preserve' x="20" y="0565"> 28     purpose.</text>
+  <text xml:space='preserve' x="20" y="0585"> 29     </text>
+  <text xml:space='preserve' x="20" y="0605"> 30     The contractor shall employ modeling and simulation (M&S) capabilities for the</text>
+  <text xml:space='preserve' x="20" y="0625"> 31     development, test, verification, & validation of the item under test and</text>
+  <text xml:space='preserve' x="20" y="0645"> 32     provide unlimited purpose rights for all M&S capabilities developed for</text>
+  <text xml:space='preserve' x="20" y="0665"> 33     this purpose.</text>
+                                                   
+                                                   
+</svg>                                             
+                                                   
+</body>                                            
+</html>

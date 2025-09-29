@@ -1,0 +1,109 @@
+.TextHighlightBrightGreen {
+  padding: 0.2em;
+  border: 1px solid #000000;
+  background-color: #09FF00;
+}
+.TextHighlightBrightYellow {
+  padding: 0.2em;
+  border: 1px solid #000000;
+  background-color: #FFFF00;
+
+}
+
+.TextHighlightLightGrey {
+  padding: 0.2em;
+  font-family: monospace;
+  border: 4px solid #FFFFFF;
+  background-color: #DDDDDD;
+
+}
+
+.TextHighlightLightBlue {
+  padding: 0.1em;
+  font-family: monospace;
+  /*border: 4px solid #FFFFFF;*/
+  background-color: #00EEFF;
+
+}
+
+.TextWhiteOnBlackBackground{
+  padding: 0.2em;
+  font-family: monospace;
+  line-height: 5.0;
+  font-size: 12px;
+  border: 16px solid #000000;
+  color: #FFFFFF;
+  background-color: #000000;
+
+}
+
+/* Setting style for a class imposed by Racket seems to be
+ * the best way so far to set the background color of the 
+ * code snippets to white on black. `SVerbatim` is the class
+ * name provided by Racket to its code snippets. This retains
+ * the font that I like. I don't know why, because the other
+ * setting has the same font-family settings. After some 
+ * experimentation with the other (.TextWhiteOnBlackBackground)
+ * I make it match this typeface by eschewing `"Lucida Console", 
+ * "Courier New"` and limiting "font-family" to
+ * only `monospace`. I also applied this to the 
+ * `.TextHighlightLightGrey` that I am using for code literals
+ * in the body text.*/
+.SVerbatim{
+  padding: 0.2em;
+  font-family: "Lucida Console", "Courier New", monospace;
+  line-height: 5.0;
+  font-size: 8px;
+  border: 16px solid #000000;
+  color: #FFFFFF;
+  background-color: #000000;
+
+}
+
+/*.stt{
+  padding: 0.2em;
+  font-family: "Lucida Console", "Courier New", monospace;
+  line-height: 5.0
+  border: 16px solid #000000;
+  color: #FFFFFF;
+  background-color: #000000;
+
+}*/
+
+/*.SIntrapara{
+  padding: 0.2em;
+  font-family: "Lucida Console", "Courier New", monospace;
+  line-height: 5.0
+  border: 16px solid #000000;
+  color: #FFFFFF;
+  background-color: #00AA00;
+
+} */
+
+
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+  border-bottom: 1px dotted black;
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 120px;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 0;
+
+  /* Position the tooltip */
+  position: absolute;
+  z-index: 1;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+}
+
+@charset "UTF-8";

@@ -1,0 +1,5258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=0.8"/>
+<title>Contract Language Verification and Validation using Raku/Perl 6 Grammars</title>
+<link rel="stylesheet" type="text/css" href="scribble.css" title="default"/>
+<link rel="stylesheet" type="text/css" href="racket.css" title="default"/>
+<link rel="stylesheet" type="text/css" href="manual-style.css" title="default"/>
+<link rel="stylesheet" type="text/css" href="manual-racket.css" title="default"/>
+
+<style>
+/* Keep the whole widget inline so it flows like normal prose */
+.inline-details { display:inline;  }
+
+/* Make the <summary> look like plain text */
+.inline-details summary {
+  display:inline;
+  cursor:pointer;
+  /* Remove the default ►▾ marker */
+}
+.inline-details summary::-webkit-details-marker,
+.inline-details summary::marker { display:none; }
+
+/* Add our own subtle cue */
+.inline-details summary::after {
+  content:" [more technical detail]";
+  font-weight:bold;
+  font-size:0.9em;
+  color:#004a9f;
+}
+/* Switch the cue when open */
+.inline-details[open] summary::after { content:" [less technical detail]"; }
+
+/* Hide the extra span while closed, reveal when open */
+.inline-details > span           { display:none; }
+.inline-details[open] > span     { display:inline; }
+</style>
+
+<script type="text/javascript" src="scribble-common.js">
+</script>
+<script type="text/javascript" src="manual-racket.js">
+</script>
+<!--[if IE 6]>
+<style type="text/css">.SIEHidden { overflow: hidden; }</style>
+<![endif]-->
+</head>
+<body id="scribble-racket-lang-org">
+<div class="tocset">
+<div class="tocview">
+<div class="tocviewlist tocviewlisttopspace">
+<div class="tocviewtitle">
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td style="width: 1em;">
+<a href="javascript:void(0);" title="Expand/Collapse" class="tocviewtoggle" onclick="TocviewToggle(this,&quot;tocview_0&quot;);">&#9658;</a>
+</td>
+<td>
+</td>
+<td>
+<a href="" class="tocviewselflink" data-pltdoc="x">Contract Language Verification and Validation using Raku/<span class="mywbr"> &nbsp;</span>Perl 6 Grammars</a>
+</td>
+</tr>
+</table>
+</div>
+<div class="tocviewsublistonly" style="display: none;" id="tocview_0">
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td align="right">1&nbsp;</td>
+<td>
+<a href="#%28part._.Introduction%29" class="tocviewlink" data-pltdoc="x">Introduction</a>
+</td>
+</tr>
+<tr>
+<td align="right">2&nbsp;</td>
+<td>
+<a href="#%28part._.Regular._.Expressions%29" class="tocviewlink" data-pltdoc="x">Regular Expressions</a>
+</td>
+</tr>
+<tr>
+<td align="right">3&nbsp;</td>
+<td>
+<a href="#%28part._.Grammars%29" class="tocviewlink" data-pltdoc="x">Grammars</a>
+</td>
+</tr>
+<tr>
+<td align="right">4&nbsp;</td>
+<td>
+<a href="#%28part._.Next._.Steps%29" class="tocviewlink" data-pltdoc="x">Next Steps</a>
+</td>
+</tr>
+<tr>
+<td align="right">5&nbsp;</td>
+<td>
+<a href="#%28part._.Adding._.Capabilities._to._the._.Templates%29" class="tocviewlink" data-pltdoc="x">Adding Capabilities to the Templates</a>
+</td>
+</tr>
+<tr>
+<td align="right">
+</td>
+<td>
+<a href="#%28part._doc-index%29" class="tocviewlink" data-pltdoc="x">Index</a>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="tocsub">
+<table class="tocsublist" cellspacing="0">
+<tr>
+<td>
+<span class="tocsublinknumber">
+</span>
+<a href="#%28part._.Contract_.Language_.Verification_and_.Validation_using_.Raku_.Perl_6_.Grammars%29" class="tocsubseclink" data-pltdoc="x">Contract Language Verification and Validation using Raku/<span class="mywbr"> &nbsp;</span>Perl 6 Grammars</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">1<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Introduction%29" class="tocsubseclink" data-pltdoc="x">Introduction</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">1.1<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.The._.Problem%29" class="tocsubseclink" data-pltdoc="x">The Problem</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">1.2<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.The._.Proposed._.Solution%29" class="tocsubseclink" data-pltdoc="x">Proposed Solution</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">2<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Regular._.Expressions%29" class="tocsubseclink" data-pltdoc="x">Regular Expressions</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">2.1<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._._._._._._._._._._._._._.Some._.Basics._.About._.Regular._.Expressions._._._._._._._._._._._._%29" class="tocsubseclink" data-pltdoc="x">Some Basics About Regular Expressions</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">2.1.1<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._._._._._._._._._._._._._._._._.The._.Most._.Basic._.Function~3a._.Matching._._._._._._._._._._._._._._._%29" class="tocsubseclink" data-pltdoc="x">The Most Basic Function:<span class="mywbr"> &nbsp;</span> Matching</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">2.1.2<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Extending._the._.Basic._.Regular._.Expression%29" class="tocsubseclink" data-pltdoc="x">Extending the Basic Regular Expression</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">2.2<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.An._.Example._of._.Contract._.Language._in._a._.Regular._.Expression%29" class="tocsubseclink" data-pltdoc="x">An Example of Contract Language in a Regular Expression</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">3<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Grammars%29" class="tocsubseclink" data-pltdoc="x">Grammars</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">3.1<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Basic._.Facts._.About._.Grammars%29" class="tocsubseclink" data-pltdoc="x">Basic Facts About Grammars</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">3.2<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Three._.Element._.Types._.Within._.Grammars%29" class="tocsubseclink" data-pltdoc="x">Three Element Types Within Grammars</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">3.2.1<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Token%29" class="tocsubseclink" data-pltdoc="x">Token</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">3.2.2<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._._._._._._._._._._._._._.Regex._._._._._._._._._._._._%29" class="tocsubseclink" data-pltdoc="x">Regex</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">3.2.3<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._._._._._._._._._._._._._.Rule._._._._._._._._._._._._%29" class="tocsubseclink" data-pltdoc="x">Rule</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">3.3<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.An._.Example._of._.Contract._.Language._in._a._.Grammar%29" class="tocsubseclink" data-pltdoc="x">An Example of Contract Language in a Grammar</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">3.3.1<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Establishing._the._.Token%29" class="tocsubseclink" data-pltdoc="x">Establishing the Token</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">3.3.2<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Escaping._.Commas._and._.Periods%29" class="tocsubseclink" data-pltdoc="x">Escaping Commas and Periods</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">3.3.3<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Representing._.Interword._.Whitespace%29" class="tocsubseclink" data-pltdoc="x">Representing Interword Whitespace</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">3.3.4<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Abstracting._.Repeated._.Patterns._.Into._.Subordinate._.Tokens%29" class="tocsubseclink" data-pltdoc="x">Abstracting Repeated Patterns Into Subordinate Tokens</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">3.4<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Interactive._.Code%2C._.Input%2C._and._.Output._.Expositions%29" class="tocsubseclink" data-pltdoc="x">Interactive Code, Input, and Output Expositions</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">3.4.1<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Interactive._.Code._.Exposition._of._the._.Grammar%29" class="tocsubseclink" data-pltdoc="x">Interactive Code Exposition of the Grammar</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">3.4.2<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._~0a._._._._._._._._._._._._.Interactive._.Exposition._of._the._.Sample._.Contract._.Language._.File._._._._._._._._._._._._%29" class="tocsubseclink" data-pltdoc="x">Interactive Exposition of the Sample Contract Language</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">3.4.3<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._~0a.Interactive._.Exposition._of._the._.Terminal._.Session._.Output%29" class="tocsubseclink" data-pltdoc="x">Interactive Exposition of the Terminal Session Output</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">4<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Next._.Steps%29" class="tocsubseclink" data-pltdoc="x">Next Steps</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">4.1<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Marshalling._.Contract._.Language._and._.Grammarizing._.It%29" class="tocsubseclink" data-pltdoc="x">Marshalling Contract Language and Grammarizing It</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">5<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Adding._.Capabilities._to._the._.Templates%29" class="tocsubseclink" data-pltdoc="x">Adding Capabilities to the Templates</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">5.1<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Detection._of._.Modal._.Verbs._that._.Are._.Not._.%27.Shall.%27%29" class="tocsubseclink" data-pltdoc="x">Detection of Modal Verbs that Are Not "Shall"</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">5.1.1<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Approach._.Using._.Raku._.Grammar%29" class="tocsubseclink" data-pltdoc="x">Approach Using Raku Grammar</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">5.1.2<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Example._.Grammar._for._.Detecting._.Modal._.Verbs._not._.Shall%29" class="tocsubseclink" data-pltdoc="x">Example Grammar for Detecting Modal Verbs not Shall</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">5.1.3<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Key._.Components%29" class="tocsubseclink" data-pltdoc="x">Key Components</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">5.1.4<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Considerations%29" class="tocsubseclink" data-pltdoc="x">Considerations</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">5.1.5<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Difficulty._.Level%29" class="tocsubseclink" data-pltdoc="x">Difficulty Level</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">5.2<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Detection._of._.Passive._.Voice%29" class="tocsubseclink" data-pltdoc="x">Detection of Passive Voice</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">5.2.1<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Key_.Characteristics_of_.Passive_.Voice%29" class="tocsubseclink" data-pltdoc="x">Key Characteristics of Passive Voice</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">5.2.2<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Approach_in_.Raku%29" class="tocsubseclink" data-pltdoc="x">Approach in Raku</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">5.2.3<tt>&nbsp;</tt>
+</span>
+<a href="#%28part._.Example_.Grammar_for_.Detecting_.Passive_.Voice%29" class="tocsubseclink" data-pltdoc="x">Example Grammar for Detecting Passive Voice</a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="tocsublinknumber">
+</span>
+<a href="#%28part._doc-index%29" class="tocsubseclink" data-pltdoc="x">Index</a>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="maincolumn">
+<div class="main">
+<div class="versionbox">
+<span class="versionNoNav">0.1 (edition:  Tuesday, June 10th, 2025 11:46:14am )</span>
+</div>
+<h2 class="heading">
+<a name="(part._.Contract_.Language_.Verification_and_.Validation_using_.Raku_.Perl_6_.Grammars)">
+</a>Contract Language Verification and Validation using Raku/Perl 6 Grammars<span class="button-group">
+<a href="#(part._.Contract_.Language_.Verification_and_.Validation_using_.Raku_.Perl_6_.Grammars)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h2>
+<div class="SAuthorListBox">
+<span class="SAuthorList">
+<p class="author">Marty Gipson &lt;donald.gipson@spaceforce.mil&gt;</p>
+</span>
+</div>
+<p>
+<span style="font-weight: bold">Executive Summary:</span>
+<br/>
+<br/>
+Clear, well-governed contract language is essential to acquisition and test. We
+need a reliable means of assuring and maintaining that language over time.</p>
+<p>In this paper, I describe an authoritative workflow centered on automated
+checks against a formal grammar.</p>
+<p>Formal grammars are a feature of the Raku programming language. With grammars,
+build out:</p>
+<blockquote class="refpara">
+<blockquote class="refcolumn">
+<blockquote class="refcontent">
+<p>
+<span style="font-style: italic">Deterministic</span> means that the same inputs will give the
+same result, every time. <span style="font-style: italic">Non-deterministic</span> means that the
+result may vary.</p>
+<p>In AI, and large language models, results tend to be non-deterministic
+because variation is built in, either randomly, or, based on the
+variation in their retrieval methods, or due other aspects.</p>
+<p>Using a deterministic standard to assure the completeness and precision
+of our standard contract language is the only acceptable way to truly
+verify it, and to validate actual contracts.</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<ul class="compact">
+<li>
+<p>
+<span style="font-weight: bold">Templates:</span> These encode, in deterministic computer code,
+the exact wording, punctuation, and required structures of approved
+contract language. With grammar-based templates, it&rsquo;s still possible to
+accomodate variable elements, such as dates, quantities, or alternatives
+from lists, while rejecting anything outside a standard.</p>
+</li>
+<li>
+<p>
+<span style="font-weight: bold">Instance sets:</span> For every grammar rule that we have, we maintain
+passing and failing sample files. These human-readable reference
+examples show what does and does not satisfy the template. Aside from
+serving as a human-readable aspect of the template, the sample files
+are inputs to ongoing verification of the templates.</p>
+</li>
+<li>
+<p>
+<span style="font-weight: bold">Governance &amp; Storage:</span>
+</p>
+<p>Templates and their instance sets live in a secured data lake or database, forming an auditable knowledge base.</p>
+</li>
+<li>
+<p>
+<div class="SIntrapara">
+<span style="font-weight: bold">Continuous Assurance:</span> With an Authority to Operate (ATO) for
+Raku, whether generally, or on a self contaned application, the grammar
+can run in a CI/CD pipeline for:
+</div>
+<div class="SIntrapara">
+<ul class="compact">
+<li>
+<p>
+<span style="font-weight: bold">Verification:</span> nightly and on every change, the pipeline
+proves the grammar still accepts the reference corpus.</p>
+</li>
+<li>
+<p>
+<span style="font-weight: bold">Validation:</span> ad-hoc, or scheduled runs, check new
+contract drafts&#8212;especially those generated by LLMs such as
+NIPRGPT&#8212;to guard against hidden deviations, or hallucinations.</p>
+</li>
+</ul>
+</div>
+</p>
+</li>
+</ul>
+<p>This proof-of-concept aims to foster support for hosting Raku under an internal ATO.</p>
+<p>While contracts, because ot their precise language, are an obvious &#8220;low-hanging fruit&#8221;
+for grammatical enforcement, the same approach can scale to plans, reports, and other
+controlled documents.</p>
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Introduction%29" class="toptoclink" data-pltdoc="x">1<span class="hspace">&nbsp;</span>Introduction</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.The._.Problem%29" class="toclink" data-pltdoc="x">1.1<span class="hspace">&nbsp;</span>The Problem</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.The._.Proposed._.Solution%29" class="toclink" data-pltdoc="x">1.2<span class="hspace">&nbsp;</span>Proposed Solution</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">
+</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Regular._.Expressions%29" class="toptoclink" data-pltdoc="x">2<span class="hspace">&nbsp;</span>Regular Expressions</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._._._._._._._._._._._._._.Some._.Basics._.About._.Regular._.Expressions._._._._._._._._._._._._%29" class="toclink" data-pltdoc="x">2.1<span class="hspace">&nbsp;</span>Some Basics About Regular Expressions</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._._._._._._._._._._._._._._._._.The._.Most._.Basic._.Function~3a._.Matching._._._._._._._._._._._._._._._%29" class="toclink" data-pltdoc="x">2.1.1<span class="hspace">&nbsp;</span>The Most Basic Function: Matching</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Extending._the._.Basic._.Regular._.Expression%29" class="toclink" data-pltdoc="x">2.1.2<span class="hspace">&nbsp;</span>Extending the Basic Regular Expression</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.An._.Example._of._.Contract._.Language._in._a._.Regular._.Expression%29" class="toclink" data-pltdoc="x">2.2<span class="hspace">&nbsp;</span>An Example of Contract Language in a Regular Expression</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">
+</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Grammars%29" class="toptoclink" data-pltdoc="x">3<span class="hspace">&nbsp;</span>Grammars</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Basic._.Facts._.About._.Grammars%29" class="toclink" data-pltdoc="x">3.1<span class="hspace">&nbsp;</span>Basic Facts About Grammars</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Three._.Element._.Types._.Within._.Grammars%29" class="toclink" data-pltdoc="x">3.2<span class="hspace">&nbsp;</span>Three Element Types Within Grammars</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Token%29" class="toclink" data-pltdoc="x">3.2.1<span class="hspace">&nbsp;</span>Token</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._._._._._._._._._._._._._.Regex._._._._._._._._._._._._%29" class="toclink" data-pltdoc="x">3.2.2<span class="hspace">&nbsp;</span>Regex</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._._._._._._._._._._._._._.Rule._._._._._._._._._._._._%29" class="toclink" data-pltdoc="x">3.2.3<span class="hspace">&nbsp;</span>Rule</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.An._.Example._of._.Contract._.Language._in._a._.Grammar%29" class="toclink" data-pltdoc="x">3.3<span class="hspace">&nbsp;</span>An Example of Contract Language in a Grammar</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Establishing._the._.Token%29" class="toclink" data-pltdoc="x">3.3.1<span class="hspace">&nbsp;</span>Establishing the Token</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Escaping._.Commas._and._.Periods%29" class="toclink" data-pltdoc="x">3.3.2<span class="hspace">&nbsp;</span>Escaping Commas and Periods</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Representing._.Interword._.Whitespace%29" class="toclink" data-pltdoc="x">3.3.3<span class="hspace">&nbsp;</span>Representing Interword Whitespace</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Abstracting._.Repeated._.Patterns._.Into._.Subordinate._.Tokens%29" class="toclink" data-pltdoc="x">3.3.4<span class="hspace">&nbsp;</span>Abstracting Repeated Patterns Into Subordinate Tokens</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Interactive._.Code%2C._.Input%2C._and._.Output._.Expositions%29" class="toclink" data-pltdoc="x">3.4<span class="hspace">&nbsp;</span>Interactive Code, Input, and Output Expositions</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Interactive._.Code._.Exposition._of._the._.Grammar%29" class="toclink" data-pltdoc="x">3.4.1<span class="hspace">&nbsp;</span>Interactive Code Exposition of the Grammar</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._~0a._._._._._._._._._._._._.Interactive._.Exposition._of._the._.Sample._.Contract._.Language._.File._._._._._._._._._._._._%29" class="toclink" data-pltdoc="x">3.4.2<span class="hspace">&nbsp;</span>Interactive Exposition of the Sample Contract Language</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._~0a.Interactive._.Exposition._of._the._.Terminal._.Session._.Output%29" class="toclink" data-pltdoc="x">3.4.3<span class="hspace">&nbsp;</span>Interactive Exposition of the Terminal Session Output</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">
+</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Next._.Steps%29" class="toptoclink" data-pltdoc="x">4<span class="hspace">&nbsp;</span>Next Steps</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Marshalling._.Contract._.Language._and._.Grammarizing._.It%29" class="toclink" data-pltdoc="x">4.1<span class="hspace">&nbsp;</span>Marshalling Contract Language and Grammarizing It</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">
+</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Adding._.Capabilities._to._the._.Templates%29" class="toptoclink" data-pltdoc="x">5<span class="hspace">&nbsp;</span>Adding Capabilities to the Templates</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Detection._of._.Modal._.Verbs._that._.Are._.Not._.%27.Shall.%27%29" class="toclink" data-pltdoc="x">5.1<span class="hspace">&nbsp;</span>Detection of Modal Verbs that Are Not "Shall"</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Approach._.Using._.Raku._.Grammar%29" class="toclink" data-pltdoc="x">5.1.1<span class="hspace">&nbsp;</span>Approach Using Raku Grammar</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Example._.Grammar._for._.Detecting._.Modal._.Verbs._not._.Shall%29" class="toclink" data-pltdoc="x">5.1.2<span class="hspace">&nbsp;</span>Example Grammar for Detecting Modal Verbs not Shall</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Key._.Components%29" class="toclink" data-pltdoc="x">5.1.3<span class="hspace">&nbsp;</span>Key Components</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Considerations%29" class="toclink" data-pltdoc="x">5.1.4<span class="hspace">&nbsp;</span>Considerations</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Difficulty._.Level%29" class="toclink" data-pltdoc="x">5.1.5<span class="hspace">&nbsp;</span>Difficulty Level</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Detection._of._.Passive._.Voice%29" class="toclink" data-pltdoc="x">5.2<span class="hspace">&nbsp;</span>Detection of Passive Voice</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Key_.Characteristics_of_.Passive_.Voice%29" class="toclink" data-pltdoc="x">5.2.1<span class="hspace">&nbsp;</span>Key Characteristics of Passive Voice</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Approach_in_.Raku%29" class="toclink" data-pltdoc="x">5.2.2<span class="hspace">&nbsp;</span>Approach in Raku</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._.Example_.Grammar_for_.Detecting_.Passive_.Voice%29" class="toclink" data-pltdoc="x">5.2.3<span class="hspace">&nbsp;</span>Example Grammar for Detecting Passive Voice</a>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">
+</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<a href="#%28part._doc-index%29" class="toptoclink" data-pltdoc="x">Index</a>
+</p>
+</td>
+</tr>
+</table>
+<h3 class="heading">1<tt>&nbsp;</tt>
+<a name="(part._.Introduction)">
+</a>Introduction<span class="button-group">
+<a href="#(part._.Introduction)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h3>
+<p>In this document, I&rsquo;ll create a contract checking tool from start to finish,
+directly from existing contract language. Compared to a full-fledged system,
+this will be a prototype but it will explain the concepts, and give a basis
+from which to continue.</p>
+<p>I&rsquo;ll lean in the direction of providing <span style="font-style: italic">more</span> detail, but I understand
+that not everyone needs it all. This document contemplates different
+levels of readers:</p>
+<p>
+<div class="SIntrapara">
+<blockquote class="refpara">
+<blockquote class="refcolumn">
+<blockquote class="refcontent">
+<p>A concept of project management is the RACI matrix, where the
+acronym RACI stands for the columns of "Responsible", "Accountable",
+"Consulted", and "Informed".</p>
+<p>In the Department of Defense, and in many
+federal/military program management contexts, an S is added, for "Support",
+and the acronym becomes RASCI.</p>
+<p>Beneath each of these column headings, the project
+manager enumerates the names of the stakeholders on the project to denote
+their level of involvment.</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</div>
+<div class="SIntrapara">
+<ul>
+<li>
+<p>First, those wanting an introduction the concept of grammars as contract
+checkers. Operational details are not necessary for this.</p>
+</li>
+<li>
+<p>Second, potential practitioners at
+any place within the RASCI matrix. This incurs an increasing need for
+detail, depending on the level.</p>
+</li>
+<li>
+<p>Third, readers who migrate between different levels of detail need.</p>
+</li>
+</ul>
+</div>
+</p>
+<p>To support readers who don&rsquo;t need detail, I give contextual offramps. I flag
+these with a note, like this:</p>
+<p>
+<div class="SIntrapara">
+<a name="(elem._.In._the._paragraph._that._follows._the._flag._above)">
+</a>
+</div>
+<div class="SIntrapara">
+<blockquote class="refparaleft">
+<blockquote class="refcolumnleft">
+<blockquote class="refcontent">
+<p>In the next paragraph, skip unwanted detail:<br/>
+<br/>
+<span class="Smaller">
+<span class="Smaller">
+<span class="Smaller">(0/0)</span>
+</span>
+</span>
+</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</div>
+<div class="SIntrapara">
+<br/>
+</div>
+<div class="SIntrapara">
+<blockquote class="refpara">
+<blockquote class="refcolumn">
+<blockquote class="refcontent">
+<p>In this document, links are in a light blue color.</p>
+<p>If they are
+internal links, which appear in non-italic text,
+you can follow them, and return to where you started from, using the browser
+back button.</p>
+<p>If they are external links, which appear in <span style="font-style: italic">italics</span>, they will
+open the external site in a new tab. You can just close the tab, or click
+the tab to the left to be back where you started.</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</div>
+</p>
+<p>In the paragraph that follows the flag above (like <span style="font-style: italic">this</span> paragraph), an
+<a href="#%28elem._.In._the._paragraph._that._follows._the._flag._above%29" data-pltdoc="x">internal link in straight unitalicized text</a>
+invites the reader to skip over details (if they&rsquo;re so inclined).</p>
+<p>I suggest that you make a first reading, taking the offramp every time it is
+offered. You&rsquo;ll get the gist of the document. Come back in a second, or more
+reads if you&rsquo;d like to delve deeper.</p>
+<p>If you wish to go further, and become a practitioner who helps build and
+maintain grammars, or runs tests for verification or validation, read the
+text, read the margin notes, follow some or all of the links, and peruse
+the interactive code samples. You don&rsquo;t need to do it all at once. Progressive
+understanding often builds a stronger foundation. This document, though
+introductory, does not water down the concepts and actual language
+of the regular expressions and grammars.</p>
+<p>I give examples, code included, using contract language available in several
+presentations from the Delta 12 Contract Language Working Group&rsquo;s Sharepoint.</p>
+<p>If you find that you don&#8217;t understand something in this document, or if you
+just want to know more, I invite you to contact me at my email address,
+immediately below the title of this document.</p>
+<p>In actual usage, contract language regular expressions or grammars could be
+stored in a database, or data lake, with their test documents. If authority
+to operate (ATO) can be obtained for the data lake system, for the Raku
+language, then the test of a contract could be automated on that system.</p>
+<p>Illustrating the benefit of automating this kind of test is part of the an
+argument, implicit in this prototype, to obtain ATO.</p>
+<h4 class="heading">1.1<tt>&nbsp;</tt>
+<a name="(part._.The._.Problem)">
+</a>The Problem<span class="button-group">
+<a href="#(part._.The._.Problem)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h4>
+<p>A contract is an authoritative document that needs to be constructed with care,
+attention to detail, and recognition of what has served as appropriate language
+in the past. Failure to do so is likely to increase costs, or otherwise put the
+government at a disadvantage. A contract, itself an authoritative document,
+needs also to be subject to the control of an authoritative process.</p>
+<p>The format, structure, terminology and phrasing of a contract is necessarily
+variable for placement of required clauses, dates, entity names, acronyms
+(whether expanded or not), alternative phrasing choices, and so on. Yet, to
+maintain the desired legal effect, the language must remain tightly controlled.</p>
+<blockquote class="refpara">
+<blockquote class="refcolumn">
+<blockquote class="refcontent">
+<p>This document will introduce you to contract-language checking
+features of the Raku language, but will not try to teach you Raku.</p>
+<p>If you are interested in learning Raku, you can
+<span style="font-style: italic">
+<a href="https://raku.org/downloads/" target="_blank">download the language here</a>
+</span>.</p>
+<p>Whether or not you choose to download it you can start with
+<span style="font-style: italic">
+<a href="https://docs.raku.org/reference" target="_blank">Raku language documentation</a>
+</span>.</p>
+<p>This document also gives external references to more focused Raku documentation
+in the appropriate sections.</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<h4 class="heading">1.2<tt>&nbsp;</tt>
+<a name="(part._.The._.Proposed._.Solution)">
+</a>Proposed Solution<span class="button-group">
+<a href="#(part._.The._.Proposed._.Solution)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h4>
+<p>A computer language called Raku/Perl6 can search for particular contract
+language or formats, yet ignore specifics that necessarily vary from instance to
+instance.</p>
+<p>
+<div class="SIntrapara">The Raku programming language contains two constructs oriented to the ends of
+verifying language:
+</div>
+<div class="SIntrapara">
+<ul class="compact">
+<li>
+<p>Regular expressions<br/>
+and</p>
+</li>
+<li>
+<p>Formal grammars</p>
+</li>
+</ul>
+</div>
+</p>
+<p>The regular expression is the simpler of the two. It uses a mixture of literal
+and generalized matching characters, along with alternation, or conditional
+use of possible sub-elements, to form robust matching expressions. It also
+allows arbitrary in-line code execution to inform the outcome of a match.</p>
+<p>The formal grammar is more complex. It builds on the already robust matching
+that a regular expression does, and allows the aggregation of several regular
+expression-like constructs. It also allows arbitrary in-line code execution to
+inform the outcome of a match, doing so either in-line, or with the use of a
+code construct known as "actions".</p>
+<p>A formal grammar could operate on a set of sample documents as a test of the
+test. The test documents would be human-readable examples (or counter-examples)
+of properly written contract language.</p>
+<p>One or more grammars is embedded into working computer code. These form a
+template that can be applied to both test files and to actual documents.
+Responses to the comparison of an actual document to the template
+form the activity. The working term I use for this is an "active template".
+An active template would be applicable to many kinds of documents, but because
+of the tightly controlled language of contracts it is especially applicable to
+them. This would also be applicable to any templates for them.</p>
+<h3 class="heading">2<tt>&nbsp;</tt>
+<a name="(part._.Regular._.Expressions)">
+</a>Regular Expressions<span class="button-group">
+<a href="#(part._.Regular._.Expressions)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h3>
+<p>
+<span style="font-style: italic">Regular expressions</span> are "regular", not in the sense that they are
+ordinary, plain, or unadorned, but in that they <span style="font-weight: bold">regulate</span>.</p>
+<p>The thing that they regulate is text, or anything that can be expressed as text,
+such as gene sequences, IP addresses, MAC addresses, or even binary code.</p>
+<p>Regular expression is a feature that originated in Perl 5, but adopted and found
+now in many programming languages.</p>
+<p>
+<div class="SIntrapara">At present, there are two broad types of regular expressions:
+</div>
+<div class="SIntrapara">
+<ul class="compact">
+<li>
+<p>Raku regular expressions, which are only implemented in Raku/Perl6,<br/>and</p>
+</li>
+<li>
+<p>
+<div class="SIntrapara">perl-compliant regular expressions (PCRE). These are implemented
+in various programming languages, and a text editor:
+</div>
+<div class="SIntrapara">
+<ul class="compact">
+<li>
+<p>Perl 5 (which originated them)</p>
+</li>
+<li>
+<p>Ruby</p>
+</li>
+<li>
+<p>Python</p>
+</li>
+<li>
+<p>Java</p>
+</li>
+<li>
+<p>JavaScript</p>
+</li>
+<li>
+<p>Vim, a text editor</p>
+</li>
+<li>
+<p>VSCode, a text editot, when operating with Vim bindings</p>
+</li>
+<li>
+<p>Others</p>
+</li>
+</ul>
+</div>
+</p>
+</li>
+</ul>
+</div>
+</p>
+<blockquote class="refpara">
+<blockquote class="refcolumn">
+<blockquote class="refcontent">
+<p>The difference between Perl v.5 and Perl v.66 (also known as Raku)
+is similar to the difference between Python v.2 and Python v.3. Python 3 is
+the only currently, officially supported version of Python, and Python v.2 has
+been deprecated.</p>
+<p>In the case of Perl, both v.5 and v.6 remain in use, but Perl v.6 is
+recognized as a different language, as evidenced by its new name of Raku.
+Similarly, it has a new regular expression syntax. </p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>
+<div class="SIntrapara">The two broad types, PCRE, and Raku regular expressions, are similar, but different and incompatible
+to each other. In this project, and in this document, I will use Raku regular
+expressions because they are:
+</div>
+<div class="SIntrapara">
+<ul class="compact">
+<li>
+<p>Better suited to complex tasks, such as finding overlapping
+patterns, than PCRE.</p>
+</li>
+<li>
+<p>Compatible with Raku grammars.</p>
+</li>
+<li>
+<p>Generally easier to read and maintain than PCRE.</p>
+</li>
+</ul>
+</div>
+</p>
+<p>My goal is to give you just enough awareness of regular expressions to
+understand the concepts involved in building a Raku grammar, and applying
+that grammar to a set of contract-language required statements.</p>
+<h4 class="heading">2.1<tt>&nbsp;</tt>
+<a name="(part._._._._._._._._._._._._._.Some._.Basics._.About._.Regular._.Expressions._._._._._._._._._._._._)">
+</a>Some Basics About Regular Expressions<span class="button-group">
+<a href="#(part._._._._._._._._._._._._._.Some._.Basics._.About._.Regular._.Expressions._._._._._._._._._._._._)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h4>
+<h5 class="heading">2.1.1<tt>&nbsp;</tt>
+<a name="(part._._._._._._._._._._._._._._._._.The._.Most._.Basic._.Function~3a._.Matching._._._._._._._._._._._._._._._)">
+</a>The Most Basic Function: Matching<span class="button-group">
+<a href="#(part._._._._._._._._._._._._._._._._.The._.Most._.Basic._.Function~3a._.Matching._._._._._._._._._._._._._._._)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<p>The regulation provided by regular expressions can take the form of ensuring a
+precise character-for-character match to a text pattern. This is a reasonable
+conceptual basis from which to start understanding regular expressions.</p>
+<p>But, character for character match is actually not very useful in the long run. Such
+an operation can be done with a much simpler string comparison. Also, in
+practical terms of determining whether a piece of text in the wild matches a
+pattern, you must allow for variation around the basic match.</p>
+<h5 class="heading">2.1.2<tt>&nbsp;</tt>
+<a name="(part._.Extending._the._.Basic._.Regular._.Expression)">
+</a>Extending the Basic Regular Expression<span class="button-group">
+<a href="#(part._.Extending._the._.Basic._.Regular._.Expression)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<p>The strength of a regular expression or grammar comes from allowing variation
+in the text between precisely matched key terms and phrases, and within an
+overall structure.</p>
+<p>You form a regular expression by mixing specific <span style="font-style: italic">literal</span>, and
+<span style="font-style: italic">generalized</span> tokens.</p>
+<p>
+<div class="SIntrapara">
+<span class="SSubSubSubSection">
+<a name="(elem._.Literal._.Tokens)">
+</a>Literal Tokens</span>
+</div>
+<div class="SIntrapara">By literal token, I mean a character that will match itself when you type it
+into a Raku regular expression. It matches itself without any quoting or
+back-slash escaping. For our immediate purposes, <a name="(elem._literal-match._characters._can._be._enumerated._as)">
+</a>literal-match characters can be enumerated as:
+</div>
+<div class="SIntrapara">
+<ul class="compact">
+<li>
+<p>
+<div class="SIntrapara">each American English alphabetic character:
+</div>
+<div class="SIntrapara">
+<ul class="compact">
+<li>
+<p>lower case: <span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">a</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">b</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">c</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">d</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">e</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">f</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">g</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">h</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">i</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">j</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">k</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">l</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">m</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">n</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">o</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">p</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">q</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">r</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">s</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">t</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">u</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">v</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">w</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">x</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">y</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">z</span>
+<span class="RktMeta">
+</span>
+<br/>and</p>
+</li>
+<li>
+<p>upper case: <span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">A</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">B</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">C</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">D</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">E</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">F</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">G</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">H</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">I</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">J</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">K</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">L</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">M</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">N</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">O</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">P</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">Q</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">R</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">S</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">T</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">U</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">V</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">W</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">X</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">Y</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">Z</span>
+<span class="RktMeta">
+</span>
+</p>
+</li>
+</ul>
+</div>
+</p>
+</li>
+<li>
+<p>each decimal digit numeral: <span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktVal">0</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktVal">1</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktVal">2</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktVal">3</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktVal">4</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktVal">5</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktVal">6</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktVal">7</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktVal">8</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktVal">9</span>
+<span class="RktMeta">
+</span> <br/> and, finally,</p>
+</li>
+<li>
+<p>the underscore character: <span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">
+<a href="file:///C:/Program%20Files/Racket/doc/reference/stx-patterns.html#%28form._%28%28lib._racket%2Fprivate%2Fstxcase-scheme..rkt%29.__%29%29" class="RktStxLink" data-pltdoc="x">_</a>
+</span>
+<span class="RktMeta">
+</span>
+</p>
+</li>
+</ul>
+</div>
+</p>
+<p>I qualify this as "for our immediate purposes" because we are learning to
+deal with contracts that will be specified in English. Raku also has the
+capability of matching single character Unicode {UTF-8), common in other
+languages, but we&rsquo;ll leave that out of this discussion.</p>
+<p>
+<div class="SIntrapara">
+<blockquote class="refparaleft">
+<blockquote class="refcolumnleft">
+<blockquote class="refcontent">
+<p>In the next paragraph, skip unwanted detail:<br/>
+<br/>
+<span class="Smaller">
+<span class="Smaller">
+<span class="Smaller">(1/7)</span>
+</span>
+</span>
+</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</div>
+<div class="SIntrapara">Knowing the literal match characters, and that anything else must be treated
+specially: either quoted, escaped, or represented by a character sequence, is
+enough to get you through the basics. <span style="font-weight: bold">If that&rsquo;s all you need or want to
+know, you can skip to the next subsection</span>,
+<a href="#%28part._.An._.Example._of._.Contract._.Language._in._a._.Regular._.Expression%29" data-pltdoc="x">An Example of Contract Language in a Regular Expression</a>.) But if you
+need to know more, or are just curious, there is a bit more here.</div>
+</p>
+<p>
+<span class="SSubSubSubSection">
+<a name="(elem._.Special._.Characters)">
+</a>Special Characters</span>
+</p>
+<blockquote class="refpara">
+<blockquote class="refcolumn">
+<blockquote class="refcontent">
+<p>The precise meaning of the term "special character" <span style="font-style: italic">always</span>
+depends on the situation under discussion, and varies between specific situations.
+Any mention of "special" with regard to a text character
+should also define what is meant by the term in that context.</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Beyond the literal match tokens, in a regular expression, a character is
+"special", in that it means something other than that character&rsquo;s traditionally
+accepted meaning (unless quoted, or escaped}. Examples of this are such things as:</p>
+<ul class="compact">
+<li>
+<blockquote class="refpara">
+<blockquote class="refcolumn">
+<blockquote class="refcontent">
+<p> Raku whitespace rules for regular expressions can be
+mystifying at first, or even just after being away from regular
+expressions and grammars for awhile.</p>
+<p>It is typical to read a Raku regular expression and wonder why some
+whitespace included in the regular expression is not actually
+matching anything in the text being parsed.</p>
+<p>In Raku, whitespace is, <span style="font-style: italic">by design</span> to be used in writing out
+the regular expression or token <span style="font-style: italic">without</span> affecting what is
+found by it. This is due to the fact that whitespace is always used to
+delimit words. In the past, in (old) Perl compliant regular expressions
+(PCRE), whitespace included in a regular expression matched whitespace
+in the text being parsed.</p>
+<p>But this meant that there were often long runs of regular expression
+patterns that had to avoid spaces. These could be a nightmare to read,
+and therefore to maintain or even to write.</p>
+<p>To remedy this, in Raku, whitespace can be, and in fact is
+<span style="font-style: italic">ecouraged</span> to be used liberally in the regular expression
+pattern in order to make it readable. Unless you explicitly say that the
+whitespace is significant, by using quoting, or escaping , it will not
+match anything in the text being parsed.</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</li>
+<li>
+<p>
+<span style="font-style: italic">literal</span> <a name="(elem._whitespace)">
+</a>whitespace <br/>
+<br/>
+There are numerous ways of specifying whitespace, but, by
+<span style="font-style: italic">literal</span> I mean that the whitespace (in normal black on white
+copy) is literally white and the effects of the particular type of
+whitespace primarily appear in the effect on the text surrounding it:
+<br/>
+<br/>
+</p>
+<ul class="compact">
+<li>
+<p>A space typed with a spacebar: one character width space
+between other characters.</p>
+</li>
+<li>
+<p>A tab character: a multi-character width single character. </p>
+</li>
+<li>
+<p>A carriage-return + linefeed character</p>
+</li>
+</ul>
+</li>
+<li>
+<p>
+<div class="SIntrapara">sentence or clause delimiters such as commas, periods, colons,
+semicolons, bracketing characters: </div>
+<div class="SIntrapara">
+<table cellspacing="0" cellpadding="0" class="SVerbatim">
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="stt">, . : ; [ ] { } ( ) &lt; &gt; </span>
+</p>
+</td>
+</tr>
+</table>
+</div>
+</p>
+</li>
+<li>
+<p>
+<div class="SIntrapara">all other punctuation characters, such as ampersand, equals, dollar
+sign, percent, question mark, and so on:
+</div>
+<div class="SIntrapara">
+<table cellspacing="0" cellpadding="0" class="SVerbatim">
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;</span>
+<span class="stt">= $ % ? ! @ # ^ &amp; * / \ - + ~ </span>
+</p>
+</td>
+</tr>
+</table>
+</div>
+</p>
+</li>
+</ul>
+<p>All of the examples above, and anything else that is NOT <a href="#%28elem._literal-match._characters._can._be._enumerated._as%29" data-pltdoc="x">one of the enumerated literal matches</a>, <span style="font-weight: bold">must</span> be quoted with single quotes, or escaped with a
+backslash to match the identical symbol in text being verified with a
+regular expression.</p>
+<p>Particular non-alphabetic characters or sequences that include them, translate to
+generalized meaning. Examples include:</p>
+<p>
+<table cellspacing="0" cellpadding="0" class="boxed">
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">
+<span class="Smaller">
+<span style="font-weight: bold">Character</span>
+</span> </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="Smaller">
+<span class="Smaller">
+<span style="font-weight: bold">Sequence</span>
+</span> </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">
+<span class="Smaller">
+<span style="font-weight: bold">Meaning</span>
+</span> </span>
+</p>
+</td>
+</tr>
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">^ </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="Smaller">^... </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">text appearing after <span class="RktSym">^</span>
+<span class="RktMeta">
+</span> must match at the beginning of a line, or file. </span>
+</p>
+</td>
+</tr>
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">! </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="Smaller">&lt;!...&gt; </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">text appearing in place of the ellipsis will <span style="font-weight: bold">not</span> be matched. </span>
+</p>
+</td>
+</tr>
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">? </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="Smaller">&lt;?...&gt; </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">text appearing in place of the ellipsis <span style="font-weight: bold">must</span> be matched. </span>
+</p>
+</td>
+</tr>
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">$ </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="Smaller">$... </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">text appearing in place of the ellipsis is the name of a <span style="font-weight: bold">scalar</span> variable. </span>
+</p>
+</td>
+</tr>
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">@ </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="Smaller">@... </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">text appearing in place of the ellipsis is the name of an <span style="font-weight: bold">array</span> variable. </span>
+</p>
+</td>
+</tr>
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">% </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="Smaller">%... </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">text appearing in place of the ellipsis is the name of an <span style="font-weight: bold">associative array</span> or a <span style="font-weight: bold">hash</span> variable. </span>
+</p>
+</td>
+</tr>
+</table>
+</p>
+<p>You needn&rsquo;t memorize the table above. It&rsquo;s neither exhaustive, nor complete, even
+for what is shown. It&rsquo;s merely to give you a few
+examples of what the <span style="font-weight: bold">un</span>-quoted, <span style="font-weight: bold">un</span>-escaped special characters do.
+When we encounter any of these in the actual prototype, I&rsquo;ll re-introduce the
+concept that they must be quoted.</p>
+<p>If you want them to match their counterpart in text, just quote, or escape them,
+thus:</p>
+<p>
+<table cellspacing="0" cellpadding="0" class="boxed">
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">
+<span class="Smaller">
+<span style="font-weight: bold">Quoted<br/>Character</span>
+</span> </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">
+<span class="Smaller">
+<span style="font-weight: bold">Escaped<br/>Character</span>
+</span> </span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">
+<span class="Smaller">
+<span style="font-weight: bold">Meaning</span>
+</span> </span>
+</p>
+</td>
+</tr>
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">&rsquo;^&rsquo; </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">\^ </span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">a literal carat, or circumflex ("^") </span>
+</p>
+</td>
+</tr>
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">&rsquo;!&rsquo; </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">\! </span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">a literal exclamation point ("!") </span>
+</p>
+</td>
+</tr>
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">&rsquo;?&rsquo; </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">\? </span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">a literal question mark ("?") </span>
+</p>
+</td>
+</tr>
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">&rsquo;$&rsquo; </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">\$ </span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">a literal dollar sign ("$") </span>
+</p>
+</td>
+</tr>
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">&rsquo;@&rsquo; </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">\@ </span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">a literal at-symbol ("@") </span>
+</p>
+</td>
+</tr>
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">&rsquo;%&rsquo; </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">\% </span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">a literal percent symbol ("%") </span>
+</p>
+</td>
+</tr>
+</table>
+</p>
+<p>
+<span class="SSubSubSubSection">
+<a name="(elem._.Adverbs)">
+</a>Adverbs</span>
+</p>
+<p>There is a concept of <span style="font-style: italic">adverbs</span> which are a particular string after a colon.
+These can declare a change of general starting assumptions, such as <span style="font-style: italic">case-insensitivity</span>, that characters after this adverb will match either their
+upper-case or lower-case instance matched after the adverb.</p>
+<p>
+<table cellspacing="0" cellpadding="0" class="boxed">
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">
+<span class="Smaller">
+<span style="font-weight: bold">Adverb</span>
+</span> </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">
+<span class="Smaller">
+<span style="font-weight: bold">Meaning</span>
+</span> </span>
+</p>
+</td>
+</tr>
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">:i </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">turn off case sensitivity, turn on case insensitivity </span>
+</p>
+</td>
+</tr>
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">:ignorecase </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">the long form of ":i" </span>
+</p>
+</td>
+</tr>
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">:c </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">turn on case sensitivity, or, turn off case insensitivity </span>
+</p>
+</td>
+</tr>
+<tr>
+<td align="center">
+<p>
+<span class="Smaller">:g </span>
+</p>
+</td>
+<td align="center">
+<p>
+<span class="hspace">&nbsp;&nbsp;</span>
+</p>
+</td>
+<td align="left">
+<p>
+<span class="Smaller">global match: find all matches </span>
+</p>
+</td>
+</tr>
+</table>
+</p>
+<p>As in the earlier tables, the list is not exhaustive, and I&rsquo;m not fully
+explaining each example. It&rsquo;s only meant to alert you to the existence of the
+concept of adverbs. As with the special characters, when we encounter any of
+these in the prototype, I will reintroduce the concept, and the effect of the
+particular adverb.</p>
+<h4 class="heading">2.2<tt>&nbsp;</tt>
+<a name="(part._.An._.Example._of._.Contract._.Language._in._a._.Regular._.Expression)">
+</a>An Example of Contract Language in a Regular Expression<span class="button-group">
+<a href="#(part._.An._.Example._of._.Contract._.Language._in._a._.Regular._.Expression)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h4>
+<p>
+<div class="SIntrapara">
+<blockquote class="refpara">
+<blockquote class="refcolumn">
+<blockquote class="refcontent">
+<p>The document cited here appears no longer to exist in the form it
+did when I took the example.</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</div>
+<div class="SIntrapara">Here, from the the Space Delta 12&rsquo;s SharePoint directory: <span style="font-style: italic">
+<a href="https://usaf.dps.mil/:f:/r/teams/SpaceDelta1212/Shared%20Documents/6.2%20Standard%20Contract%20Language?csf=1&amp;web=1&amp;e=fxMlYk
+" target="_blank">Documents/6.2 Standard Contract Language</a>
+</span>, within that, from the document <span style="font-style: italic">
+<a href="https://usaf.dps.mil/:w:/r/teams/SpaceDelta1212/Shared%20Documents/6.2%20Standard%20Contract%20Language/Contract%20Language%20FAQs.docx?d=w3281e4f66e7547fd83cc620bc505ee13&amp;csf=1&amp;web=1&amp;e=7Ppue8
+" target="_blank">Contract Language FAQs</a>
+</span>, is an example of a contract language template phrase.
+This is the sole example of contract language in that document:</div>
+</p>
+<p>
+<span class="Smaller">&rsquo;The contractor shall grant noncommercial rights [unlimited, government
+purpose, restricted, limited, SNLR, SBIR (Program will choose one of the data
+rights list in this bracket)] to all test related artifacts to
+the government who can use, modify, reproduce, release, or disclose technical
+data or computer software in whole or in part, in any manner, and for
+government test purposes, and to have or authorize others to do so IAW
+[DFARS 252.227]&rsquo;</span>
+</p>
+<p>Here, in the context of a Raku session, is the contract language phrase from
+above, converted into a regular expression:</p>
+<p>
+<table cellspacing="0" cellpadding="0" class="SVerbatim">
+<tr>
+<td>
+<p>
+<span class="stt">[0] &gt; my $contract_pattern_001 = (/'The contractor shall grant noncommercial '</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">'rights ' [unlimited|government\s+purpose|restricted|limited|SNLR|SBIR]</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">' to all test' &lt;[\s_-]&gt;+ 'related artifacts to the government who can use, '</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">'modify, reproduce, release, or disclose technical data or computer software '</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">'in whole or in part, in any manner, and for government test purposes, and to '</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">'have or authorize others to do so IAW [DFARS 252.227]'/);</span>
+</p>
+</td>
+</tr>
+</table>
+</p>
+<p>
+<div class="SIntrapara">
+<blockquote class="refparaleft">
+<blockquote class="refcolumnleft">
+<blockquote class="refcontent">
+<p>In the next paragraph, skip unwanted detail:<br/>
+<br/>
+<span class="Smaller">
+<span class="Smaller">
+<span class="Smaller">(2/7)</span>
+</span>
+</span>
+</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</div>
+<div class="SIntrapara">You can just accept my statement that this is a conversion to a
+regular expression, and move past the details to the next section,
+<a href="#%28part._.Grammars%29" data-pltdoc="x">Grammars</a>. However, if you want or need to fully understand, there are
+several things to know about the conversion:
+</div>
+<div class="SIntrapara">
+<ul class="compact">
+<li>
+<p>The Raku sandbox, also known as a <span style="font-weight: bold">r</span>ead, <span style="font-weight: bold">e</span>valuate,
+<span style="font-weight: bold">p</span>rint <span style="font-weight: bold">l</span>oop, or just REPL, provides a numbered prompt:
+"<span class="RktPn">[</span>
+<span class="RktVal">0</span>
+<span class="RktPn">]</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">
+<a href="file:///C:/Program%20Files/Racket/doc/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3e%29%29" class="RktValLink" data-pltdoc="x">&gt;</a>
+</span>
+<span class="RktMeta">
+</span>". The REPL is available by just typing the name of the
+language on the terminal command line. It&rsquo;s a great environment for
+testing Raku/Perl6 code</p>
+</li>
+<li>
+<p>So to not to require retyping the phrase/regular expression, it&rsquo;s placed into a
+meaningfully named variable <span class="RktSym">$contract_pattern_001</span>
+<span class="RktMeta">
+</span>. This variable
+is introduced as a "my" variable (allows co-existence with another
+variable of the same name), and is assigned by a single equals
+sign ("<span class="RktSym">
+<a href="file:///C:/Program%20Files/Racket/doc/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29" class="RktValLink" data-pltdoc="x">=</a>
+</span>
+<span class="RktMeta">
+</span>"): <span class="RktSym">my</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">$contract_pattern_001</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+<span class="RktSym">
+<a href="file:///C:/Program%20Files/Racket/doc/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29" class="RktValLink" data-pltdoc="x">=</a>
+</span>
+<span class="RktMeta">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="RktMeta">
+</span>
+</p>
+</li>
+<li>
+<p>The actual regular expression is contained between a pair of forward
+slashes ("<span class="RktSym">//</span>
+<span class="RktMeta">
+</span>")</p>
+</li>
+<li>
+<p>In accordance with the fact that to be meaningful, regular expression
+whitespace must be quoted or escaped, note that the regular expression
+consists of a series of single-quoted phrases. Quoting does not affect
+the literal matching of the alphabetic letters, and allows the
+interposition of spaces.</p>
+</li>
+<li>
+<p>
+<div class="SIntrapara">The list that, in the FAQ text, is square bracketed, double quoted, comma delimited,
+and accompanied by a note to the reader ... :
+</div>
+<div class="SIntrapara">
+<ul class="compact">
+<li>
+<p>"[unlimited, government purpose, restricted, limited, SNLR,
+      SBIR (Program will choose one of the data rights list in this
+      bracket)]"</p>
+</li>
+</ul>
+</div>
+</p>
+</li>
+<li>
+<p>
+<div class="SIntrapara">... is converted to a sub-expression that <span style="font-style: italic">alternates</span> on the
+different possibilities of what the user may enter:
+</div>
+<div class="SIntrapara">
+<ul class="compact">
+<li>
+<table cellspacing="0" cellpadding="0" class="SVerbatim" style="display: inline-table; vertical-align: text-top; margin-top: 0;">
+<tr>
+<td>
+<p>
+<span class="stt">[unlimited|government\s+purpose|restricted|limited|SNLR|SBIR]</span>
+</p>
+</td>
+</tr>
+</table>
+</li>
+<li>
+<p>Although we wrap the alternatives in a pair of square
+      brackets, just as in the FAQ text, there is a difference in the
+      function of square brackets between the FAQ, and the Raku code
+      that embodies them.</p>
+<p>In the FAQ, and in templates, the
+      square brackets are a typographical convention to denote user
+      choice among the elements in the brackets.</p>
+<blockquote class="refpara">
+<blockquote class="refcolumn">
+<blockquote class="refcontent">
+<p>In Raku regular expressions, parentheses ("()")
+denote a <span style="font-style: italic">capturing</span> group, which briefly stores
+whatever was matched, so it can be acted on after the
+match. Square brackets ("[]") denote a
+<span style="font-style: italic">non-capturing</span> group. Follow this link to see more
+about <span style="font-style: italic">
+<a href="                                                           https://docs.raku.org/language/regexes#Capturing                                                           " target="_blank">Capturing</a>
+</span>.      Follow this link to see more about <span style="font-style: italic">
+<a href="                                                                                                                                      https://docs.raku.org/language/regexes#Non-capturing_grouping                                                                                                                                      " target="_blank">Non-capturing grouping</a>
+</span>.</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>In the code snippet, they represent a grouping of
+      alternatives for matching during a parse.</p>
+</li>
+<li>
+<p>I omit the note, because the regular expression automatically verifies what
+      the note directed the user to do.</p>
+</li>
+<li>
+<p>
+<div class="SIntrapara">I introduce <a name="(elem._a._character._class._for._whitespace)">
+</a>a character class for whitespace: </div>
+<div class="SIntrapara">
+<table cellspacing="0" cellpadding="0" class="SVerbatim">
+<tr>
+<td>
+<p>
+<span class="stt">\s</span>
+</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="SIntrapara">It has a quantifier, a plus sign that denotes at least one, and
+      possibly any quantity of whitespace: </div>
+<div class="SIntrapara">
+<table cellspacing="0" cellpadding="0" class="SVerbatim">
+<tr>
+<td>
+<p>
+<span class="stt">\s+</span>
+</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="SIntrapara">Quantifying whitespace as "at least one, possibly many" allows
+      there to be a simple space, a linebreak, a tab, or more than one of any of these in a run.</div>
+</p>
+</li>
+</ul>
+</div>
+</p>
+</li>
+</ul>
+</div>
+</p>
+<p>
+<div class="SIntrapara">
+<span style="font-weight: bold">More Information About Regular Expressions</span>
+</div>
+<div class="SIntrapara">
+<ul class="compact">
+<li>
+<p>
+<span style="font-style: italic">
+<a href="https://docs.raku.org/language/regexes" target="_blank">Raku documentation on regular expressions</a>
+</span>
+</p>
+</li>
+</ul>
+</div>
+</p>
+<p>Here is an example of actually running a candidate phrase past the regular
+expression. The regular expression is now contained in the variable named
+<span class="RktSym">$contract_pattern_001</span>
+<span class="RktMeta">
+</span>.</p>
+<p>
+<table cellspacing="0" cellpadding="0" class="SVerbatim">
+<tr>
+<td>
+<p>
+<span class="stt">[1] &gt; say so 'The contractor shall grant noncommercial rights unlimited to '</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">~ 'all test related artifacts to the government who can use, modify, '</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">~ 'reproduce, release, or disclose technical data or computer software in '</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">~ 'whole or in part, in any manner, and for government test purposes, and '</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">~ 'to have or authorize others to do so IAW [DFARS 252.227]'</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">~~ $contract_pattern_001;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">True</span>
+</p>
+</td>
+</tr>
+</table>
+</p>
+<p>The "<span class="RktSym">True</span>
+<span class="RktMeta">
+</span>" at the end is significant, and very important, as it confirms
+that the text conforms to the regular expression.</p>
+<p>
+<div class="SIntrapara">
+<span style="font-weight: bold">More Information About The Raku Read-Evaluate-Print-Loop (REPL)</span>
+</div>
+<div class="SIntrapara">
+<ul class="compact">
+<li>
+<p>
+<span style="font-style: italic">
+<a href="https://docs.perl6.org/language/REPL" target="_blank">Raku documentation on the REPL</a>
+</span>
+</p>
+</li>
+</ul>
+</div>
+</p>
+<h3 class="heading">3<tt>&nbsp;</tt>
+<a name="(part._.Grammars)">
+</a>Grammars<span class="button-group">
+<a href="#(part._.Grammars)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h3>
+<p>Different people will tend to think of the term "grammar" differently based on
+their age. Grammar, in the context of English grammar, was once extensively
+drilled in schools. More recently English grammar is woven into reading and
+writing.</p>
+<p>What we discuss here is really not part of school grammars at all.</p>
+<p>A grammar, for our purposes, is not tied to a particular pre-existing language
+or rule set, but must be defined for the task at hand. Once it&rsquo;s defined, it
+stands as a tool to find, verify, or validate a sample.</p>
+<h4 class="heading">3.1<tt>&nbsp;</tt>
+<a name="(part._.Basic._.Facts._.About._.Grammars)">
+</a>Basic Facts About Grammars<span class="button-group">
+<a href="#(part._.Basic._.Facts._.About._.Grammars)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h4>
+<p>
+<div class="SIntrapara">
+<blockquote class="refpara">
+<blockquote class="refcolumn">
+<blockquote class="refcontent">
+<p>The term "regex" is obviously a shortening of the longer term
+"regular expression". In the Perl 5, or PCRE world, they could be used
+interchangeably. But in the context of Raku/Perl 6, the two terms have
+diverged slightly. The term "regular expression" is used for the non-grammar
+matching device, and regex is one class of the three grammar matching
+elements.</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</div>
+<div class="SIntrapara">Grammars are an extension of the concept of a regular expression.</div>
+</p>
+<p>Within a grammar, marshall numerous regular expressions to work on a
+document.</p>
+<h4 class="heading">3.2<tt>&nbsp;</tt>
+<a name="(part._.Three._.Element._.Types._.Within._.Grammars)">
+</a>Three Element Types Within Grammars<span class="button-group">
+<a href="#(part._.Three._.Element._.Types._.Within._.Grammars)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h4>
+<p>For grammars, the expressions are one of three types, named with the
+keywords:</p>
+<ul class="compact">
+<li>
+<p>Token</p>
+</li>
+<li>
+<p>Regex</p>
+</li>
+<li>
+<p>Rule</p>
+</li>
+</ul>
+<p>"Token" is, by far, the most common of these three, as it&rsquo;s optimized for the
+most common cases. In fact, it&rsquo;s the only type of expression used in this proof-
+of-concept/prototype.</p>
+<p>
+<div class="SIntrapara">
+<blockquote class="refparaleft">
+<blockquote class="refcolumnleft">
+<blockquote class="refcontent">
+<p>In the next paragraph, skip unwanted detail:<br/>
+<br/>
+<span class="Smaller">
+<span class="Smaller">
+<span class="Smaller">(3/7)</span>
+</span>
+</span>
+</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</div>
+<div class="SIntrapara">If you are reading this paper non-technically, feel free to skip to the
+next subsection, <a href="#%28part._.An._.Example._of._.Contract._.Language._in._a._.Grammar%29" data-pltdoc="x">An Example of Contract Language in a Grammar</a>.
+However, if you want, or need to know more, please continue reading.</div>
+</p>
+<p>Each of these type of expressions, token, regex, and rule, starts a pattern
+match. But each has it&rsquo;s own set of initial assumptions regarding:</p>
+<ul>
+<li>
+<p>
+<span style="font-weight: bold">Whitespace</span>
+</p>
+<p>If there is  <a href="#%28elem._whitespace%29" data-pltdoc="x">literal whitespace</a> in the
+matching expression, is it significant in the actual match? You may assume
+this to always be true, but it&rsquo;s not.</p>
+<details class="inline-details">
+<summary>
+<p>Tokens, the form of expression most optimized for ease-of-use, start with an
+assumption that literal whitespace serves its reader&rsquo;s immediate needs for
+readability. The whitespace so used does not have any impact on the string to
+be matched. To acheive a match with the string to be matched, use written-out
+whitespace notation, such as:
+<span class="RktSym">\s+</span>
+<span class="RktMeta">
+</span> or <span class="RktSym">&lt;ws&gt;</span>
+<span class="RktMeta">
+</span>.</p></summary>
+<span>
+<p>
+<div class="SIntrapara">In English, spaces are a well-established way of indicating a transition in
+word, thought, or meaning. Some users put:
+</div>
+<div class="SIntrapara">
+<ul>
+<li>
+<p>A pair of spaces after a sentence-terminating period.</p>
+</li>
+<li>
+<p>A pair, or more, of line-ends as the usual separator for paragraphs.</p>
+</li>
+<li>
+<p>Tabs, to indicate subordination of a line to a prior line, or to appear between values in a table.</p>
+</li>
+</ul>
+</div>
+</p>
+<blockquote class="refpara">
+<blockquote class="refcolumn">
+<blockquote class="refcontent">
+<p>A token is any contiguous span of text (one or more Unicode
+code-points) that a particular processing stage, such as a lexer, parser,
+sentence-segmenter, or grammar rule&#8212;treats as a single, indivisible symbol
+in its working vocabulary.</p>
+<p>The span can be shorter than a conventional &#8220;word&#8221; (e.g., the atom \d in a
+regex) or much larger, up to an entire sentence or paragraph, provided that
+the current stage neither consults nor exposes the span&#8217;s internal makeup.</p>
+<p>The same physical text can therefore be a single token at one layer (a
+sentence token for a sentence tokenizer, or a paragraph token for a
+document-chunker) while being decomposed into many smaller tokens: words,
+morphemes, characters, regex atoms at deeper or different layers.</p>
+<p>
+<span style="font-weight: bold">Key idea:</span> &#8220;Token&#8221; is always relative to who is looking. If the algorithm
+refuses to peek inside, it&#8217;s a token&#8212;no matter how much whitespace,
+punctuation, or sub-structure the span might contain.</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Whitespace is intrinsic to the way that we delimit words in a
+natural language such as English. Words, delimited by whitespace are, in
+effect, and at some level, <span style="font-style: italic">tokens</span>.</p>
+<p>With grammars, you write patterns in regular expressions to parse English.
+Because the literal match tokens then map to the ones used in English, you
+may percieve the pattern to be written in English, but in the regular expression language that you use to write the pattern is definitely
+<span style="font-weight: bold">not</span> English.</p>
+<p>
+<div class="SIntrapara">A couple of thoughts can highlight this fact:
+</div>
+<div class="SIntrapara">
+<ul>
+<li>
+<p>
+<div class="SIntrapara">You could use the same language with different patterns to match
+</div>
+<div class="SIntrapara">
+<ul class="compact">
+<li>
+<p>French,</p>
+</li>
+<li>
+<p>Italian,</p>
+</li>
+<li>
+<p>DNA base pairs,</p>
+</li>
+<li>
+<p>IP addresses.</p>
+</li>
+</ul>
+</div>
+<div class="SIntrapara">Just as the pattern itself is not any of those things, it is also not
+English.</div>
+</p>
+</li>
+<li>
+<p>While the tokens of the regular expression, and the larger grammar that
+manages them, are logically related across levels, they do not map to
+words, sentences, or paragraphs. They often describe regions of text, or
+conditions around the region of text, repetition,  that
+are at levels much bigger than sentences, or paragraphs, or smaller than
+single words. While it&rsquo;s not difficult to understand them, reading them
+definitely incurs a <span style="font-style: italic">different</span> cognitive load than reading
+English.</p>
+</li>
+</ul>
+</div>
+</p>
+</span>
+</details>
+<br/>
+<br/>
+<p>Just as the cognitive load of reading unspaced English words is reduced by
+adding spaces, the cognitive load of reading and understanding regular
+expressions and grammars is also reduced by allowing spaces.</p>
+</li>
+<li>
+<p>
+<span style="font-weight: bold">Backtracking</span>: If the expression encounters a non-match, does it back up to a decision fork, take an alternate path, and try again?</p>
+</li>
+<li>
+<p>
+<span style="font-weight: bold">Anchoring</span>: Does the expression assume anything about where it starts and stops matching?</p>
+</li>
+</ul>
+<h5 class="heading">3.2.1<tt>&nbsp;</tt>
+<a name="(part._.Token)">
+</a>Token<span class="button-group">
+<a href="#(part._.Token)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<p>A <span style="font-weight: bold">
+<span style="font-style: italic">token</span>
+</span> assumes <span style="font-weight: bold">
+<span style="font-style: italic">no</span> backtracking</span>,
+<span style="font-weight: bold">whitespace <span style="font-style: italic">in</span>significant</span>, and the expression is <span style="font-weight: bold">
+<span style="font-style: italic">anchored to
+begin and end matching per anchors given in the expression</span>
+</span>.</p>
+<p>Because of no backtracking (which can add significant time), tokens are fastest
+to arrive at the answer of whether the expression matches, or fails to match.
+For this reason, tokens are usually the most likely used type of expression in a
+grammar.</p>
+<h5 class="heading">3.2.2<tt>&nbsp;</tt>
+<a name="(part._._._._._._._._._._._._._.Regex._._._._._._._._._._._._)">
+</a>Regex<span class="button-group">
+<a href="#(part._._._._._._._._._._._._._.Regex._._._._._._._._._._._._)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<p>A <span style="font-weight: bold">
+<span style="font-style: italic">regex</span>
+</span> assumes <span style="font-weight: bold">
+<span style="font-style: italic">backtracking</span>
+</span>,
+<span style="font-weight: bold">whitespace <span style="font-style: italic">significant</span>
+</span>, and the expression is <span style="font-weight: bold">
+<span style="font-style: italic">anchored to
+begin and end matching per anchors given in the expression</span>
+</span>.</p>
+<p>Because of backtracking, regexes are the most versatile way to allow several
+different ways of matching in one exprission.</p>
+<h5 class="heading">3.2.3<tt>&nbsp;</tt>
+<a name="(part._._._._._._._._._._._._._.Rule._._._._._._._._._._._._)">
+</a>Rule<span class="button-group">
+<a href="#(part._._._._._._._._._._._._._.Rule._._._._._._._._._._._._)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<p>A <span style="font-weight: bold">
+<span style="font-style: italic">rule</span>
+</span> assumes <span style="font-weight: bold">
+<span style="font-style: italic">backtracking</span>
+</span>,
+<span style="font-weight: bold">whitespace <span style="font-style: italic">in</span>significant</span>, and the expression is <span style="font-weight: bold">
+<span style="font-style: italic">anchored to
+the current start point to the end, or, at top-level usage it assumes anchoring
+at each end, meaning it tries to match the entire string</span>
+</span>.</p>
+<p>All three types can be made to deviate from their initial assumptions via
+the use of <span style="font-weight: bold">
+<span style="font-style: italic">adverbs</span>
+</span> as described for regular expressions.</p>
+<h4 class="heading">3.3<tt>&nbsp;</tt>
+<a name="(part._.An._.Example._of._.Contract._.Language._in._a._.Grammar)">
+</a>An Example of Contract Language in a Grammar<span class="button-group">
+<a href="#(part._.An._.Example._of._.Contract._.Language._in._a._.Grammar)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h4>
+<p>
+<a name="(idx._(gentag._0))">
+</a>
+<a name="(idx._(gentag._1))">
+</a>
+Here, from the Space Delta 12&rsquo;s SharePoint directory:
+<span style="font-style: italic">
+<a href="                   https://usaf.dps.mil/teams/SpaceDelta1212/Shared%20Documents/Forms/AllItems.aspx?csf=1&amp;web=1&amp;e=fxMlYk&amp;CID=752984c8%2D1fed%2D4964%2Da261%2D1fd702ed4784&amp;FolderCTID=0x01200068FB053FCE1CE64B8B3B2068214A9170&amp;id=%2Fteams%2FSpaceDelta1212%2FShared%20Documents%2F6%2E2%20Standard%20Contract%20Language&amp;viewid=3d842a8e%2Dcb3c%2D41fa%2Db24c%2Da67fa47c9539                   " target="_blank">Documents/6.2 Standard Contract Language</a>
+</span>,
+within that, from the PowerPoint slide deck named for the Standard Contract Language Working Group: <span style="font-style: italic">
+<a href="                                                                                                                       https://usaf.dps.mil/:p:/r/teams/SpaceDelta1212/Shared%20Documents/6.2%20Standard%20Contract%20Language/SCLWG%20-%209%20Aug%2023%20SIF.pptx?d=wf4f45312f8504bd3ad22bfee5463c2e5&amp;csf=1&amp;web=1&amp;e=emvxwh                                                                                                                       " target="_blank">SCLWG - 9 Aug 23 SIF.pptx</a>
+</span> are four examples of <span style="font-style: italic">shall statements</span> in operational test &amp; training infrastructure (OTTI) contract language phrasing, regarding:</p>
+<ul>
+<li>
+<p>network access:</p>
+<p>
+<span class="Smaller">"The contractor shall grant government and associated support contractors access
+to networks, test software, simulation tools, and engineering models utilized
+in the test program upon contract initiation and throughout the system
+lifecycle."</span>
+</p>
+</li>
+<li>
+<p>planning:</p>
+<p>
+<span class="Smaller">"The contractor shall assemble, integrate, and test software and hardware, prior
+to installation."</span>
+</p>
+</li>
+<li>
+<p>SMEs:</p>
+<p>
+<span class="Smaller">"The contractor shall provide SME support to all Joint Reliability and
+Maintainability Evaluation Team (JRMET) activities, as requested by the
+government."</span>
+</p>
+</li>
+<li>
+<p>data rights:</p>
+<p>
+<span class="Smaller">&rsquo;The contractor shall employ M&amp;S capabilities for the development, test,
+verification, and validation of the item under test and provide
+"unlimited/government purpose" rights for all M&amp;S capabilities developed
+for this purpose.&rsquo;</span>
+</p>
+</li>
+</ul>
+<p>These four statements range in complexity from simplest to moderately more
+complex, and form a ladder for staged explanation of how to convert them to
+grammar components.</p>
+<p>
+<div class="SIntrapara">
+<blockquote class="refparaleft">
+<blockquote class="refcolumnleft">
+<blockquote class="refcontent">
+<p>In the next paragraph, skip unwanted detail:<br/>
+<br/>
+<span class="Smaller">
+<span class="Smaller">
+<span class="Smaller">(4/7)</span>
+</span>
+</span>
+</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</div>
+<div class="SIntrapara">The remainder of this subsection goes into technical detail about constructing
+tokens. If you wish to skip, you can go on to
+<a href="#%28part._.Interactive._.Code%2C._.Input%2C._and._.Output._.Expositions%29" data-pltdoc="x">Interactive Code, Input, and Output Expositions</a>.</div>
+</p>
+<h5 class="heading">3.3.1<tt>&nbsp;</tt>
+<a name="(part._.Establishing._the._.Token)">
+</a>Establishing the Token<span class="button-group">
+<a href="#(part._.Establishing._the._.Token)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<p>I need to choose one of the three types of components: <span class="RktSym">token</span>
+<span class="RktMeta">
+</span>,
+<span class="RktSym">regex</span>
+<span class="RktMeta">
+</span>, or <span class="RktSym">rule</span>
+<span class="RktMeta">
+</span>. I don&rsquo;t want this script to be too slow, so I
+choose <span class="RktSym">token</span>
+<span class="RktMeta">
+</span>, which, as described under the section <a href="#%28part._.Token%29" data-pltdoc="x">Token</a>,
+either fails or passes fast.</p>
+<p>
+<div class="SIntrapara">The skeleton of the first token looks as follows:
+</div>
+<div class="SIntrapara">
+<table cellspacing="0" cellpadding="0" class="SVerbatim">
+<tr>
+<td>
+<p>
+<span class="stt">token network-access {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+</table>
+</div>
+</p>
+<p>The first statement, on network access, is repeated here for reference,</p>
+<p>
+<span class="Smaller">"The contractor shall grant government and associated support contractors access
+to networks, test software, simulation tools, and engineering models utilized
+in the test program upon contract initiation and throughout the system
+lifecycle."</span>
+</p>
+<p>This statement doesn&rsquo;t have any internal list of alternatives, as the one from
+<a href="#%28part._.An._.Example._of._.Contract._.Language._in._a._.Regular._.Expression%29" data-pltdoc="x">An Example of Contract Language in a Regular Expression</a> had, so I won&rsquo;t
+need to take any action to allow alternates between those.</p>
+<p>From a grammar point of view, it&rsquo;s formed <span style="font-style: italic">mostly</span> by a chain of literal
+American English alphabetic characters.
+<a href="#%28elem._literal-match._characters._can._be._enumerated._as%29" data-pltdoc="x">Remember that these are directly matchable by their exact regular expression counterpart</a>.</p>
+<p>Keeping the whitespace in place marks the places I&rsquo;ll need to provide for it in
+the token.</p>
+<p>The remaining exceptions are the ending period and commas. I&rsquo;ll leave those in
+place too, so I can just quote or escape them.</p>
+<p>
+<table cellspacing="0" cellpadding="0" class="SVerbatim">
+<tr>
+<td>
+<p>
+<span class="stt">token network-access {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">The contractor shall grant government and associated support contractors access</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="stt">to networks, test software, simulation tools, and engineering models utilized</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="stt">in the test program upon contract initiation and throughout the system</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="stt">lifecycle.</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+</table>
+</p>
+<p>If it looks like I just copied and pasted the entire contents of the first phrase in,
+I did! For most cases, the most effective way to populate the token text is to
+just copy the text as-is, and paste it into the token body.</p>
+<h5 class="heading">3.3.2<tt>&nbsp;</tt>
+<a name="(part._.Escaping._.Commas._and._.Periods)">
+</a>Escaping Commas and Periods<span class="button-group">
+<a href="#(part._.Escaping._.Commas._and._.Periods)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<p>Commas and
+periods need to be quoted or escaped in the token, to allow them to match the
+character that they are. Escaping, in these cases, can be done either by quoting
+with single quotes, or by preceding the character with a backslash. Here, I&rsquo;ve
+highlighted just quoted commas and the escaped period, and replaced everything
+else with three dots (ellipses):</p>
+<p>
+<table cellspacing="0" cellpadding="0" class="SVerbatim">
+<tr>
+<td>
+<p>
+<span class="stt">...</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">... ',' ... ',' ... ',' ...</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">... \.</span>
+</p>
+</td>
+</tr>
+</table>
+</p>
+<p>On any of these characters, I could have used <span style="font-style: italic">either</span> surrounding single
+quotes, <span style="font-style: italic">or</span> a preceding backslash to escape. It just happenstance that
+I consistently used single quotes around the commas, and a backslash in front of
+the period. The important fact is that they all had to be quoted, or escaped
+somehow.</p>
+<h5 class="heading">3.3.3<tt>&nbsp;</tt>
+<a name="(part._.Representing._.Interword._.Whitespace)">
+</a>Representing Interword Whitespace<span class="button-group">
+<a href="#(part._.Representing._.Interword._.Whitespace)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<p>Whitespace occurs between words, but is not necessarily a single, white, space.
+It might be that the words bracket the end of a line, with a space also in the
+mix. It might be that a tab is used to align the text.</p>
+<p>
+<a href="#%28elem._a._character._class._for._whitespace%29" data-pltdoc="x">I said earlier that backslash-s-plus</a> ("<span class="RktSym">\s+</span>
+<span class="RktMeta">
+</span>") is appropriate for matching
+a space, a tab, a linebreak, or more than one of those. I&rsquo;ll use that sequence to match
+interword spaces, since the words may occur on either side of one space, more
+than one space, a tab, a linebreak, or any combination of those in a run:</p>
+<p>
+<table cellspacing="0" cellpadding="0" class="SVerbatim">
+<tr>
+<td>
+<p>
+<span class="stt">... grant \s+ government \s+ and \s+ associated \s+ support \s+ contractors ...</span>
+</p>
+</td>
+</tr>
+</table>
+</p>
+<h5 class="heading">3.3.4<tt>&nbsp;</tt>
+<a name="(part._.Abstracting._.Repeated._.Patterns._.Into._.Subordinate._.Tokens)">
+</a>Abstracting Repeated Patterns Into Subordinate Tokens<span class="button-group">
+<a href="#(part._.Abstracting._.Repeated._.Patterns._.Into._.Subordinate._.Tokens)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<p>Note that each of the "shall" statements introduced in subsection
+<a href="#%28part._.An._.Example._of._.Contract._.Language._in._a._.Grammar%29" data-pltdoc="x">An Example of Contract Language in a Grammar</a> begins with the same
+phrase:</p>
+<p>
+<span class="Smaller">"The contractor shall "</span>
+</p>
+<p>The word "shall" is important in a contract, and should never be replaced by
+similar-meaning words, such as "must", "should", "will" or others. For this
+reason, and because it&rsquo;s used throughout the corpus of statements, I&rsquo;ll abstract
+this phrase out, into its own token:</p>
+<p>
+<table cellspacing="0" cellpadding="0" class="SVerbatim">
+<tr>
+<td>
+<p>
+<span class="stt">token contractor-shall {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">The \s+ contractor \s+ shall \s+</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+</table>
+</p>
+<p>This defines it in its own token, <span class="RktSym">&lt;contractor-shall&gt;</span>
+<span class="RktMeta">
+</span> the critical terms.</p>
+<p>Here is what we have, so far:</p>
+<p>
+<table cellspacing="0" cellpadding="0" class="SVerbatim">
+<tr>
+<td>
+<p>
+<span class="stt">token network-access {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">&lt;contractor-shall&gt; grant \s+ government \s+ and \s+ associated \s+</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">support \s+ contractors \s+ access \s+ to \s+ networks ',' \s+ test \s+</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">software ',' \s+ simulation \s+ tools ',' \s+ and \s+ engineering \s+</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">models \s+ utilized \s+ in \s+ the \s+ test \s+ program \s+ upon \s+</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">contract \s+ initiation \s+ and \s+ throughout \s+ the</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">\s+ system \s+ lifecycle \.</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+</table>
+</p>
+<p>The first token is almost done, but I still have some environmental details to
+address.</p>
+<p>The text that we&rsquo;ll be comparing will coexist with other paragraphs, so
+they may be separated by one or more blank lines. To accomodate the possibility
+of none, one, or several blank lines before the paragraph, I add the symbol
+sequence <span class="RktSym">\n*</span>
+<span class="RktMeta">
+</span> before the lines start. The sequence backslash-n
+("<span class="RktSym">\n</span>
+<span class="RktMeta">
+</span>") is a line-end, and asterisk, or star, <span class="RktSym">
+<a href="file:///C:/Program%20Files/Racket/doc/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="RktValLink" data-pltdoc="x">*</a>
+</span>
+<span class="RktMeta">
+</span> is a quantifier,
+denoting none, one, or several of whatever symbol preceded it:</p>
+<p>
+<table cellspacing="0" cellpadding="0" class="SVerbatim">
+<tr>
+<td>
+<p>
+<span class="stt">token network-access {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">\n*</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">&lt;contractor-shall&gt; grant \s+ government \s+ and \s+</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">associated \s+ support \s+ contractors \s+ access \s+ to \s+ networks</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">',' \s+ test \s+ software ',' \s+ simulation \s+ tools ',' \s+ and \s+</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">engineering \s+ models \s+ utilized \s+ in \s+ the \s+ test \s+ program</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">\s+ upon \s+ contract \s+ initiation \s+ and \s+ throughout \s+ the</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">\s+ system \s+ lifecycle \.</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+</table>
+</p>
+<p>In building out the specific contract language tokens, I rely heavily on
+the <span class="RktSym">Grammar::Trace</span>
+<span class="RktMeta">
+</span> module to confirm that it is finding and processing
+text related to each of contract-language-specific tokens. Grammar::Trace
+only shows a small part of the first line of each match. If you need to see
+text near the end of a long match, it won&rsquo;t show in the output</p>
+<p>To force display of the whole match, we can use in-line code. Raku procedural
+code (as opposed to Raku grammar code) can be inserted between a pair of curly
+brackets ("<span class="RktPn">{</span>
+<span class="RktPn">}</span>
+<span class="RktMeta">
+</span>"). Within these, the keyword <span class="RktSym">say</span>
+<span class="RktMeta">
+</span> prints to the
+screen, and a pre-defined variable dollar-cent ("<span class="RktSym">$&#162;</span>
+<span class="RktMeta">
+</span>") holds the matched
+value. The cent character ("<span class="RktSym">&#162;</span>
+<span class="RktMeta">
+</span>") is difficult to type from a standard
+keyboard. This difficulty is the reason that I store the expression that
+contains it right in the code. I only want this expression to work while
+debugging, so it normally is commented, that is, it has a pound, or hash sign
+("#") at the start, or leftward end, of the line.</p>
+<blockquote class="refpara">
+<blockquote class="refcolumn">
+<blockquote class="refcontent">
+<p>In MS-DOS, MS-CMD, or MS-PowerShell sessions, Unicode
+characters such as ("<span class="RktSym">&#12300;</span>
+<span class="RktMeta">
+</span>") and ("<span class="RktSym">&#12301;</span>
+<span class="RktMeta">
+</span>") will show as printable
+sequences of ASCII and upper_ASCII characters. "<span class="RktSym">&#12300;</span>
+<span class="RktMeta">
+</span>" will show as:
+"<span class="RktSym">&#960;&#199;&#238;</span>
+<span class="RktMeta">
+</span>", and "<span class="RktSym">&#12301;</span>
+<span class="RktMeta">
+</span>" will show as "<span class="RktSym">&#960;&#199;&#236;</span>
+<span class="RktMeta">
+</span>".</p>
+<p>It&rsquo;s a known shortcoming of the Microsoft terminal windows that they do not
+support Unicode. There seems to be no way to set them to do so.</p>
+<p>In a Linux or Unix terminal session, characters such as ("<span class="RktSym">&#12300;</span>
+<span class="RktMeta">
+</span>") and
+("<span class="RktSym">&#12301;</span>
+<span class="RktMeta">
+</span>") appear as intended.</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>To delimit this output from surrounding text output, I use special brackets.
+These look like an upper-left corner ("<span class="RktSym">&#12300;</span>
+<span class="RktMeta">
+</span>"), and a lower right corner
+("<span class="RktSym">&#12301;</span>
+<span class="RktMeta">
+</span>").  These are what Raku uses in its own diagnostic output. Since
+these brackets are not players in Raku&rsquo;s literal match character repertoire
+(as discussed in <a href="#%28part._.Extending._the._.Basic._.Regular._.Expression%29" data-pltdoc="x">Extending the Basic Regular Expression</a>),
+they each need to be quoted between a pair of single quotes (" ' ' ").
+I also use a concatenation operator, a single tilde ("<span class="RktSym">~</span>
+<span class="RktMeta">
+</span>"), to chain
+everything together:</p>
+<p>
+<span class="stt">#{say </span>
+<span class="stt">&rsquo;</span>
+<span class="stt">&#12300;</span>
+<span class="stt">&rsquo;</span>
+<span class="stt"> ~ $&#162; ~ </span>
+<span class="stt">&rsquo;</span>
+<span class="stt">&#12301;</span>
+<span class="stt">&rsquo;</span>
+<span class="stt">;}</span>
+</p>
+<p>This completes the overall pattern for the first contract-language-specific
+token. Here it is:</p>
+<p>
+<table cellspacing="0" cellpadding="0" class="SVerbatim">
+<tr>
+<td>
+<p>
+<span class="stt">token network-access {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">\n*</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">&lt;contractor-shall&gt; grant \s+ government \s+ and \s+</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">associated \s+ support \s+ contractors \s+ access \s+ to \s+ networks</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">',' \s+ test \s+ software ',' \s+ simulation \s+ tools ',' \s+ and \s+</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">engineering \s+ models \s+ utilized \s+ in \s+ the \s+ test \s+ program</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">\s+ upon \s+ contract \s+ initiation \s+ and \s+ throughout \s+ the</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">\s+ system \s+ lifecycle \.</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">#{say '&#12300;' ~ $&#162; ~ '&#12301;';}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+</table>
+</p>
+<p>The tokens on <span style="font-weight: bold">
+<span class="RktSym">&lt;planning&gt;</span>
+<span class="RktMeta">
+</span>
+</span>, <span style="font-weight: bold">
+<span class="RktSym">&lt;sme-support&gt;</span>
+<span class="RktMeta">
+</span>
+</span> and <span style="font-weight: bold">
+<span class="RktSym">&lt;data-rights&gt;</span>
+<span class="RktMeta">
+</span>
+</span> all follow the same pattern as <span class="RktSym">network-access</span>
+<span class="RktMeta">
+</span>, with
+the addition of two more subordinate tokens that are useful:</p>
+<ul class="compact">
+<li>
+<p>
+<div class="SIntrapara">
+<span style="font-weight: bold">
+<span class="RktSym">&lt;binom-and&gt;</span>
+<span class="RktMeta">
+</span>
+</span> for "binomial and" is useable wherever pairs
+           of nouns, like:
+           </div>
+<div class="SIntrapara">
+<ul>
+<li>
+<p>"software" and "hardware",</p>
+</li>
+<li>
+<p>"modeling" and "simulation",</p>
+</li>
+<li>
+<p>"verification" and "validation".</p>
+</li>
+</ul>
+</div>
+<div class="SIntrapara">occur together. Pairs like these occur so often, in both written and
+           spoken text, that they have a collective name: <span style="font-style: italic">binomials</span>. In
+           addition to having their own collective noun, they also follow their
+           own convention as to the delimiting "and". It&rsquo;s often, but not
+           necessarily, summarized to an ampersand ("<span class="RktSym">&amp;</span>
+<span class="RktMeta">
+</span>"). It&rsquo;s defined
+           like this:
+           </div>
+<div class="SIntrapara">
+<table cellspacing="0" cellpadding="0" class="SVerbatim">
+<tr>
+<td>
+<p>
+<span class="stt">token binom-and {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="stt">|and</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="stt">|'&amp;'</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="SIntrapara">The assumption here is that having an "and", or an ampersand should not
+           necessarily render a contract invalid, so either is allowed.
+x</div>
+</p>
+</li>
+<li>
+<p>
+<div class="SIntrapara">
+<span style="font-weight: bold">
+<span class="RktSym">&lt;m-and-s&gt;</span>
+<span class="RktMeta">
+</span>
+</span> for any of "modeling and simulation", or
+"modeling and simulation (M&amp;S)", "mod &amp; sim", or "M&amp;S". It&rsquo;s defined
+like this:
+</div>
+<div class="SIntrapara">
+<table cellspacing="0" cellpadding="0" class="SVerbatim">
+<tr>
+<td>
+<p>
+<span class="stt">token m-and-s {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+<span class="stt">:i M[od[eling]?]? \s* ['&amp;'|and] \s* S[im[ulation]?]? :!i [\s '(M&amp;S)']?</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+</table>
+</div>
+</p>
+</li>
+</ul>
+<p>This concludes the design considerations that go into creating this grammar.
+Some of the considerations may be somewhat contrived, but the point is that we
+can define exactly what is permitted.</p>
+<p>If you&rsquo;d like to see the entire completed grammar, it&rsquo;s numbered lines of the
+interactive code sample at the end of the next section.</p>
+<p>
+<div class="SIntrapara">
+<span style="font-weight: bold">More Information About Grammars</span>
+</div>
+<div class="SIntrapara">
+<ul class="compact">
+<li>
+<p>
+<span style="font-style: italic">
+<a href="https://docs.raku.org/language/grammar_tutorial" target="_blank">Raku tutorial on grammars</a>
+</span>
+</p>
+</li>
+<li>
+<p>
+<span style="font-style: italic">
+<a href="https://docs.raku.org/language/grammars" target="_blank">Raku documentation on grammars</a>
+</span>
+</p>
+</li>
+</ul>
+</div>
+</p>
+<h4 class="heading">3.4<tt>&nbsp;</tt>
+<a name="(part._.Interactive._.Code,._.Input,._and._.Output._.Expositions)">
+</a>Interactive Code, Input, and Output Expositions<span class="button-group">
+<a href="#(part._.Interactive._.Code,._.Input,._and._.Output._.Expositions)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h4>
+<p>This subsection contains interactive samples of code, sample input, and output.</p>
+<p>They are interactive in that they&rsquo;ll respond with tooltips as you move the
+mouse cursor toward the numbered lines from the right-hand margin. Moving
+leftward toward a particular section, paragraph or line will highlight it in
+a contrasting color, and give increasingly focused and detailed tooltip notes on
+each.</p>
+<blockquote class="refparaleft">
+<blockquote class="refcolumnleft">
+<blockquote class="refcontent">
+<p>In the next paragraph, skip unwanted detail:<br/>
+<br/>
+<span class="Smaller">
+<span class="Smaller">
+<span class="Smaller">(5/7)</span>
+</span>
+</span>
+</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>If you don&rsquo;t need to peruse the code, input, or output, you may want to skip to
+<a href="#%28part._.Next._.Steps%29" data-pltdoc="x">Next Steps</a>, or <a href="#%28part._.Adding._.Capabilities._to._the._.Templates%29" data-pltdoc="x">Adding Capabilities to the Templates</a>.</p>
+<p>I use an actively responding code sample like this to focus the explanations
+into tight apposition with the code, input, or output that each explains.</p>
+<p>
+<div class="SIntrapara">As practical notes,
+</div>
+<div class="SIntrapara">
+<ul class="compact">
+<li>
+<p>The line-numbered code sample below is mildly <span style="font-style: italic">interactive</span>, in that
+mousing in from the right-hand margin reveals progressively more, and in
+greater detail about each part of the code. The section of code under
+discussion will be highlighted in a contrasting rectangle, and after a
+moment, a tooltip explaining the highlighted code will appear.</p>
+</li>
+<li>
+<p>To peruse the code with tooltips, a corded mouse may cause the cursor
+to rebound or wander due to residual springiness it its wire. This is a
+good place to use your fingers on a trackpad, if your computer has one.</p>
+</li>
+<li>
+<p>If you mouse over the code, and see a gray highlight, but no tooltip,
+that&rsquo;s because the browser is not selected. Just click on the document in
+the browser, and the tool tips will start to appear with the gray
+highlights.</p>
+<p>In some browsers, especially when they have sat on the page
+for awhile, the tool tip behavior stops, but can be immediately returned
+by doing a browser refresh.</p>
+</li>
+<li>
+<p>Generally, you should mouse over inter-text space at the right of a
+block, or line of code, to see the highlight and associated tooltip.
+Mousing over the actual text they But, some of the more arcane text
+symbols are tool-tipped, with the tool tip reveal <span style="font-style: italic">requiring</span>
+mousing directly over the character. If text or characters look
+extra-scary, or mysterious, try mousing over them to see the explication.</p>
+<p>When there are repeated instances of a tool-tipped
+text, the first one, usually highest in the code exposition, may be the
+only one actually tool-tipped and fully explained. Other instances of
+the same text, lower in the code exposition, will ideally mention the
+line number of the first description.</p>
+</li>
+</ul>
+</div>
+</p>
+<h5 class="heading">3.4.1<tt>&nbsp;</tt>
+<a name="(part._.Interactive._.Code._.Exposition._of._the._.Grammar)">
+</a>Interactive Code Exposition of the Grammar<span class="button-group">
+<a href="#(part._.Interactive._.Code._.Exposition._of._the._.Grammar)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<p>The numbered lines in this section represent the entire program, or
+active template for our toy contract language checker.</p>
+<p>&lt;!&ndash; Replace with "./Contract_Language/explicate-OTTI-contract-language-grammar.html - Shortcut.lnk" &ndash;&gt;</p>
+<h5 class="heading">3.4.2<tt>&nbsp;</tt>
+<a name="(part._~0a._._._._._._._._._._._._.Interactive._.Exposition._of._the._.Sample._.Contract._.Language._.File._._._._._._._._._._._._)">
+</a>Interactive Exposition of the Sample Contract Language<span class="button-group">
+<a href="#(part._~0a._._._._._._._._._._._._.Interactive._.Exposition._of._the._.Sample._.Contract._.Language._.File._._._._._._._._._._._._)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<p>The following text is an example of contract language that acts as a test
+for the grammar. This test is in the nature of verification, not validation.
+Validation would be running the verified test against actual contract language.</p>
+<p>It could also be considered a meta-test, a test of the test, before the test
+is actually used on real contract language.</p>
+<p>Finally, this is a more human readable version of acceptable contract language
+than you might get from a grammar.</p>
+<p>You can mouse over the numbered lines from the right-hand margin and see
+tooltips that explain them. Moving leftward toward a given section, paragraph,
+or line will highlight that section, or line and give increasingly detailed/
+notes on each.</p>
+<p>&lt;!&ndash; Replace with "./Contract_Language/explicate-OTTI-contract-language-examples - Copy.html" &ndash;&gt;</p>
+<h5 class="heading">3.4.3<tt>&nbsp;</tt>
+<a name="(part._~0a.Interactive._.Exposition._of._the._.Terminal._.Session._.Output)">
+</a>Interactive Exposition of the Terminal Session Output<span class="button-group">
+<a href="#(part._~0a.Interactive._.Exposition._of._the._.Terminal._.Session._.Output)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<p>For this simple prototype, we rely on the terminal output effected by the
+<span class="RktSym">Grammar::Tracer</span>
+<span class="RktMeta">
+</span> module as the indicator of progress and compliance
+of the contract language to the grammar.</p>
+<p>In the long run, we can build it into the system to alert the user to
+unacceptable contract language by displaying to an interface or dashboard.</p>
+<p>&lt;!&ndash; Replace with "./Contract_Language/explicate-template-run-001.html" &ndash;&gt;</p>
+<h3 class="heading">4<tt>&nbsp;</tt>
+<a name="(part._.Next._.Steps)">
+</a>Next Steps<span class="button-group">
+<a href="#(part._.Next._.Steps)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h3>
+<h4 class="heading">4.1<tt>&nbsp;</tt>
+<a name="(part._.Marshalling._.Contract._.Language._and._.Grammarizing._.It)">
+</a>Marshalling Contract Language and Grammarizing It<span class="button-group">
+<a href="#(part._.Marshalling._.Contract._.Language._and._.Grammarizing._.It)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h4>
+<p>If this plan is considered to be useful, next steps would involve marshalling
+the contract language into a repository or database.</p>
+<p>I&rsquo;d start with a database table for standard contract language. I&rsquo;d build the
+records around each piece of contract language as boilerplate.</p>
+<p>When I&rsquo;ve loaded most, or all of the known Standard Contract Language
+boilerplate, I&rsquo;d run a script in Raku or Python to checksum the boilerplate so
+tampering, or honest errors would be evident.</p>
+<p>For each piece of contract language, I&rsquo;d begin to build the token (or regex)
+that verifies it.</p>
+<p>During this phase, recruit volunteers internally,
+ideally guardians, to teach them how to write the regular expressions and
+grammar elements, and to score themselves on completing their chosen set of
+boilerplate contract language tokens. Meet regularly to teach, encourage,
+prevent bad habits, and smooth the process.</p>
+<p>Automate the grammar-tokenization, teaching the guardians the skills to do so.</p>
+<h3 class="heading">5<tt>&nbsp;</tt>
+<a name="(part._.Adding._.Capabilities._to._the._.Templates)">
+</a>Adding Capabilities to the Templates<span class="button-group">
+<a href="#(part._.Adding._.Capabilities._to._the._.Templates)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h3>
+<p>One of the benefits of having a well-defined protocol for checking contract
+language is that we can ask large language models (LLMs) for suggestions to
+expand the capabilities of the system, and it can respond directly in the
+protocol.</p>
+<p>This section is comprised primarily of those responses. The code samples
+in this section have not been verified at all.</p>
+<h4 class="heading">5.1<tt>&nbsp;</tt>
+<a name="(part._.Detection._of._.Modal._.Verbs._that._.Are._.Not._.'.Shall.')">
+</a>Detection of Modal Verbs that Are Not "Shall"<span class="button-group">
+<a href="#(part._.Detection._of._.Modal._.Verbs._that._.Are._.Not._.'.Shall.')" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h4>
+<p>Modal verbs that are not "shall", such as "should", "must", "will", "is required
+to", etc., are suspect in a contract. This is a way of surfacing such terms to
+make sure that they don&rsquo;t improperly take the place of a "shall".</p>
+<p>Detecting variations of terms like "shall" in contract language using Raku
+grammars can be a bit tricky but is certainly feasible. The key challenge
+lies in identifying all the contexts where terms like "shall" are used, but with
+the added complexity of capturing alternative or modified terms that are
+functionally similar, but not literally "shall."</p>
+<p>In contract language, such variations can include:</p>
+<ol>
+<li>
+<p>Synonyms or quasi-synonyms for "shall" (e.g., "must," "will," "is required to," etc.).</p>
+</li>
+<li>
+<p>The specific phrasing or context where "shall" is used (e.g., legal terms like "shall not," "shall be," "shall have," etc.).</p>
+</li>
+<li>
+<p>Different grammatical constructions where the meaning aligns with "shall" but uses a different form.</p>
+</li>
+</ol>
+<h5 class="heading">5.1.1<tt>&nbsp;</tt>
+<a name="(part._.Approach._.Using._.Raku._.Grammar)">
+</a>Approach Using Raku Grammar<span class="button-group">
+<a href="#(part._.Approach._.Using._.Raku._.Grammar)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<p>To capture variations and detect every occurrence of terms like "shall" but not "shall," you can create a grammar that:</p>
+<ol>
+<li>
+<p>Looks for specific modal verbs (e.g., "must," "will") that imply obligation or necessity.</p>
+</li>
+<li>
+<p>Identifies common contract language formulations that use alternative wording to convey the same meaning.</p>
+</li>
+<li>
+<p>Distinguishes between literal "shall" and other terms based on surrounding context.</p>
+</li>
+</ol>
+<p>
+<div class="SIntrapara">
+<blockquote class="refparaleft">
+<blockquote class="refcolumnleft">
+<blockquote class="refcontent">
+<p>In the next paragraph, skip unwanted detail:<br/>
+<br/>
+<span class="Smaller">
+<span class="Smaller">
+<span class="Smaller">(6/7)</span>
+</span>
+</span>
+</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</div>
+<div class="SIntrapara">You may not need to know the details of actually writing the grammar. For this
+reason, you may wish to skip to <a href="#%28part._.Detection._of._.Passive._.Voice%29" data-pltdoc="x">Detection of Passive Voice</a>
+</div>
+</p>
+<h5 class="heading">5.1.2<tt>&nbsp;</tt>
+<a name="(part._.Example._.Grammar._for._.Detecting._.Modal._.Verbs._not._.Shall)">
+</a>Example Grammar for Detecting Modal Verbs not Shall<span class="button-group">
+<a href="#(part._.Example._.Grammar._for._.Detecting._.Modal._.Verbs._not._.Shall)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<p>Here&#8217;s a basic example of a Raku grammar that detects terms similar to "shall" in contract language, but is designed to exclude the literal "shall."</p>
+<p>
+<table cellspacing="0" cellpadding="0" class="SVerbatim">
+<tr>
+<td>
+<p>
+<span class="stt">grammar ContractLanguageGrammar {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token TOP { ^ &lt;sentence&gt; $ }</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt"># Sentence structure: subject, verb phrase, and possibly a modal verb</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token sentence {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">&lt;subject&gt; &lt;verb-phrase&gt; &lt;modal-verb-variation&gt;?</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt"># Subject is a noun phrase (could be more complex in a real contract)</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token subject {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">&lt;noun-phrase&gt;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt"># Verb phrase, which could include an auxiliary or verb</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token verb-phrase {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">&lt;verb&gt;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt"># Modal verbs like shall (but we are not matching 'shall' directly)</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token modal-verb-variation {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">&lt;must&gt; | &lt;will&gt; | &lt;is-required-to&gt; | &lt;shall-not&gt; | &lt;is-to&gt;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt"># List of words/phrases that convey a sense of obligation, but are not 'shall'</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token must {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">'must'</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token will {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">'will'</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token is-required-to {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">'is required to'</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token shall-not {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">'shall not'</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token is-to {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">'is to'</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt"># Generic verb tokens (can be expanded for more contract-specific terms)</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token verb {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">'perform' | 'complete' | 'deliver' | 'submit' | 'execute' # Example verbs</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt"># Noun phrase (contract-specific terms could be expanded here)</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token noun-phrase {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">&lt;[a..zA..Z]+&gt; # Simple noun phrase for illustration</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt"># Test case</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">my $contract_text = "The contractor must deliver the goods by the deadline.";</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">if $contract_text ~~ ContractLanguageGrammar {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">say "Term similar to 'shall' detected!";</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">} else {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">say "No similar term detected.";</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+</table>
+</p>
+<h5 class="heading">5.1.3<tt>&nbsp;</tt>
+<a name="(part._.Key._.Components)">
+</a>Key Components<span class="button-group">
+<a href="#(part._.Key._.Components)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<ol>
+<li>
+<p>Modal Verbs: The grammar looks for a set of modal verbs (like "must,"
+"will," and "is required to") which are often used in contract language
+ to express obligation, similar to "shall."</p>
+</li>
+<li>
+<p>Exclusion of Literal "Shall": This is achieved by not explicitly
+matching the word "shall" in the grammar. Instead, you focus on
+detecting other similar constructions.</p>
+</li>
+<li>
+<p>Expanded Grammar: The list of modal verbs can be expanded based
+on the specific contract language you&rsquo;re dealing with. Other possible
+terms could include "is obliged to," "has to," or "is required to."</p>
+</li>
+</ol>
+<h5 class="heading">5.1.4<tt>&nbsp;</tt>
+<a name="(part._.Considerations)">
+</a>Considerations<span class="button-group">
+<a href="#(part._.Considerations)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<ul>
+<li>
+<p>Complex Phrasing: Contract language often involves complex sentence
+structures. A more sophisticated grammar might need to account for
+clauses, embedded sentences, or various tenses.</p>
+</li>
+<li>
+<p>Contextual Matching: In some cases, "shall" might be used in a
+context that changes its meaning (e.g., "shall be deemed," "shall not
+apply"). You&#8217;d need rules for different contexts.</p>
+</li>
+<li>
+<p>Synonyms: Contracts can use many ways of stating obligations, so
+you&#8217;ll need to build up a comprehensive set of alternative terms that
+might not be direct synonyms of "shall" but are legally equivalent.</p>
+</li>
+</ul>
+<h5 class="heading">5.1.5<tt>&nbsp;</tt>
+<a name="(part._.Difficulty._.Level)">
+</a>Difficulty Level<span class="button-group">
+<a href="#(part._.Difficulty._.Level)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<ul>
+<li>
+<p>Medium: Detecting similar terms to "shall" in contract language is
+moderately complex. You&rsquo;ll need to create a robust set of token rules
+to handle the various expressions used for obligation, which requires
+understanding the structure of contract language. However, this is
+do-able with Raku&rsquo;s powerful grammar system.</p>
+</li>
+</ul>
+<h4 class="heading">5.2<tt>&nbsp;</tt>
+<a name="(part._.Detection._of._.Passive._.Voice)">
+</a>Detection of Passive Voice<span class="button-group">
+<a href="#(part._.Detection._of._.Passive._.Voice)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h4>
+<p>Detecting passive voice in a corpus using a Raku grammar is challenging but
+doable, especially because passive voice involves specific syntactic structures
+that can be recognized with the right set of patterns. The difficulty mainly
+lies in capturing the variety of forms that passive constructions can take in
+natural language, as there are many ways passive voice can be constructed.</p>
+<h5 class="heading">5.2.1<tt>&nbsp;</tt>
+<a name="(part._.Key_.Characteristics_of_.Passive_.Voice)">
+</a>Key Characteristics of Passive Voice<span class="button-group">
+<a href="#(part._.Key_.Characteristics_of_.Passive_.Voice)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<ol>
+<li>
+<p>Auxiliary Verbs: The construction of passive voice generally includes
+some form of the auxiliary verb "to be" (e.g., "is," "was," "were,"
+"are") and a past participle (e.g., "written," "done," "completed").</p>
+</li>
+<li>
+<p>Agent: In passive voice, the agent (the doer of the action) is often
+omitted, but when included, it is usually preceded by "by" (e.g., "The
+book was written by the author").</p>
+</li>
+<li>
+<p>Word Order: The subject of the sentence becomes the receiver of the
+action (e.g., "The book was read by the teacher" vs. "The teacher read
+the book").</p>
+</li>
+</ol>
+<h5 class="heading">5.2.2<tt>&nbsp;</tt>
+<a name="(part._.Approach_in_.Raku)">
+</a>Approach in Raku<span class="button-group">
+<a href="#(part._.Approach_in_.Raku)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<p>To create a grammar that detects passive voice, you can:</p>
+<ol>
+<li>
+<p>Look for sentences containing forms of the verb "to be" followed by a past participle.</p>
+</li>
+<li>
+<p>Capture optional prepositional phrases starting with "by" that indicate the agent of the action.</p>
+</li>
+<li>
+<p>
+<div class="SIntrapara">Define rules for capturing verb phrase structures like:
+</div>
+<div class="SIntrapara">
+<ul>
+<li>
+<p>is [past participle]</p>
+</li>
+<li>
+<p>was [past participle]</p>
+</li>
+<li>
+<p>are [past participle]</p>
+</li>
+</ul>
+</div>
+</p>
+</li>
+<li>
+<p>Consider handling variations in tense, number, and person.</p>
+</li>
+</ol>
+<p>
+<div class="SIntrapara">
+<blockquote class="refparaleft">
+<blockquote class="refcolumnleft">
+<blockquote class="refcontent">
+<p>In the next paragraph, skip unwanted detail:<br/>
+<br/>
+<span class="Smaller">
+<span class="Smaller">
+<span class="Smaller">(7/7)</span>
+</span>
+</span>
+</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</div>
+<div class="SIntrapara">The remainder of this subsection goes into technical detail about detecting
+passive voice. This concludes the high-level discussion. If you&rsquo;d like, you
+can return to the <a href="#%28part._.Introduction%29" data-pltdoc="x">Introduction</a>.</div>
+</p>
+<h5 class="heading">5.2.3<tt>&nbsp;</tt>
+<a name="(part._.Example_.Grammar_for_.Detecting_.Passive_.Voice)">
+</a>Example Grammar for Detecting Passive Voice<span class="button-group">
+<a href="#(part._.Example_.Grammar_for_.Detecting_.Passive_.Voice)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h5>
+<p>Here&#8217;s a simple attempt at a Raku grammar that could detect a basic passive construction:</p>
+<p>
+<table cellspacing="0" cellpadding="0" class="SVerbatim">
+<tr>
+<td>
+<p>
+<span class="stt">grammar PassiveVoiceGrammar {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token TOP { ^ &lt;sentence&gt; $ }</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt"># Sentence structure: subject, verb phrase (to be + past participle), and optional agent</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token sentence {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">&lt;subject&gt; &lt;verb-phrase&gt; [&lt;agent&gt;]</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt"># Subject can be any noun phrase</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token subject {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">&lt;noun-phrase&gt;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt"># Verb phrase includes an auxiliary "to be" and a past participle</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token verb-phrase {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">&lt;to-be&gt; &lt;past-participle&gt;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt"># "To be" forms in various tenses</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token to-be {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">is|was|were|are|am</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt"># Past participles (this is a very simplified list, you would need more)</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token past-participle {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">written|read|eaten|seen|done</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt"># Agent in passive voice, preceded by "by"</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token agent {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">'by' &lt;noun-phrase&gt;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt"># Noun phrase can be a simple noun</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">token noun-phrase {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">&lt;[a..zA..Z]+&gt;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt"># Test string</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">my $text = "The book was read by the teacher.";</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">if $text ~~ PassiveVoiceGrammar {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">say "Passive voice detected!";</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">} else {</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">
+</span>
+<span class="hspace">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="stt">say "No passive voice.";</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<span class="stt">}</span>
+</p>
+</td>
+</tr>
+</table>
+</p>
+<h3 class="heading">
+<a name="(part._doc-index)">
+</a>Index<span class="button-group">
+<a href="#(part._doc-index)" class="heading-anchor" title="Link to here">🔗</a>
+<span style="visibility: hidden"> </span>
+</span>
+</h3>
+<table cellspacing="0" cellpadding="0">
+<tr>
+<td>
+<p>
+<a href="#alpha:A">A</a> <a href="#alpha:B">B</a> <a href="#alpha:C">C</a> <a href="#alpha:D">D</a> <a href="#alpha:E">E</a> <span class="nonavigation">F</span> <a href="#alpha:G">G</a> <span class="nonavigation">H</span> <a href="#alpha:I">I</a> <span class="nonavigation">J</span> <a href="#alpha:K">K</a> <span class="nonavigation">L</span> <a href="#alpha:M">M</a> <a href="#alpha:N">N</a> <a href="#alpha:O">O</a> <a href="#alpha:P">P</a> <span class="nonavigation">Q</span> <a href="#alpha:R">R</a> <a href="#alpha:S">S</a> <a href="#alpha:T">T</a> <span class="nonavigation">U</span> <span class="nonavigation">V</span> <span class="nonavigation">W</span> <span class="nonavigation">X</span> <span class="nonavigation">Y</span> <span class="nonavigation">Z</span> </p>
+</td>
+</tr>
+<tr>
+<td>
+<p>&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>
+<a name="alpha:A">
+</a>
+<span>
+<a href="#%28part._.Abstracting._.Repeated._.Patterns._.Into._.Subordinate._.Tokens%29" class="indexlink" data-pltdoc="x">Abstracting Repeated Patterns Into Subordinate Tokens<br/>
+</a>
+</span>
+<a href="#%28part._.Adding._.Capabilities._to._the._.Templates%29" class="indexlink" data-pltdoc="x">Adding Capabilities to the Templates<br/>
+</a>
+<a href="#%28part._.An._.Example._of._.Contract._.Language._in._a._.Grammar%29" class="indexlink" data-pltdoc="x">An Example of Contract Language in a Grammar<br/>
+</a>
+<a href="#%28part._.An._.Example._of._.Contract._.Language._in._a._.Regular._.Expression%29" class="indexlink" data-pltdoc="x">An Example of Contract Language in a Regular Expression<br/>
+</a>
+<a href="#%28part._.Approach_in_.Raku%29" class="indexlink" data-pltdoc="x">Approach in Raku<br/>
+</a>
+<a href="#%28part._.Approach._.Using._.Raku._.Grammar%29" class="indexlink" data-pltdoc="x">Approach Using Raku Grammar<br/>
+</a>
+<a name="alpha:B">
+</a>
+<span>
+<a href="#%28part._.Basic._.Facts._.About._.Grammars%29" class="indexlink" data-pltdoc="x">Basic Facts About Grammars<br/>
+</a>
+</span>
+<a name="alpha:C">
+</a>
+<span>
+<a href="#%28part._.Considerations%29" class="indexlink" data-pltdoc="x">Considerations<br/>
+</a>
+</span>
+<a href="" class="indexlink" data-pltdoc="x">Contract Language Verification and Validation using Raku/Perl 6 Grammars<br/>
+</a>
+<a name="alpha:D">
+</a>
+<span>
+<a href="#%28part._.Detection._of._.Modal._.Verbs._that._.Are._.Not._.%27.Shall.%27%29" class="indexlink" data-pltdoc="x">Detection of Modal Verbs that Are Not "Shall"<br/>
+</a>
+</span>
+<a href="#%28part._.Detection._of._.Passive._.Voice%29" class="indexlink" data-pltdoc="x">Detection of Passive Voice<br/>
+</a>
+<a href="#%28part._.Difficulty._.Level%29" class="indexlink" data-pltdoc="x">Difficulty Level<br/>
+</a>
+<a name="alpha:E">
+</a>
+<span>
+<a href="#%28part._.Escaping._.Commas._and._.Periods%29" class="indexlink" data-pltdoc="x">Escaping Commas and Periods<br/>
+</a>
+</span>
+<a href="#%28part._.Establishing._the._.Token%29" class="indexlink" data-pltdoc="x">Establishing the Token<br/>
+</a>
+<a href="#%28part._.Example._.Grammar._for._.Detecting._.Modal._.Verbs._not._.Shall%29" class="indexlink" data-pltdoc="x">Example Grammar for Detecting Modal Verbs not Shall<br/>
+</a>
+<a href="#%28part._.Example_.Grammar_for_.Detecting_.Passive_.Voice%29" class="indexlink" data-pltdoc="x">Example Grammar for Detecting Passive Voice<br/>
+</a>
+<a href="#%28part._.Extending._the._.Basic._.Regular._.Expression%29" class="indexlink" data-pltdoc="x">Extending the Basic Regular Expression<br/>
+</a>
+<a name="alpha:G">
+</a>
+<span>
+<a href="#%28part._.Grammars%29" class="indexlink" data-pltdoc="x">Grammars<br/>
+</a>
+</span>
+<a name="alpha:I">
+</a>
+<span>
+<a href="#%28part._.Interactive._.Code._.Exposition._of._the._.Grammar%29" class="indexlink" data-pltdoc="x">Interactive Code Exposition of the Grammar<br/>
+</a>
+</span>
+<a href="#%28part._.Interactive._.Code%2C._.Input%2C._and._.Output._.Expositions%29" class="indexlink" data-pltdoc="x">Interactive Code, Input, and Output Expositions<br/>
+</a>
+<a href="#%28part._~0a._._._._._._._._._._._._.Interactive._.Exposition._of._the._.Sample._.Contract._.Language._.File._._._._._._._._._._._._%29" class="indexlink" data-pltdoc="x">Interactive Exposition of the Sample Contract Language<br/>
+</a>
+<a href="#%28part._~0a.Interactive._.Exposition._of._the._.Terminal._.Session._.Output%29" class="indexlink" data-pltdoc="x">Interactive Exposition of the Terminal Session Output<br/>
+</a>
+<a href="#%28part._.Introduction%29" class="indexlink" data-pltdoc="x">Introduction<br/>
+</a>
+<a name="alpha:K">
+</a>
+<span>
+<a href="#%28part._.Key_.Characteristics_of_.Passive_.Voice%29" class="indexlink" data-pltdoc="x">Key Characteristics of Passive Voice<br/>
+</a>
+</span>
+<a href="#%28part._.Key._.Components%29" class="indexlink" data-pltdoc="x">Key Components<br/>
+</a>
+<a name="alpha:M">
+</a>
+<span>
+<a href="#%28part._.Marshalling._.Contract._.Language._and._.Grammarizing._.It%29" class="indexlink" data-pltdoc="x">Marshalling Contract Language and Grammarizing It<br/>
+</a>
+</span>
+<a name="alpha:N">
+</a>
+<span>
+<a href="#%28part._.Next._.Steps%29" class="indexlink" data-pltdoc="x">Next Steps<br/>
+</a>
+</span>
+<a name="alpha:O">
+</a>
+<span>
+<a href="#%28idx._%28gentag._1%29%29" class="indexlink" data-pltdoc="x">operational test &amp; training infrastructure, (OTTI)<br/>
+</a>
+</span>
+<a href="#%28idx._%28gentag._0%29%29" class="indexlink" data-pltdoc="x">OTTI, (operational test &amp; training infrastructure)<br/>
+</a>
+<a name="alpha:P">
+</a>
+<span>
+<a href="#%28part._.The._.Proposed._.Solution%29" class="indexlink" data-pltdoc="x">Proposed Solution<br/>
+</a>
+</span>
+<a name="alpha:R">
+</a>
+<span>
+<a href="#%28part._._._._._._._._._._._._._.Regex._._._._._._._._._._._._%29" class="indexlink" data-pltdoc="x">Regex<br/>
+</a>
+</span>
+<a href="#%28part._.Regular._.Expressions%29" class="indexlink" data-pltdoc="x">Regular Expressions<br/>
+</a>
+<a href="#%28part._.Representing._.Interword._.Whitespace%29" class="indexlink" data-pltdoc="x">Representing Interword Whitespace<br/>
+</a>
+<a href="#%28part._._._._._._._._._._._._._.Rule._._._._._._._._._._._._%29" class="indexlink" data-pltdoc="x">Rule<br/>
+</a>
+<a name="alpha:S">
+</a>
+<span>
+<a href="#%28part._._._._._._._._._._._._._.Some._.Basics._.About._.Regular._.Expressions._._._._._._._._._._._._%29" class="indexlink" data-pltdoc="x">Some Basics About Regular Expressions<br/>
+</a>
+</span>
+<a name="alpha:T">
+</a>
+<span>
+<a href="#%28part._._._._._._._._._._._._._._._._.The._.Most._.Basic._.Function~3a._.Matching._._._._._._._._._._._._._._._%29" class="indexlink" data-pltdoc="x">The Most Basic Function: Matching<br/>
+</a>
+</span>
+<a href="#%28part._.The._.Problem%29" class="indexlink" data-pltdoc="x">The Problem<br/>
+</a>
+<a href="#%28part._.Three._.Element._.Types._.Within._.Grammars%29" class="indexlink" data-pltdoc="x">Three Element Types Within Grammars<br/>
+</a>
+<a href="#%28part._.Token%29" class="indexlink" data-pltdoc="x">Token<br/>
+</a>
+</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div id="contextindicator">&nbsp;</div>
+</body>
+</html>

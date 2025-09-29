@@ -1,0 +1,74 @@
+
+    {
+        "Item": "",
+        "IPT": "",
+        "Intended Document": "",
+        "Sub Category": "",
+        "Mandatory vs. Best Practice": ""
+        "Problem/Pain Point Addressed": "",
+        "Rationale": "
+        "Proposed Language": ""
+        "Reference": "SCLWG",
+        "Note": ""
+    }
+
+[
+    {
+        "Item": "E-1",
+        "IPT": "Execution",
+        "Intended Document": "",
+        "Sub Category": "",
+        "Mandatory vs. Best Practice": "Best Practice"
+        "Problem/Pain Point Addressed": "Prop",
+        "Proposed Language": "The Contractor shall provide traceability of performance and suitability measures IAW [CDRL(s), DID(s) per PMO preference] to satisfy the System of Systems architecture requirements found at [GFI Reference, Government Reference Architecture Model file, Requirements document]."
+        "Reference": "SCLWG",
+        "Note": ""
+    }
+
+
+    {
+    "Item": "",
+    "IPT": "Execution",
+    "Intended Document": "",
+    "Sub Category": "",
+    "Mandatory vs. Best Practice": "Best Practice"
+    "Problem/Pain Point Addressed": "Stove-piped program requirements traceability remains only within specific systems, or directly attached systems.  
+a.	No ability to trace requirements through a SoS architecture approach.
+b.	No/limited mission threads to represent SoS architecture.
+c.	No traceability to align test requirements to kill chains.",
+
+    "Proposed Language": "The Contractor shall provide traceability of performance and suitability measures IAW [CDRL(s), DID(s) per PMO preference] to satisfy the System of Systems architecture requirements found at [GFI Reference, Government Reference Architecture Model file, Requirements document].",
+
+    "Rationale": "This contract language must be executed once the PMO has adequate Government Architecture Requirements to a suitable maturity to support this language.
+1. If the contractor does not trace requirements to a system of system architecture, then inteface requirements will not be defined and 
+2. STARCOM will be unable to define integration testing for the system against defined performance criteria for an end to end mission thread / readiness assessment
+3. STARCOM could delay testing of the system without integration and architecture requirements to inform its test and potentially training activities"
+
+    "Reference": "SCLWG",
+
+    "Note": "STARCOM should consider capturing and assessing the Rationale items as risks when a PMO requests test support, as part of the STARCOM entrance criteria to its test processes (e.g., Test Resource Plan (TRP))"
+
+
+
+    
+    
+    
+    {"proposed_language": "Contractor-Supplied Subject Matter Experts (SMEs) for Data Management and Digital Testing Training
+
+The Contractor shall provide Subject Matter Experts (SMEs) to deliver initial training to Government personnel on data collection, retrieval, Extract, Transform, Load (ETL) processes, and other related data management tasks as specified in [Refer to specific document or section, e.g., Appendix A, Statement of Work]. This training shall encompass both theoretical instruction and hands-on practical exercises designed to enable Government personnel to independently perform these functions.
+
+The Contractor shall ensure the provided SMEs possess demonstrable expertise and experience in the relevant areas, including data management best practices, [Specific data platforms/tools used, e.g., specific database software, ETL tools], and relevant data governance policies. Documentation of SME qualifications, including resumes and relevant certifications, shall be submitted to the Government for approval prior to the commencement of training.
+
+Furthermore, the Contractor shall provide at least one SME with demonstrated high proficiency in physics-based model development, specifically to support training related to the digital test components of the system. This SME shall possess expertise in [Specific modeling techniques, e.g., finite element analysis, computational fluid dynamics] and their application to [Specific system or domain, e.g., aerospace systems, weather prediction]. This SME shall be responsible for delivering specialized training on the development, validation, and application of physics-based models within the context of the system's digital testing environment. The Government reserves the right to interview and approve this specific SME prior to the commencement of training activities.
+
+This language can be further tailored by:
+
+* Specifying the number of SMEs required: Replace \"Subject Matter Experts (SMEs)\" with a specific number, such as \"a team of three (3) Subject Matter Experts (SMEs)\".
+* Defining the duration and format of the training: Add specifics like \"The training shall consist of [number] hours of instructor-led training, delivered over [timeframe] in a [format - e.g., classroom, online] setting.\"
+* Detailing specific training objectives: Include a more granular list of the skills and knowledge Government personnel are expected to gain through the training.
+* Adding acceptance criteria: Define how the Government will evaluate the effectiveness of the training, e.g., through post-training assessments or demonstrations.
+* Including security requirements: If handling sensitive data, specify necessary security clearances or training for the Contractor's SMEs."}
+
+
+
+

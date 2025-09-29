@@ -1,0 +1,34 @@
+The contractor shall grant government and associated support contractors access
+to networks, test software, simulation tools, and engineering models utilized
+in the test program upon contract initiation and throughout the system
+lifecycle.
+
+The contractor shall assemble, integrate, and test software and hardware, prior
+to installation.
+
+The contractor shall reassemble, integrate, and test software & hardware, prior
+to installation.
+
+The contractor shall provide SME support to all Joint Reliability and
+Maintainability Evaluation Team (JRMET) activities, as requested by the
+government.
+
+The contractor shall employ M&S capabilities for the development, test,
+verification, and validation of the item under test and provide government
+purpose rights for all M&S capabilities developed for this purpose.
+
+The contractor shall employ modeling and simulation capabilities for the
+development, test, verification, and validation of the item under test and
+provide government purpose rights for all mod & sim capabilities developed for
+this purpose.
+
+The contractor shall employ mod and sim capabilities for the
+development, test, verification, and validation of the item under test and
+provide government purpose rights for all m & s capabilities developed for
+this purpose.
+
+The contractor shall employ modeling and simulation (M&S) capabilities for the
+development, test, verification, and validation of the item under test and
+provide unlimited purpose rights for all M&S capabilities developed for
+this purpose.
+

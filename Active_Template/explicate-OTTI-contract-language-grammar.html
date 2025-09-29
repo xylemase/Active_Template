@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Code Explanation via SVG</title>
+</head>
+<body>
+
+<svg width="1000" height="1900"
+     viewBox="0 0 1000 1900"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <style>
+    /* Hover blocks are initially transparent */
+    .hover-block {
+      fill: transparent;
+      transition: fill 0.2s;
+    }
+    /* On hover, slightly gray the region */
+    .hover-block:hover {
+      fill: #e0e0e0;
+    }
+    text {
+      font-family: monospace;
+      font-size: 14px;
+    }
+  </style>
+  <!-- 
+    2) Outermost group highlighting the entirity of the code 'contractual-element' token 
+       - This rectangle is is the longest in height (covers y=35..85)
+       - Extends similarly farthest to the right (width=500 instead of 570)
+  -->
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="10"
+          width="900" height="1863">
+        <title>Lines 1-92 comprise the entire program. 
+
+The program is the active template, in that it contains both the grammar, and
+the code to apply it.
+
+The grammar is the template.
+
+The code to apply the template, and respond to the results is located in the
+MAIN subroutine that follows the template definition. It provides the activity
+of the active template.
+
+In this prototype, the activity is merely pulling in a file, applying the
+grammar, and making a determination of whether the file fits the grammar.
+Activity could be extended in any arbitrary way.
+
+The grammar contains OTTI data as it was supplied in "SCLWG - 9 Aug 23 SIF.pptx"
+(linked at the start of "An Example of Contract Language in a Grammar", a
+section in this document). It can contain any of the tokens referenced in this
+section. A reference is a name of a token, in angle brackets:
+
+"&lt;network-access&gt;",
+"&lt;planning&gt;", 
+"&lt;sme-support&gt;",
+"&lt;data-rights&gt;".
+
+The actual definition, or declaration, referenced by each of these angle
+bracketed references, occurs in the next 4 blocks of this grammar. 
+
+Each begins with the keyword "token", then the name of the token (without
+angle brackets ("&lt;&gt;").
+
+It is important to note that this continues a trend of "decomposition" which
+allows each token to be more and more finely defined. can be infinite. 
+        </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="functionDefinition">
+    <rect class="hover-block"
+          x="5" y="10"
+          width="850" height="42">
+      <title>These two lines are basic housekeeping for the script. </title>
+    </rect>
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="70"
+          width="850" height="1423">
+        <title>Lines 4-74 are the grammar. The grammar forms the template to which the
+submitted document is compared. 
+
+There could be numerous grammars, checking different aspects of language. 
+        </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <!-- 
+    2) Outermost group highlighting the entirity of the code 'contractual-element' token 
+       - This rectangle is is the longest in height (covers y=35..85)
+       - Extends similarly farthest to the right (width=500 instead of 570)
+  -->
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="1510"
+          width="850" height="342">
+        <title>Lines 76-92 are the procedural code that pulls in the file to be tested,
+applies the grammar to the file (parses it), and decides what action to take
+based on the outcome.</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="90"
+          width="800" height="123">
+        <title>Lines 5-10 comprise the top-most element of the grammar, hence the 
+convention of naming it "TOP". This element (and each that follows in this
+grammar) is defined as a "token", as opposed to a "regex" or a "rule".
+
+As described in section "3 Grammars" of this document, a token assumes no
+backtracking. This means that it will not try, then retry different possible
+branches of the expression before determining a failure to match. This fact
+makes a "token" the fastest of the three to to reach a conclusion.
+
+Also remember that whitespace, including line-ends, is insignificant in the
+context of a token. It is often used for clarity. The fact that each of the
+elements is split across different lines:
+
+    ^
+    &lt;contractual-element&gt;+
+    .*
+    $ 
+
+adds clarity to the code listing, but does not affect their sequential 
+matching. 
+
+This listing describes that this token applies from the start of the file,
+contains one or more contractual elements, potentially some random text, to the
+end of the file.
+
+The "contractual-element" is described in the next block, the token definition
+that starts with the keyword "token", followed by the 
+This style of "decomposing" the grammar into finer and finer gradiations is
+typical to a grammar. 
+        </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <!-- 
+    2) Outermost group highlighting the entirity of the code 'contractual-element' token 
+       - This rectangle is is the longest in height (covers y=35..85)
+       - Extends similarly farthest to the right (width=500 instead of 570)
+  -->
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="230"
+          width="800" height="123">
+        <title>Lines 12-17 comprise the contractual element block that is specific to the
+OTTI data as it was supplied in "SCLWG - 9 Aug 23 SIF.pptx", linked at the
+start of "An Example of Contract Language in a Grammar", a section in 
+this document. It can contain any of the tokens referenced. A reference
+is a name of a token in angle brackets:
+
+    "&lt;network-access&gt;",
+    "&lt;planning&gt;", 
+    "&lt;sme-support&gt;",
+    "&lt;data-rights&gt;".
+
+The vertical bars ("|") indicate that the tokens are logically or'ed to each
+other, so a match with any one, OR another will pass.
+
+The actual definition, or declaration, referenced by each of these angle
+bracketed references, occurs in the next 4 blocks of this grammar.
+
+Each begins with the keyword "token", then the name of the token without
+angle brackets ("&lt;&gt;").
+
+It is important to note that this continues a trend of "decomposition" which
+allows each can be infinite. 
+        </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="370"
+          width="800" height="223">
+        <title>Lines 19-29 define the "network-access" token. This, and the next three
+tokens:
+
+    planning,
+    sme-support,
+    data-rights,
+
+are mostly at the individual character level. The exceptions to treating 
+characters individually are the references to:
+
+    &lt;contractor-shall&gt;
+    &lt;binom-and&gt;
+    &lt;m-and-s&gt;
+
+which are used to contain either phrases that are either redundant to fully 
+type out each time, or may be subject to alternatives, such as "and" vs. "&",
+or "mod & sim" vs. "modeling and simulation".</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="610"
+          width="800" height="163">
+        <title>Lines 31-38 comprise the "planning" token. The following
+language would pass: "The contractor shall assemble, integrate, and test 
+software and hardware, prior to installation."
+
+Variation from this is allowed, and would include written out "and", or 
+ampersand ("&") between "software" and "hardware" per the reference 
+"&lt;binom-and&gt;". 
+
+This token would also allow multiple whitespace (permitted by "\s+").</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="790"
+          width="800" height="180">
+        <title>Lines 40-48 comprise the sme-support token. This token introduces the use
+of the adverb colon i (":i") to turn on case-insensitivity, and the negation of
+it, colon bang i (":!i"), to turn off case insensitivity. In this case, they
+surround the abbreviation SME for subject matter expert. </title>
+    </rect>
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="990"
+          width="800" height="223">
+        <title>Lines 50-60 comprise the data-rights token. Among the four tokens specific
+to actual contract language:
+
+    network-access,
+    planning,
+    sme-support,
+    data-rights,
+
+this one, data-rights, has:
+
+    its own alternation, in "[unlimited|government]",
+    the most instances of further decomposed language, with:
+        &lt;contractor-shall&gt;
+        &lt;m-and-s&gt;
+            and
+        &lt;binom-and&gt;
+
+    
+</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="1230"
+          width="800" height="60">
+        <title>Lines 62-64 define the "The contractor shall" phrase. This is primarily to 
+ensure that the language is precisely the same in each instance, since it is 
+used so much.</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+ 
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="1310"
+          width="800" height="80">
+        <title>Lines 66-69 effect a match of either "and" or ampersand ("&"). This alternation
+would typically happen between two terms that customarily go together, such as
+"modeling" with "simulation", "verification" with "validation", "software" with
+"hardware", and so on.
+
+Note that the mention of ampersand ("&") is single quoted, to make it a match
+an actual literal ampersand character. Without single quoting, the ampersand 
+signifies a logical OR, which does not make sense in this context. </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="1410"
+          width="800" height="60">
+        <title>Lines 71-73 comprise the "m-and-s" token definition. Existing contract language
+examples use a short acronym, "M&S". In some contexts, such as at first use,
+this would he non-conformant with the convention of spelling out an acronym at
+first use. 
+
+The pattern given here permits contract language that spells out the acronym
+fully, partially, or minimally, as well as spelling it out with a parenthetic
+mention of the minimal acronym.</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="1510"
+          width="800" height="20">
+        <title>This line is a MAIN declaration. In Raku/Perl6, declaring a MAIN subroutine
+is optional, but provides numerous positives. 
+
+Among them are automatic handling of command line arguments. We take advantage
+of this to allow passing the name of a target file to parse. Here the formal
+parameter for the taget file to parse is $file-name.
+        </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="1550"
+          width="800" height="100">
+        <title>This block of code handles, with error checking, pulling in the contents of
+the input file. It tries to pull in the entire file (slurp) and if an error
+occurs it outputs an error message, identifying the problem. 
+        </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="1670"
+          width="800" height="160">
+        <title>This block of code executes the parse on the file content, and stores the 
+result in a variable. 
+
+The code then tests the variable, and either says that the file passed, or that
+it failed parsing.
+        </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+
+
+
+  <g id="functionDefinition">
+    <rect class="hover-block"
+          x="5" y="10"
+          width="750" height="22">
+      <title>Line 1 ensures that the script uses Perl 6 (also known as Raku). </title>
+    </rect>
+  <g id="functionDefinition">
+    <rect class="hover-block"
+          x="5" y="32"
+          width="750" height="22">
+      <title>Line 2, when uncommented, as it is here, includes a diagnostic library called 
+Grammar::Tracer. This library causes the applied grammar to print out a trace
+of the stages of comparison it makes. As long as no error is met, the trace
+will show the descent of the parse through each token. If cycles are built in,
+as they are here with the "&lt;contractual-element&gt;+", it will also show
+progress through each cycle.
+
+If an error is encountered, the trace will stop, and the developer or user can
+infer from the stopping place where the error occurred. 
+
+The trace can be turned off by commenting this line with a pound sign or hash
+at the start ("# use Grammar::Tracer"). For production use, but it can be
+useful either for demonstration (as we are using it here), or for debugging. An
+active template in later stages of development could use procedural code in
+MAIN or referenced from MAIN to effect a response. 
+
+If an error occurs, the trace printout will halt with a trail leading up to 
+the token where the error occurred. The developer, or tester can focus on that
+token to determine what went wrong. Bear in mind that the error can occur in
+the grammar, or in the document under test.
+
+Theoretically, the grammar developer will correct all grammar errors during
+development. Also at this time the developer will write out a test file
+containing matches and variations on them.</title>
+    </rect>
+ </g>
+  <g id="functionDefinition">
+    <rect class="hover-block"
+          x="5" y="70"
+          width="800" height="22">
+      <title>Grammars can be arbitrarily named, and the name should reflect some meaningful
+aspect of the context.  This particular grammar is based on language for the
+operational test & training infrastructure (OTTI) domain. So, I chose to name
+it "OTTI". 
+
+If contract language differs between domains, it would be possible to extend
+this active template to discern between domains, based on the contract language
+found. If there are only a few differences between contract language for
+different domains, it would also be possible for several different grammars to
+draw on a common repository for contract language</title>
+    </rect>
+ </g>
+
+ 
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="390"
+          width="750" height="22">
+        <title>It's expected that the statements tested be separated from each other by one 
+or more blank lines. The backslash n star "\n*" allows for that.</title>
+    </rect>
+    <rect class="hover-block"
+          x="5" y="630"
+          width="750" height="22">
+        <title>It's expected that the statements tested be separated from each other by one 
+or more blank lines. The backslash n star "\n*" allows for that.</title>
+    </rect>
+    <!--<rect class="hover-block"
+          x="5" y="810"
+          width="750" height="22">
+        <title>It's expected that the statements tested be separated from each other by one 
+or more blank lines. The backslash n star "\n*" allows for that.</title>
+    </rect>
+    <rect class="hover-block"
+          x="5" y="830"
+          width="750" height="22">
+        <title>4It's expected that the statements tested be separated from each other by one 
+or more blank lines. The backslash n star "\n*" allows for that.</title>
+    </rect>
+  </g>-->
+ 
+  <g id="contractual-element-def-2">
+    <rect class="hover-block"
+          x="5" y="830"
+          width="750" height="22">
+        <title>It's expected that the statements tested be separated from each other by one 
+or more blank lines. The backslash n star "\n*" allows for that.</title>
+    </rect>
+  </g>
+ 
+  <g id="contractual-element-def-3">
+    <rect class="hover-block"
+          x="5" y="550"
+          width="750" height="22">
+        <title>This commented line is a diagnostic that will print the entire text matching 
+the pattern in this token. This is useful because Grammar::Tracer only prints
+the first few characters of the match. The pre-defined variable that holds the
+match, dollar cent ("$¢") can be hard to type, so I just leave the line in the
+code, uncommented.
+        </title>
+    </rect>
+  <g id="contractual-element-def-3">
+    <rect class="hover-block"
+          x="5" y="730"
+          width="750" height="22">
+        <title>This commented line is a diagnostic that will print the entire text matching 
+the pattern in this token. This is useful because Grammar::Tracer only prints
+the first few characters of the match. The pre-defined variable that holds the
+match, dollar cent ("$¢") can be hard to type, so I just leave the line in the
+code, uncommented.
+        </title>
+    </rect>
+  <g id="contractual-element-def-3">
+    <rect class="hover-block"
+          x="5" y="930"
+          width="750" height="22">
+        <title>This commented line is a diagnostic that will print the entire text matching 
+the pattern in this token. This is useful because Grammar::Tracer only prints
+the first few characters of the match. The pre-defined variable that holds the
+match, dollar cent ("$¢") can be hard to type, so I just leave the line in the
+code, uncommented.
+        </title>
+    </rect>
+  <g id="contractual-element-def-3">
+    <rect class="hover-block"
+          x="5" y="1170"
+          width="750" height="22">
+        <title>This commented line is a diagnostic that will print the entire text matching 
+the pattern in this token. This is useful because Grammar::Tracer only prints
+the first few characters of the match. The pre-defined variable that holds the
+match, dollar cent ("$¢") can be hard to type, so I just leave the line in the
+code, uncommented.
+        </title>
+    </rect>
+  </g>
+    <!-- Code text lines -->
+    <text xml:space="preserve" x="20" y="0025">  1     <tspan>use<title>The term "use", in Raku/Perl6, pulls in a module or effects a pragma.</title></tspan> <tspan><title>The pragma "v6" was once common before Perl 6 broke compatibility with Perl 5, but is now dated, and unnecessary.</title>v6</tspan><tspan>;<title>A semicolon (";") is a statement separator in Raku/Perl6.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="0045">  2     <tspan>use<title>The term "use", in Raku/Perl6, pulls in a module or effects a pragma.</title></tspan> <tspan>Grammar::Tracer<title>The "Grammar::Tracer" module (also known as a library), effects a colored text trace of the progress of the text through the grammar.</title></tspan>;</text>
+    <text xml:space="preserve" x="20" y="0065">  3      </text>
+    <text xml:space="preserve" x="20" y="0085">  4     <tspan>grammar<title>Here, "grammar" is the Raku/Perl6 keyword to start a grammar. A grammar in Raku/Perl6 is essentially a class, creating an object specialized for parsing. There are many other parallels to classes. The most important for our immediate purposes is that the parsing rules: 
+
+    token
+    regex
+    rule
+
+are essentially methods.</title></tspan> <tspan>OTTI<title>Here, "OTTI" is a name chosen by the developer for the grammar, because the grammar checks for contract language specific to operational test & training infrastructure (OTTI)</title></tspan> {</text>
+    <text xml:space="preserve" x="20" y="0105">  5         token TOP {</text>
+    <text xml:space="preserve" x="20" y="0125">  6             <tspan>^<title>"^", is often called "carat" or "hat". In this context, it is an anchor that indicates "start of line or file".
+    </title>
+    </tspan>
+    </text>
+    <text xml:space="preserve" x="20" y="0145">  7             <tspan>&lt;contractual-element&gt;<title>"&lt;contractual-element&gt;" is a reference (because of the angle brackets). The referent (or, thing referred to) is the "token contractual-element" that is formed in the next block</title></tspan><tspan>+<title>"+" (plus) sign here is a "quantifier" signifying that one or more of the preceding units (in this case, &lt;contractual-element&gt;) are required.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="0165">  8             <tspan>.*<title>Dot (".") here means "any character". Star ("*") is a quantifier that means "none, or any amount of" the preceding character or reference. So, putting them together, dot star (".*"), means none, or any amount of any character. This notation is necessary to finish the match until the end of the file.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="0185">  9             <tspan>$<title>Dollar sign ("$") is, in this context, an anchor that indicates the end of the string or file.</text>
+    <text xml:space="preserve" x="20" y="0205"> 10         }    </text>
+    <text xml:space="preserve" x="20" y="0225"> 11      </text>
+    <text xml:space="preserve" x="20" y="0245"> 12         token contractual-element {</text>
+    <text xml:space="preserve" x="20" y="0265"> 13             <tspan>|<title>A vertical bar denotes an "or" relationship with the other token references.</title></tspan> &lt;network-access&gt;</text>
+    <text xml:space="preserve" x="20" y="0285"> 14             <tspan>|<title>A vertical bar denotes an "or" relationship with the other token references.</title></tspan> &lt;planning&gt;</text>
+    <text xml:space="preserve" x="20" y="0305"> 15             <tspan>|<title>A vertical bar denotes an "or" relationship with the other token references.</title></tspan> &lt;sme-support&gt;</text>
+    <text xml:space="preserve" x="20" y="0325"> 16             <tspan>|<title>A vertical bar denotes an "or" relationship with the other token references.</title></tspan> &lt;data-rights&gt;</text>
+    <text xml:space="preserve" x="20" y="0345"> 17         }</text>
+    <text xml:space="preserve" x="20" y="0365"> 18     </text>
+    <text xml:space="preserve" x="20" y="0385"> 19         token network-access {</text>
+    <text xml:space="preserve" x="20" y="0405"> 20             <tspan>\n*<title>The "\n*" allows none, one, or more newlines before the paragraph defined immediately below.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="0425"> 21             &lt;contractor-shall&gt; grant \s+ government \s+ and \s+ associated</text>
+    <text xml:space="preserve" x="20" y="0445"> 22             \s+ support \s+ contractors \s+ access \s+ to \s+ networks ',' \s+ test</text>
+    <text xml:space="preserve" x="20" y="0465"> 23             \s+ software ',' \s+ simulation \s+ tools ',' \s+ and \s+</text>
+    <text xml:space="preserve" x="20" y="0485"> 24             engineering \s+ models \s+ utilized \s+ in \s+ the \s+ test \s+ program</text>
+    <text xml:space="preserve" x="20" y="0505"> 25             \s+ upon \s+ contract \s+ initiation \s+ and \s+ throughout \s+ the</text>
+    <text xml:space="preserve" x="20" y="0525"> 26             \s+ system \s+ lifecycle \.</text>
+    <text xml:space="preserve" x="20" y="0545"> 27     </text>
+    <text xml:space="preserve" x="20" y="0565"> 28             #{say '「' ~ $¢ ~ '」';}</text>
+    <text xml:space="preserve" x="20" y="0585"> 29         }</text>
+    <text xml:space="preserve" x="20" y="0605"> 30      </text>
+    <text xml:space="preserve" x="20" y="0625"> 31         token planning {</text>
+    <text xml:space="preserve" x="20" y="0645"> 32             <tspan>\n*<title>The "\n*" allows none, one, or more newlines before the paragraph defined immediately below.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="0665"> 33             &lt;contractor-shall&gt; assemble \, \s+ integrate \, \s+ and \s+ test</text>
+    <text xml:space="preserve" x="20" y="0685"> 34             \s+ software \s+ &lt;binom-and&gt; \s+ hardware \, \s+ prior \s+ to \s+ </text>
+    <text xml:space="preserve" x="20" y="0705"> 35             installation \.   </text>
+    <text xml:space="preserve" x="20" y="0725"> 36      </text>
+    <text xml:space="preserve" x="20" y="0745"> 37             #{say '「' ~ $¢ ~ '」';}</text>
+    <text xml:space="preserve" x="20" y="0765"> 38         }</text>
+    <text xml:space="preserve" x="20" y="0785"> 39     </text>
+    <text xml:space="preserve" x="20" y="0805"> 40         token sme-support {</text>
+    <text xml:space="preserve" x="20" y="0825"> 41             <tspan>\n*<title>The "\n*" allows none, one, or more newlines before the paragraph defined immediately below.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="0845"> 42             &lt;contractor-shall&gt; provide \s+ :i SME :!i \s+ support \s+ to\s+ all \s+</text>
+    <text xml:space="preserve" x="20" y="0865"> 43             Joint \s+ Reliability \s+ and \s+ Maintainability \s+ Evaluation \s+</text>
+    <text xml:space="preserve" x="20" y="0885"> 44             Team \s+ \(JRMET\) \s+ activities \, \s+ as \s+ requested \s+ by \s+</text>
+    <text xml:space="preserve" x="20" y="0905"> 45             the \s+ government \.</text>
+    <text xml:space="preserve" x="20" y="0925"> 46      </text>
+    <text xml:space="preserve" x="20" y="0945"> 47             #{say '「' ~ $¢ ~ '」';}</text>
+    <text xml:space="preserve" x="20" y="0965"> 48         }</text>
+    <text xml:space="preserve" x="20" y="0985"> 49     </text>
+    <text xml:space="preserve" x="20" y="1005"> 50         token data-rights {</text>
+    <text xml:space="preserve" x="20" y="1025"> 51             <tspan>\n*<title>The "\n*" allows none, one, or more newlines before the paragraph defined immediately below.</title></tspan></text>
+    <text xml:space="preserve" x="20" y="1045"> 52             &lt;contractor-shall&gt; employ \s+ &lt;m-and-s&gt; \s+ capabilities \s+ for \s+</text>
+    <text xml:space="preserve" x="20" y="1065"> 53             the \s+ development \, \s+ test \, \s+ verification \, \s+ &lt;binom-and&gt;</text>
+    <text xml:space="preserve" x="20" y="1085"> 54             \s+ validation \s+ of \s+ the \s+ item \s+ under \s+ test \s+ and \s+</text>
+    <text xml:space="preserve" x="20" y="1105"> 55             provide \s+ [unlimited|government] \s+ purpose \s+ rights \s+ for \s+</text>
+    <text xml:space="preserve" x="20" y="1125"> 56             all \s+ &lt;m-and-s&gt; \s+ capabilities \s+ developed \s+ for \s+ this</text>
+    <text xml:space="preserve" x="20" y="1145"> 57             \s+ purpose \.</text>
+    <text xml:space="preserve" x="20" y="1165"> 58     </text>
+    <text xml:space="preserve" x="20" y="1185"> 59             #{say '「' ~ $¢ ~ '」';}</text>
+    <text xml:space="preserve" x="20" y="1205"> 60         }</text>
+    <text xml:space="preserve" x="20" y="1225"> 61     </text>
+    <text xml:space="preserve" x="20" y="1245"> 62         token contractor-shall {</text>
+    <text xml:space="preserve" x="20" y="1265"> 63             The \s+ contractor \s+ shall \s+</text>
+    <text xml:space="preserve" x="20" y="1285"> 64         }    </text>
+    <text xml:space="preserve" x="20" y="1305"> 65     </text>
+    <text xml:space="preserve" x="20" y="1325"> 66         token binom-and {</text>
+    <text xml:space="preserve" x="20" y="1345"> 67             |and</text>
+    <text xml:space="preserve" x="20" y="1365"> 68             |'&' </text>
+    <text xml:space="preserve" x="20" y="1385"> 69         }</text>
+    <text xml:space="preserve" x="20" y="1405"> 70     </text>
+    <text xml:space="preserve" x="20" y="1425"> 71         token m-and-s {</text>
+    <text xml:space="preserve" x="20" y="1445"> 72             :i M[od[eling]?]? \s* ['&'|and] \s* S[im[ulation]?]? :!i [\s '(M&S)']?</text>
+    <text xml:space="preserve" x="20" y="1465"> 73         }</text>
+    <text xml:space="preserve" x="20" y="1485"> 74     }</text>
+    <text xml:space="preserve" x="20" y="1505"> 75     </text>
+    <text xml:space="preserve" x="20" y="1525"> 76     sub MAIN($file-name) {</text>
+    <text xml:space="preserve" x="20" y="1545"> 77      </text>
+    <text xml:space="preserve" x="20" y="1565"> 78         # Slurp the file content</text>
+    <text xml:space="preserve" x="20" y="1585"> 79         my $file-content = try $file-name.IO.slurp;</text>
+    <text xml:space="preserve" x="20" y="1605"> 80         if $! {</text>
+    <text xml:space="preserve" x="20" y="1625"> 81             die "Error reading file '$file-name': $!";</text>
+    <text xml:space="preserve" x="20" y="1645"> 82         }</text>
+    <text xml:space="preserve" x="20" y="1665"> 83          </text>
+    <text xml:space="preserve" x="20" y="1685"> 84         # Validate the format of the file content against the grammar</text>
+    <text xml:space="preserve" x="20" y="1705"> 85         my $M = OTTI.parse($file-content);</text>
+    <text xml:space="preserve" x="20" y="1725"> 86          </text>
+    <text xml:space="preserve" x="20" y="1745"> 87         if $M {</text>
+    <text xml:space="preserve" x="20" y="1765"> 88             say "The contract language is valid.";</text>
+    <text xml:space="preserve" x="20" y="1785"> 89         } else {</text>
+    <text xml:space="preserve" x="20" y="1805"> 90             say "The contract language is invalid.";</text>
+    <text xml:space="preserve" x="20" y="1825"> 91         }</text>
+    <text xml:space="preserve" x="20" y="1845"> 92     }    </text>
+  </g>                                              
+                                                    
+                                                    
+</svg>                                              
+
+</body>
+</html>
+

@@ -1,0 +1,119 @@
+<!DOCTYPE html
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Code Explanation via SVG</title>
+</head>
+<body>
+ 
+<svg width="2500" height="2000"
+     viewBox="0 0 2500 2000"
+     xmlns="http://www.w3.org/2000/svg">
+ 
+  <style>
+    /* Hover blocks are initially transparent */
+    .hover-block {
+      fill: transparent;
+      transition: fill 0.2s;
+    }
+    /* On hover, slightly gray the region */
+    .hover-block:hover {
+      fill: #e0e0e0;
+    }
+    text {
+      font-family: monospace;
+      font-size: 14px;
+    }
+  </style>
+ 
+  <g id="functionDefinition">
+    <rect class="hover-block"
+          x="5" y="6"
+          width="1200" height="20">
+      <title>On prompt "[21] &gt;" of this Raku REPL session, I enter a contract pattern to
+test. I place it in a lexical "my" variable that I've named `$contract_pattern_001`.
+To that variable, I assign, with a single equals sign ("="), the regular expression defined
+between forward slashes ("//"). I anchor the expression with an opening carat ("^").
+With an opening square bracket ("["), I define a "non-capturing" group. We only want to
+be able to quantify the tokens inside the square brackets as either there, or not there.
+
+Toward the end of the non-capturing group, but still within it, you see a set of parentheses.
+These denote a capturing group. The capturing group is made optional by following the closing
+paren with a question mark ("?"). This optional, capturing group matches one or more spaces, 
+then a literal opening paren. If it matches those, it means that there is a parenthesized 
+acronym following the spelled-out words. Note that the pattern only matches the opening paren,
+but not the whole parenthesized acronym. 
+
+The fact that it captures the opening paren will come into play as we proceed past the 
+acronym.
+
+Inside the capturing group, I define the pattern "Systems Integration and Test Plan".
+I initially leave the spaces in place for readability in the regular expression, but
+with the understanding that the literal whitespace here does not match anything in the
+text under test. To ensure that there IS matching, I place an explicit whitespace, in
+the form of a backslash "s" plus ("\s+") in the literal whitespace demarcating the words.
+the literal whitespace , 
+with explicitly defined whitespace in the form of a backslash "s" plus, ("\s+") between
+each word.
+
+and an opening paren, which is escaped with a backslash. I then close the capturing
+group with a closing paren, and make the whole group optional by placing a question
+mark ("?") quantifier immediately after the closing paren.</title>
+    </rect>
+ 
+  <!--
+    1) Top-level group representing the entire function definition
+       - The rectangle extends ~570px to the right (x=5, width=570)
+       - Enough to show an obvious region to the right of the text
+  -->
+  <g id="functionDefinition">
+    <rect class="hover-block"
+          x="5" y="5"
+          width="570" height="140">
+      <title>Subroutine Definition: “myFlac”</title>
+    </rect>
+  <!--
+    2) Nested group highlighting the 'if' statement
+       - This rectangle is slightly shorter in height (covers y=35..85)
+       - Extends similarly far to the right (width=500 instead of 570)
+  -->
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="35" z="999"
+          width="500" height="50">
+      <title>If condition: checks if “arg” is greater than 0</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+  <!--
+    2) Nested group highlighting the 'contractual-element' token
+       - This rectangle is slightly shorter in height (covers y=35..85)
+       - Extends similarly far to the right (width=500 instead of 570)
+  -->
+  <g id="contractual-element-def">
+    <rect class="hover-block"
+          x="5" y="190"
+          width="570" height="140">
+      <title>Lines 10-16 comprise the contractual element block. It can contain any of the tokens referenced:
+            </title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+    <!-- Code text lines -->
+<text xml:space='preserve' x="20" y="20">[21] &gt; my $contract_pattern_001 = /^[System \s+ Integration \s+ and \s+ Test \s+ Plan ( \s+ \( )? ]? [SITP]? {} $($0 ?? ')' !! '') $/; # The REPL session will restate the pattern, if it evaluates ok.</text>
+<text xml:space='preserve' x="20" y="40">/^[System \s+ Integration \s+ and \s+ Test \s+ Plan ( \s+ \( )? ]? [SITP]? {} $($0 ?? ')' !! '') $/</text>
+<text xml:space='preserve' x="20" y="60">[22] &gt; say so 'System Integration and Test Plan' ~~ $contract_pattern_001; # I test the phrase without any parenthesized acronym. It evaluates to True, indicating successful match.</text>
+<text xml:space='preserve' x="20" y="80">True</text>
+<text xml:space='preserve' x="20" y="100">[22] &gt; say so 'System Integration and Test Plan (SITP)' ~~ $contract_pattern_001; # I test the phrase WITH the parenthetic acronym. It evaluates to True, indicating a successful match.</text>
+<text xml:space='preserve' x="20" y="120">True</text>
+<text xml:space='preserve' x="20" y="140">[22] &gt; say so 'SITP' ~~ $contract_pattern_001; # I test with ONLY the acronym. Again, it evaluates to True, which is what we want.</text>
+<text xml:space='preserve' x="20" y="160">True</text>
+<text xml:space='preserve' x="20" y="180">[22] > say so '(SITP)' ~~ $contract_pattern_001; # I test with the acronym, parenthesized, but WITHOUT the preceding phrase. It evaluates to False, which is satisfactory, because we don't want a parenthetic acronym without introduction by the spelled out name.</text>
+<text xml:space='preserve' x="20" y="200">False</text>
+  </g>
+ 
+ 
+</svg>
+ 
+</body>
+</html>

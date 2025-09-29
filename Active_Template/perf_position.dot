@@ -1,0 +1,19 @@
+digraph overlay_exact {
+  rankdir=TB;
+  nodesep=0.01;
+  ranksep=0.1;
+
+  node [shape=plaintext, fontname="Courier New", fontsize=16, margin=0, width=0, height=0, fixedsize=false];
+
+  // Overlayed rank: characters from both subgraphs appear here
+  { rank = same;
+    char0_s [label="T", fontcolor=gray];
+    char0   [label="T", fontcolor=black];
+    char1_s [label="h", fontcolor=gray];
+    char1   [label="h", fontcolor=black];
+    char2_s [label="e", fontcolor=gray];
+    char2   [label="e", fontcolor=black];
+  }
+
+  // You can repeat this for each line if needed
+}

@@ -1,0 +1,95 @@
+digraph contract_text {
+  rankdir=TB;
+  node [shape=plaintext, fontname="Courier New", fontsize=26 ];
+  nodesep=0.01         // very tight horizontal spacing
+  ranksep=-1.5           //tight vertical spacing between lines
+  clusterrank=local
+node [
+  shape=plaintext,
+  fontname="Courier New",
+  fontweight=bold,
+  fontsize=26,
+  margin=0,
+  width=0,
+  height=0,
+  fixedsize=false
+];
+  // Line 1
+  subgraph cluster_line1 {
+    style=invis
+    aluc000 [label=<<B>a</B>>];
+    aluc001 [label=<<B>b</B>>];
+    aluc002 [label=<<B>c</B>>];
+    aluc003 [label=<<B>d</B>>];
+    aluc004 [label=<<B>e</B>>];
+    aluc005 [label=<<B>f</B>>];
+    aluc006 [label=<<B>g</B>>];
+    aluc007 [label=<<B>h</B>>];
+    aluc008 [label=<<B>i</B>>];
+    aluc009 [label=<<B>j</B>>];
+    aluc010 [label=<<B>k</B>>];
+    aluc011 [label=<<B>l</B>>];
+    aluc012 [label=<<B>m</B>>];
+    aluc013 [label=<<B>n</B>>];
+    aluc014 [label=<<B>o</B>>];
+    aluc015 [label=<<B>p</B>>];
+    aluc016 [label=<<B>q</B>>];
+    aluc017 [label=<<B>r</B>>];
+    aluc018 [label=<<B>s</B>>];
+    char000 [label=<<B>t</B>>];
+    aluc020 [label=<<B>u</B>>];
+    aluc021 [label=<<B>v</B>>];
+    aluc022 [label=<<B>w</B>>];
+    aluc023 [label=<<B>x</B>>];
+    aluc024 [label=<<B>y</B>>];
+    aluc025 [label=<<B>z</B>>];
+  }
+
+  subgraph cluster_line3 {
+    style=invis
+    char052 [label=<<B>0</B>>];
+    char053 [label=<<B>1</B>>];
+    char054 [label=<<B>2</B>>];
+    char055 [label=<<B>3</B>>];
+    char056 [label=<<B>4</B>>];
+    char057 [label=<<B>5</B>>];
+    char058 [label=<<B>6</B>>];
+    char059 [label=<<B>7</B>>];
+    char060 [label=<<B>8</B>>];
+    char061 [label=<<B>9</B>>];
+  }
+
+  subgraph cluster_line2 {
+    style=invis
+    char026 [label=<<B>A</B>>];
+    char027 [label=<<B>B</B>>];
+    char028 [label=<<B>C</B>>];
+    char029 [label=<<B>D</B>>];
+    char030 [label=<<B>E</B>>];
+    char031 [label=<<B>F</B>>];
+    char032 [label=<<B>G</B>>];
+    char033 [label=<<B>H</B>>];
+    char034 [label=<<B>I</B>>];
+    char035 [label=<<B>J</B>>];
+    char036 [label=<<B>K</B>>];
+    char037 [label=<<B>L</B>>];
+    char038 [label=<<B>M</B>>];
+    char039 [label=<<B>N</B>>];
+    char040 [label=<<B>O</B>>];
+    char041 [label=<<B>P</B>>];
+    char042 [label=<<B>Q</B>>];
+    char043 [label=<<B>R</B>>];
+    char044 [label=<<B>S</B>>];
+    char045 [label=<<B>T</B>>];
+    char046 [label=<<B>U</B>>];
+    char047 [label=<<B>V</B>>];
+    char048 [label=<<B>W</B>>];
+    char049 [label=<<B>X</B>>];
+    char050 [label=<<B>Y</B>>];
+    char051 [label=<<B>Z</B>>];
+  }
+
+  aluc009 -> char052 [color="white"]
+  char052 -> char035 [color="white"]
+
+}

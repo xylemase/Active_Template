@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>OTTI Grammar Run Explanation via SVG</title>
+</head>
+<body>
+ 
+<svg width="1000" height="1780"
+     viewBox="0 0 1000 1780"
+     xmlns="http://www.w3.org/2000/svg"
+     style="background-color:white;">
+  <style>
+    
+    /* Hover blocks are initially transparent */
+    .hover-block {
+      fill: transparent;
+      transition: fill 0.2s;
+    }
+    /* On hover, slightly gray the region */
+    .hover-block:hover {
+      fill: #e0e0e0;
+    }
+    .static-block-pass {
+      fill: #008800;
+    }  
+     .static-block-fail {
+      fill: #FF0000;
+    }
+    text {
+      font-family: monospace; font-size: 14px;
+    }
+  </style>
+
+
+  <g id="entireFile">
+    <rect class="hover-block"
+          x="5" y="5"
+          width="900" height="1765">
+      <title>Lines 1-88 represent the entire run of the contract language
+checker as it parses the contract language samples given in this prototype.
+     
+The listing here is not code, but the terminal session output of the running
+program, also known as standard out (stdout). This is the desirable outcome and
+goal of enabling `Grammar: :Tracer` in the code.
+
+Although this listing is numbered here for reference within these tool tips, it
+would not be numbered in the actuality of the terminal session.
+
+The progression of the output follows the running program as it parses
+through each of the each of the contract language sample paragraphs, applying
+the appropriate grammar tokens. 
+
+Parsing involves two simultaneous courses of action on the part of the running
+code and grammar. First, the text under test is consumed, character by
+character. Second, each character is compared as to whether it fits the 
+grammar's current token.
+      </title>
+    </rect>
+  </g> 
+  <g id="entireFile">
+    <rect class="hover-block"
+          x="5" y="5"
+          width="850" height="1765">
+      <title> 
+Something to notice at this level of greatest generality is the undulating
+indentation made by the repeating pattern of a vertical bars ("|").  Each
+vertical bar, read horizontally, indicates the level of nesting into the
+grammar. 
+
+This pattern of vertical bars is interrupted near the top of the
+output by a paragraph that butts right up against the left edge. This is an
+intentional interruption of the usual output due to an instruction, in the
+code, to spit out the matched text. A tooltip closer to that paragraph explains
+that text in greater detail.
+
+Note that, apart from the left-registered paragraph described in the above 
+paragraph of this tooltip, there is a long vertical dashed line formed by a
+series of the individual vertical bars.
+
+Each of these vertical lines extends downward from the name of a token
+that is processing the text. Tokens that depend on referencing other tokens
+will show the subordinate token below and to the right, either with its own
+vertical line, or followed immediately by its sibling as each sibling takes
+over. 
+      </title>
+    </rect>
+  </g> 
+  <g id="entireFile">
+    <rect class="hover-block"
+          x="5" y="5"
+          width="850" height="1765">
+      <title> 
+As the running code exits a grammar's token, it either passes or fails the text
+compared to that point, the trace shows an asterisk vertically below the first
+character of the token name directly above.  
+
+The asterisk is horizontally followed by a space, then a color-backed "MATCH"
+or "FAIL" tag appears. The "MATCH" is always displayed on a green background, and the
+"FAIL" is always on red. If we count, for example, the number of times that 
+`contractual-element` is listed, we see 9 mentions, the last one being a red
+"FAIL", so eight successful matches. These eight successful matches correspond
+to each of the eight paragraphs in the file of examples. You can check this
+yourself in the listing of the section titled "Interactive Exposition of the
+Sample Contract Language".
+
+Another large-scale pattern to note here is that all but the last, bottom-most
+colored tag is a green "MATCH". Only the final colored tag indicates a red
+"FAIL"
+
+The red "FAIL" has only to do with the immediate token that is processing the
+code. In this case, the red "FAIL" arises because the sample file ended, and
+no more match to "contractual-element" was found. The failure causes the trace
+to fall back out to the parent token, "TOP". Under the rules of this particular
+grammar, this is ok, because the parent token referenced "contractual-element"
+with a plus-sign after it. Line 7 of the code listing under the heading
+"Interactive Code Exposition of the Grammar" says:
+
+    &lt;contractual-element&gt;+
+
+The trailing plus-sign ("+") indicates that as long as at least one 
+"contractual-element" was found, then the match succeeded. 
+      </title>
+    </rect>
+  </g> 
+  <!--
+    1) Top-level group representing the entire function definition
+       - The rectangle extends ~570px to the right (x=5, width=570)
+       - Enough to show an obvious region to the right of the text
+  -->
+  <g id="networkAccessGroup">
+    <rect class="hover-block"
+          x="5" y="12"
+          width="775" height="40">
+      <title>Lines 1 & 2 are the terminal (CMD) prompt with the command-line
+invocation of the Raku-language program that constitutes this contract language
+checker. I've split it into two lines to allow occupying a narrower column. </title>
+    </rect>
+  </g>
+  <g id="networkAccess_01_of_01">
+    <rect class="hover-block"
+          x="5" y="12"
+          width="750" height="20">
+      <title>Most of line 1 is occupied by the prompt, provided by the terminal session:
+
+    `C:\Users\marty\Projects\Active_Template\Contract_Language>`,
+
+If you're using the program/contract language checker, your prompt may look 
+similar but will be different in the path, the part delimited by backslashes
+("\"). It will end in either a greater-than symbol (">"), as shown here, or a 
+dollar sign ("$"), or possibly some other symbol.
+
+Immediately after the terminal prompt symbol, there is the word
+
+    `raku` 
+
+You, or the technician running this, would type this in at the prompt to invoke
+the raku runtime. The name of the Raku program and any parameters it takes are
+on the line following this. 
+      </title>
+
+    </rect>
+  </g>
+  <g id="networkAccess_01_of_01">
+    <rect class="hover-block"
+          x="5" y="32"
+          width="750" height="20">
+      <title>Line 2 is occupied by the continuation of the command line command started on
+line 1. In actuality, this part could be also be on the line above, but it is 
+better for this documentation to limit the rightward extent by splitting it
+onto line 2. The first name on line 2 is the "argument" to the `raku` command,
+as it is the name of the Raku program being run:
+
+    `Contract_Language_Actv_Tmplt_0001.raku`
+
+Then there is a space to delimit the second name. 
+
+Then, the second name on line 2 is an argument to the program, 
+
+    `OTTI_Contract_Language_Examples.txt`,
+
+This is the name file that contains the contract language samples.  
+
+This, then, ends the invocation, and the user, or designer of this contract
+language checker could then hit the Enter key to see the Raku language compiler
+run the contract language checker agains the contract language samples. 
+
+What follows in this trace, then, is a successful run of the contract language
+checker against a list of known good examples of contract language.
+      </title>
+
+    </rect>
+  </g>
+  <!--
+  <!--
+    2) Nested group highlighting the 'if' statement
+       - This rectangle is slightly shorter in height (covers y=35..85)
+       - Extends similarly far to the right (width=500 instead of 570)
+  -->
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="50"
+          width="775" height="20">
+      <title>Line 3 indicates that the trace has entered the "TOP"
+token. The name "TOP" is conventional for the first, topmost token of a
+grammar. A vertical, dashed line that runs from below the first letter, the
+"T" in TOP, downward to line 86, shows that the processing, even if it extends
+deeper into the grammar, is still within TOP, all the way to the finish of the
+grammar.</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+  <g>
+    <rect class="hover-block"
+          x="5" y="70"
+          width="775" height="20">
+      <title>Line 4 indicates that the trace has entered the
+"contractual-element" token. This means that the text, at this point in the 
+file being tested, matches the token defined under that name. The vertical, 
+dashed line that runs from the first letter, "c", downward to line 13, shows
+that the processing, even if it extends
+deeper into the grammar, is within "contractual-element" token.</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+  <g>
+    <rect class="hover-block"
+          x="5" y="90"
+          width="775" height="20">
+      <title>This line, 5, indicates that the trace has entered the
+"network-access" token. the vertical, dashed line that runs from the first
+letter, "n", downward to line 12, shows that the processing, even if it extends
+deeper into the grammar, is within the "network-access" token.</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+  <g>
+    <rect class="hover-block"
+          x="5" y="110"
+          width="775" height="20">
+      <title>This line, 6, indicates that the trace has entered the
+"contractor-shall" token. This token has no subordinates, so it exits
+after one line in the trace.</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+  <g>
+    <rect class="hover-block"
+          x="5" y="130"
+          width="775" height="20">
+      <title>This line, 7, shows a successful match, and spits out the first
+few characters of the text that it matched. In this case, the matching pattern,
+and so, the text it matched, is short enough to be wholly displayed at the exit
+of the token.</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="150"
+          width="750" height="80">
+      <title>Lines 8 through 11 are an exception to the normal output of 
+vertical lines and green and red tags from Grammar::Tracer output. 
+This is because lines 8-11 are not a product of Grammar::Tracer, but are an
+additional layer of diagnostic, furnished by the code, 
+
+    `{say '「' ~ $¢ ~ '」';}`
+
+This code is embedded in the `&lt;network-access&gt;` token. You can reference
+this line of code, and an explication of each character in it, in context at
+line 28 of the contract language checker code sample. The code is intended to
+write out (or "say") the entire match of the token. The placement of the 
+snippet in the token, and t
+in the 
+
+I include this diagnostic code because I want, or need to see the entire
+matched text found by token `&lt;network access&gt;`. The green MATCH line that
+follows on line 12 (the finsh line for `&lt;network access&gt;`, gives the same
+output, but truncated. Line 12 is the output of the `use Grammar::Tracer`
+library that was included in the contract language checker code.
+
+Having the output of this snippet of code in the context of the Grammar::Tracer
+output both augments, and is augmented by, the Grammar::Tracer output. The code
+snippet augments the Grammar::Tracer output by showing the entire match. The
+output occurring just before the Grammar::Tracer output of a successful exit
+from the `contractor-shall` token fixes the position of that match in the 
+overall parsing flow.
+
+Note that at the start of the output, there is what appears to be a nonsense
+string: pi, capital C-cedilla, lowercase i circumflex accent ("πÇî"), and at
+the end a similar nonsense string: pi, capital C-cedilla, lowercase i grave
+accent ("πÇì").
+
+These apparent nonsense strings are the output of '「' and '」', which are
+both Unicode characters. Nonsense strings like this are the way that the more
+complex Unicode characters appear in Windows terminal sessions: DOS, CMD, &
+PowerShell, because those Windows terminal sessions don't work properly with
+Unicode characters.</title>
+    </rect>
+    <!-- No extra text here — the rectangle only highlights existing lines -->
+  </g>
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="230"
+          width="775" height="20">
+      <title>Line 12 shows the successful completion and match of the 
+`network-access` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="250"
+          width="775" height="20">
+      <title>Line 13 shows the successful completion and match of the 
+`contractual-element` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="270"
+          width="775" height="20">
+      <title>Line 14 shows entering a new instance of the `contractual-element` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="290"
+          width="775" height="20">
+      <title>Line 15 shows entering a new instance of the `planning` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="310"
+          width="775" height="20">
+      <title>Line 16 shows entering a new instance of the `contractor-shall` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="330"
+          width="775" height="20">
+      <title>Line 17 shows the successful completion and match of the 
+`contractor-shall` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="350"
+          width="775" height="20">
+      <title>Line 18 shows entering a new instance of the `binom-and` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="370"
+          width="775" height="20">
+      <title>Line 19 shows the successful completion and match of the 
+`binom-and` token, being satisfied by the spelled-out "and".
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="390"
+          width="775" height="20">
+      <title>Line 20 shows the successful completion and match of the 
+`planning` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="410"
+          width="775" height="20">
+      <title>Line 21 shows the successful completion and match of the 
+`contractual-element` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="430"
+          width="775" height="20">
+      <title>Line 22 shows entering a new instance of the `contractual-element` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="450"
+          width="775" height="20">
+      <title>Line 23 shows entering a new instance of the `planning` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="470"
+          width="775" height="20">
+      <title>Line 24 shows entering a new instance of the `contractor-shall` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="490"
+          width="775" height="20">
+      <title>Line 25 shows the successful completion and match of the 
+`contractor-shall` token, being satisfied by the string "the contractor shall ".
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="510"
+          width="775" height="20">
+      <title>Line 26 shows entering a new instance of the `binom-and` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="530"
+          width="775" height="20">
+      <title>Line 27 shows the successful completion and match of the 
+`binom-and` token, being satisfied by the escaped ampersand ("\&").
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="550"
+          width="775" height="20">
+      <title>Line 28 shows the successful completion and match of the 
+`planning` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="570"
+          width="775" height="20">
+      <title>Line 29 shows the successful completion and match of the 
+`contractual-element` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="590"
+          width="775" height="20">
+      <title>Line 30 shows entering a new instance of the `contractual-element` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="610"
+          width="775" height="20">
+      <title>Line 31 shows entering a new instance of the `sme-support` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="630"
+          width="775" height="20">
+      <title>Line 32 shows entering a new instance of the `contractor-shall` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="650"
+          width="775" height="20">
+      <title>Line 33 shows the successful completion and match of the 
+`contractor-shall` token, being satisfied by the string "the contractor shall ".
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="670"
+          width="775" height="20">
+      <title>Line 34 shows the successful completion and match of the 
+`sme-support` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="690"
+          width="775" height="20">
+      <title>Line 35 shows the successful completion and match of the 
+`contractual-element` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="710"
+          width="775" height="20">
+      <title>Line 36 shows entering a new instance of the `contractual-element` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="730"
+          width="775" height="20">
+      <title>Line 37 shows entering the first instance of the `data-rights` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="750"
+          width="775" height="20">
+      <title>Line 38 shows entering a new instance of the `contractor-shall` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="770"
+          width="775" height="20">
+      <title>Line 39 shows the successful completion and match of the 
+`contractor-shall` token, being satisfied by the string "the contractor shall ".
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="790"
+          width="775" height="20">
+      <title>Line 40 shows entering the first instance of the `m-and-s` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="810"
+          width="775" height="20">
+      <title>Line 41 shows the successful completion and match of the 
+`m-and-s` token, being satisfied by the string "M&S". 
+The glyph ampersand ("&") is escaped, for restatement, by a 
+preceding backslash ("\&"). This instance corresponds to line
+16 of the contract language examples code listing. You can see
+there that the ampersand is bare in the sample copy. 
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="830"
+          width="775" height="20">
+      <title>Line 42 shows entering a new instance of the `binom-and` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="850"
+          width="775" height="20">
+      <title>Line 43 shows the successful completion and match of the 
+`binom-and` token, being satisfied by the "and", written out.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="870"
+          width="775" height="20">
+      <title>Line 44 shows entering a new instance of the `m-and-s` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="890"
+          width="775" height="20">
+      <title>Line 45 shows the successful completion and match of the 
+`m-and-s` token, being satisfied by the string "M&S". 
+The glyph ampersand ("&") is escaped, for restatement, by a 
+preceding backslash ("\&"). This instance corresponds to line
+18 of the contract language examples code listing. You can see
+there that the ampersand is bare in the sample copy. 
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="910"
+          width="775" height="20">
+      <title>Line 46 shows the successful completion and match of the 
+`data-rights` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="930"
+          width="775" height="20">
+      <title>Line 47 shows the successful completion and match of the 
+`contractual-element` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="950"
+          width="775" height="20">
+      <title>Line 48 shows entering a new instance of the `contractual-element` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="970"
+          width="775" height="20">
+      <title>Line 49 shows entering a new instance of the `data-rights` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="990"
+          width="775" height="20">
+      <title>Line 50 shows entering a new instance of the `contractor-shall` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1010"
+          width="775" height="20">
+      <title>Line 51 shows the successful completion and match of the 
+`contractor-shall` token, being satisfied by the string "the contractor shall ".
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1030"
+          width="775" height="20">
+      <title>Line 52 shows entering a new instance of the `m-and-s` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1050"
+          width="775" height="20">
+      <title>Line 53 shows the successful completion and match of the 
+`m-and-s` token, being satisfied by the string "modeling and simulation". 
+note that none of the letters in this are escaped, for restatement, because 
+they are all literal match characters. This instance corresponds to line
+20 of the contract language examples code listing.</title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1070"
+          width="775" height="20">
+      <title>Line 54 shows entering a new instance of the `binom-and` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1090"
+          width="775" height="20">
+      <title>Line 55 shows the successful completion and match of the `binom-and`
+token, being satisfied by the "and", written out. This instance of match 
+corresponds to line 21 of the contract language examples code listing, 
+specifically to the binomial pair: "verification, and validation".
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1110"
+          width="775" height="20">
+      <title>Line 56 shows entering a new instance of the `m-and-s` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1130"
+          width="775" height="20">
+      <title>Line 57 shows the successful completion and match of the 
+`m-and-s` token, being satisfied by the string "mod & sim". 
+The glyph ampersand ("&") is escaped, for restatement, by a 
+preceding backslash ("\&"). This instance corresponds to line
+25 of the contract language examples code listing. You can see
+there that the ampersand is bare in the sample copy. 
+
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1150"
+          width="775" height="20">
+      <title>Line 58 shows the successful completion and match of the 
+`data-rights` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1170"
+          width="775" height="20">
+      <title>Line 59 shows the successful completion and match of the 
+`contractual-element` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1190"
+          width="775" height="20">
+      <title>Line 60 shows entering a new instance of the `contractual-element` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1210"
+          width="775" height="20">
+      <title>Line 61 shows entering a new instance of the `data-rights` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1230"
+          width="775" height="20">
+      <title>Line 62 shows entering a new instance of the `contractor-shall` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1250"
+          width="775" height="20">
+      <title>Line 63 shows the successful completion and match of the 
+`contractor-shall` token, being satisfied by the string "the contractor shall ".
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1270"
+          width="775" height="20">
+      <title>Line 64 shows entering a new instance of the `m-and-s` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1290"
+          width="775" height="20">
+      <title>Line 65 shows the successful completion and match of the 
+`m-and-s` token, being satisfied by the string "m & s". 
+The glyph ampersand ("&") is escaped, for restatement, by a 
+preceding backslash ("\&"). This instance corresponds to line
+27 of the contract language examples code listing. You can see
+there that the ampersand is bare in the sample copy.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1310"
+          width="775" height="20">
+      <title>Line 66 shows entering a new instance of the `binom-and` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1330"
+          width="775" height="20">
+      <title>Line 67 shows the successful completion and match of the 
+`binom-and` token, being satisfied by the "and", written out.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1350"
+          width="775" height="20">
+      <title>Line 68 shows entering a new instance of the `m-and-s` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1370"
+          width="775" height="20">
+      <title>Line 69 shows the successful completion and match of the 
+`m-and-s` token, being satisfied by the string "m & s". 
+The glyph ampersand ("&") is escaped, for restatement, by a 
+preceding backslash ("\&"). This instance corresponds to line
+18 of the contract language examples code listing. You can see
+there that the ampersand is bare in the sample copy.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1390"
+          width="775" height="20">
+      <title>Line 70 shows the successful completion and match of the 
+`data-rights` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1410"
+          width="775" height="20">
+      <title>Line 71 shows the successful completion and match of the 
+`contractual-element` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1430"
+          width="775" height="20">
+      <title>Line 72 shows entering a new instance of the `contractual-element` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1450"
+          width="775" height="20">
+      <title>Line 73 shows entering a new instance of the `data-rights` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1470"
+          width="775" height="20">
+      <title>Line 74 shows entering a new instance of the `contractor-shall` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1490"
+          width="775" height="20">
+      <title>Line 75 shows the successful completion and match of the 
+`contractor-shall` token, being satisfied by the string "the contractor shall ".
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1510"
+          width="775" height="20">
+      <title>Line 76 shows entering a new instance of the `m-and-s` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1530"
+          width="775" height="20">
+      <title>Line 77 shows the successful completion and match of the 
+`m-and-s` token, being satisfied by the string "modeling and simulation (M&S)". 
+The glyph ampersand ("&") is escaped, for restatement, by a 
+preceding backslash ("\&"). This instance corresponds to line
+30 of the contract language examples code listing.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1550"
+          width="775" height="20">
+      <title>Line 78 shows entering a new instance of the `binom-and` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1570"
+          width="775" height="20">
+      <title>Line 79 shows the successful completion and match of the 
+`binom-and` token, being satisfied by the "and", written out.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1590"
+          width="775" height="20">
+      <title>Line 80 shows entering a new instance of the `m-and-s` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1610"
+          width="775" height="20">
+      <title>Line 81 shows the successful completion and match of the 
+`m-and-s` token, being satisfied by the string "M&S". 
+The glyph ampersand ("&") is escaped, for restatement, by a 
+preceding backslash ("\&"). This instance corresponds to line
+32 of the contract language examples code listing. You can see
+there that the ampersand is bare in the sample copy..
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1630"
+          width="775" height="20">
+      <title>Line 82 shows the successful completion and match of the 
+`data-rights` token.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1650"
+          width="775" height="20">
+      <title>Line 83 shows the successful completion and match of the 
+`contractual-element` token.
+      </title>
+    </rect>
+  </g>  
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1670"
+          width="775" height="20">
+      <title>Line 84 shows an attempt to enter a new instance of the `contractual-
+element` token. This attempt will not succeed, as evidenced by the red-
+flagged line 85, next.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1690"
+          width="775" height="20">
+      <title>Line 85 shows a failure to have matched some part of the `contractual-
+element` token. Because of the plus sign ("+") at the end of line 7 of
+the grammar, which signifies "at least one", this this element requires
+only at least 1 match, and that match and more have been made, the failure
+indicated by this red fail flag is not fatal to matching the whole
+grammar.
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1710"
+          width="775" height="20">
+      <title>Line 86 shows the successful completion and match of the 
+`TOP` token, and therefore, of the entire grammar. Despite the red "fail"
+flag on the last line, the entire grammar has matched the sample file. 
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1730"
+          width="775" height="20">
+      <title>Line 87 displays the output of line 88 of the grammar listing, 
+`say "The contract language is valid.";`           
+      </title>
+    </rect>
+  </g>  
+
+  <g id="ifStatement">
+    <rect class="hover-block"
+          x="5" y="1750"
+          width="775" height="20">
+      <title>Line 88 shows the system prompt as the program has finished.
+      </title>
+    </rect>
+  </g>  
+  </title>
+    </rect>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="133"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="redHighLight">
+    <rect class="static-block-pass"
+          x="142" y="233"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="119" y="253"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="333"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="373"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="143" y="393"
+          width="40" height="18">
+    </rect>
+   </g> 
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="119" y="413"
+          width="40" height="18">
+    </rect>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="493"
+          width="40" height="18">
+    </rect>
+   </g>  
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="533"
+          width="40" height="18">
+    </rect>
+   </g>  
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="143" y="553"
+          width="40" height="18">
+    </rect>
+   </g> 
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="119" y="573"
+          width="40" height="18">
+    </rect>
+   </g> 
+
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="653"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="143" y="673"
+          width="40" height="18">
+    </rect>
+   </g> 
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="119" y="693"
+          width="40" height="18">
+    </rect>
+   </g> 
+
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="773"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="813"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="853"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="893"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="143" y="913"
+          width="40" height="18">
+    </rect>
+   </g> 
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="119" y="933"
+          width="40" height="18">
+    </rect>
+   </g> 
+
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="1013"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="1053"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="1093"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="1133"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="143" y="1153"
+          width="40" height="18">
+    </rect>
+   </g> 
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="119" y="1173"
+          width="40" height="18">
+    </rect>
+   </g> 
+
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="1253"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="1293"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="1333"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="1373"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="143" y="1393"
+          width="40" height="18">
+    </rect>
+   </g> 
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="119" y="1413"
+          width="40" height="18">
+    </rect>
+   </g> 
+
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="1493"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="1533"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="1573"
+          width="40" height="18">
+    </rect>
+   </g>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="166" y="1613"
+          width="40" height="18">
+    </rect>
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="143" y="1633"
+          width="40" height="18">
+    </rect>
+   </g> 
+   <g id="greenHighLight">
+    <rect class="static-block-pass"
+          x="119" y="1653"
+          width="40" height="18">
+    </rect>
+   </g> 
+
+    <g id="redHighLight">
+    <rect class="static-block-fail"
+          x="120" y="1693"
+          width="30" height="18">
+    </rect>
+   </g>
+ 
+    <!-- Code text lines -->
+ 
+  </g>
+  <text fill="black" xml:space='preserve' x="20" y="0025">  1     C:\Users\marty\Projects\Active_Template\Contract_Language&gt;raku</text>
+  <text fill="black" xml:space='preserve' x="20" y="0045">  2     Contract_Language_Actv_Tmplt_0001.raku OTTI_Contract_Language_Examples.txt</text>
+  <text fill="black" xml:space='preserve' x="20" y="0065">  3     TOP</text>
+  <text fill="black" xml:space='preserve' x="20" y="0085">  4     |  contractual-element</text>
+  <text fill="black" xml:space='preserve' x="20" y="0105">  5     |  |  network-access</text>
+  <text fill="black" xml:space='preserve' x="20" y="0125">  6     |  |  |  contractor-shall</text>
+  <text fill="black" xml:space='preserve' x="20" y="0145">  7     |  |  |  * MATCH "The contractor shall "</text>
+  <text fill="black" xml:space='preserve' x="20" y="0165">  8     πÇîThe contractor shall grant government and associated support contractors access</text>
+  <text fill="black" xml:space='preserve' x="20" y="0185">  9     to networks, test software, simulation tools, and engineering models utilized</text>
+  <text fill="black" xml:space='preserve' x="20" y="0205"> 10     in the test program upon contract initiation and throughout the system</text>
+  <text fill="black" xml:space='preserve' x="20" y="0225"> 11     lifecycle.πÇì</text>
+  <text fill="black" xml:space='preserve' x="20" y="0245"> 12     |  |  * MATCH "The contractor shall grant government and associated s"</text>
+  <text fill="black" xml:space='preserve' x="20" y="0265"> 13     |  * MATCH "The contractor shall grant government and associated supp"</text>
+  <text fill="black" xml:space='preserve' x="20" y="0285"> 14     |  contractual-element</text>
+  <text fill="black" xml:space='preserve' x="20" y="0305"> 15     |  |  planning</text>
+  <text fill="black" xml:space='preserve' x="20" y="0325"> 16     |  |  |  contractor-shall</text>
+  <text fill="black" xml:space='preserve' x="20" y="0345"> 17     |  |  |  * MATCH "The contractor shall "</text>
+  <text fill="black" xml:space='preserve' x="20" y="0365"> 18     |  |  |  binom-and</text>
+  <text fill="black" xml:space='preserve' x="20" y="0385"> 19     |  |  |  * MATCH "and"</text>
+  <text fill="black" xml:space='preserve' x="20" y="0405"> 20     |  |  * MATCH "\n\nThe contractor shall assemble, integrate, and test s"</text>
+  <text fill="black" xml:space='preserve' x="20" y="0425"> 21     |  * MATCH "\n\nThe contractor shall assemble, integrate, and test soft"</text>
+  <text fill="black" xml:space='preserve' x="20" y="0445"> 22     |  contractual-element</text>
+  <text fill="black" xml:space='preserve' x="20" y="0465"> 23     |  |  planning</text>
+  <text fill="black" xml:space='preserve' x="20" y="0485"> 24     |  |  |  contractor-shall</text>
+  <text fill="black" xml:space='preserve' x="20" y="0505"> 25     |  |  |  * MATCH "The contractor shall "</text>
+  <text fill="black" xml:space='preserve' x="20" y="0525"> 26     |  |  |  binom-and</text>
+  <text fill="black" xml:space='preserve' x="20" y="0545"> 27     |  |  |  * MATCH "\&"</text>
+  <text fill="black" xml:space='preserve' x="20" y="0565"> 28     |  |  * MATCH "\n\nThe contractor shall assemble, integrate, and test s"</text>
+  <text fill="black" xml:space='preserve' x="20" y="0585"> 29     |  * MATCH "\n\nThe contractor shall assemble, integrate, and test soft"</text>
+  <text fill="black" xml:space='preserve' x="20" y="0605"> 30     |  contractual-element</text>
+  <text fill="black" xml:space='preserve' x="20" y="0625"> 31     |  |  sme-support</text>
+  <text fill="black" xml:space='preserve' x="20" y="0645"> 32     |  |  |  contractor-shall</text>
+  <text fill="black" xml:space='preserve' x="20" y="0665"> 33     |  |  |  * MATCH "The contractor shall "</text>
+  <text fill="black" xml:space='preserve' x="20" y="0685"> 34     |  |  * MATCH "\n\nThe contractor shall provide SME support to all Join"</text>
+  <text fill="black" xml:space='preserve' x="20" y="0705"> 35     |  * MATCH "\n\nThe contractor shall provide SME support to all Joint R"</text>
+  <text fill="black" xml:space='preserve' x="20" y="0725"> 36     |  contractual-element</text>
+  <text fill="black" xml:space='preserve' x="20" y="0745"> 37     |  |  data-rights</text>
+  <text fill="black" xml:space='preserve' x="20" y="0765"> 38     |  |  |  contractor-shall</text>
+  <text fill="black" xml:space='preserve' x="20" y="0785"> 39     |  |  |  * MATCH "The contractor shall "</text>
+  <text fill="black" xml:space='preserve' x="20" y="0805"> 40     |  |  |  m-and-s</text>
+  <text fill="black" xml:space='preserve' x="20" y="0825"> 41     |  |  |  * MATCH "M\&S"</text>
+  <text fill="black" xml:space='preserve' x="20" y="0845"> 42     |  |  |  binom-and</text>
+  <text fill="black" xml:space='preserve' x="20" y="0865"> 43     |  |  |  * MATCH "and"</text>
+  <text fill="black" xml:space='preserve' x="20" y="0885"> 44     |  |  |  m-and-s</text>
+  <text fill="black" xml:space='preserve' x="20" y="0905"> 45     |  |  |  * MATCH "M\&S"</text>
+  <text fill="black" xml:space='preserve' x="20" y="0925"> 46     |  |  * MATCH "\n\nThe contractor shall employ M\&S capabilities for the"</text>
+  <text fill="black" xml:space='preserve' x="20" y="0945"> 47     |  * MATCH "\n\nThe contractor shall employ M\&S capabilities for the de"</text>
+  <text fill="black" xml:space='preserve' x="20" y="0965"> 48     |  contractual-element</text>
+  <text fill="black" xml:space='preserve' x="20" y="0985"> 49     |  |  data-rights</text>
+  <text fill="black" xml:space='preserve' x="20" y="1005"> 50     |  |  |  contractor-shall</text>
+  <text fill="black" xml:space='preserve' x="20" y="1025"> 51     |  |  |  * MATCH "The contractor shall "</text>
+  <text fill="black" xml:space='preserve' x="20" y="1045"> 52     |  |  |  m-and-s</text>
+  <text fill="black" xml:space='preserve' x="20" y="1065"> 53     |  |  |  * MATCH "modeling and simulation"</text>
+  <text fill="black" xml:space='preserve' x="20" y="1085"> 54     |  |  |  binom-and</text>
+  <text fill="black" xml:space='preserve' x="20" y="1105"> 55     |  |  |  * MATCH "and"</text>
+  <text fill="black" xml:space='preserve' x="20" y="1125"> 56     |  |  |  m-and-s</text>
+  <text fill="black" xml:space='preserve' x="20" y="1145"> 57     |  |  |  * MATCH "mod \& sim"</text>
+  <text fill="black" xml:space='preserve' x="20" y="1165"> 58     |  |  * MATCH "\n\nThe contractor shall employ modeling and simulation "</text>
+  <text fill="black" xml:space='preserve' x="20" y="1185"> 59     |  * MATCH "\n\nThe contractor shall employ modeling and simulation cap"</text>
+  <text fill="black" xml:space='preserve' x="20" y="1205"> 60     |  contractual-element</text>
+  <text fill="black" xml:space='preserve' x="20" y="1225"> 61     |  |  data-rights</text>
+  <text fill="black" xml:space='preserve' x="20" y="1245"> 62     |  |  |  contractor-shall</text>
+  <text fill="black" xml:space='preserve' x="20" y="1265"> 63     |  |  |  * MATCH "The contractor shall "</text>
+  <text fill="black" xml:space='preserve' x="20" y="1285"> 64     |  |  |  m-and-s</text>
+  <text fill="black" xml:space='preserve' x="20" y="1305"> 65     |  |  |  * MATCH "mod and sim"</text>
+  <text fill="black" xml:space='preserve' x="20" y="1325"> 66     |  |  |  binom-and</text>
+  <text fill="black" xml:space='preserve' x="20" y="1345"> 67     |  |  |  * MATCH "and"</text>
+  <text fill="black" xml:space='preserve' x="20" y="1365"> 68     |  |  |  m-and-s</text>
+  <text fill="black" xml:space='preserve' x="20" y="1385"> 69     |  |  |  * MATCH "m \& s"</text>
+  <text fill="black" xml:space='preserve' x="20" y="1405"> 70     |  |  |  * MATCH "\n\nThe contractor shall employ mod and sim capabilities"</text>
+  <text fill="black" xml:space='preserve' x="20" y="1425"> 71     |  * MATCH "\n\nThe contractor shall employ mod and sim capabilities fo"</text>
+  <text fill="black" xml:space='preserve' x="20" y="1445"> 72     |  contractual-element</text>
+  <text fill="black" xml:space='preserve' x="20" y="1465"> 73     |  |  data-rights</text>
+  <text fill="black" xml:space='preserve' x="20" y="1485"> 74     |  |  |  contractor-shall</text>
+  <text fill="black" xml:space='preserve' x="20" y="1505"> 75     |  |  |  * MATCH "The contractor shall "</text>
+  <text fill="black" xml:space='preserve' x="20" y="1525"> 76     |  |  |  m-and-s</text>
+  <text fill="black" xml:space='preserve' x="20" y="1545"> 77     |  |  |  * MATCH "modeling and simulation (M\&S)"</text>
+  <text fill="black" xml:space='preserve' x="20" y="1565"> 78     |  |  |  binom-and</text>
+  <text fill="black" xml:space='preserve' x="20" y="1585"> 79     |  |  |  * MATCH "and"</text>
+  <text fill="black" xml:space='preserve' x="20" y="1605"> 80     |  |  |  m-and-s</text>
+  <text fill="black" xml:space='preserve' x="20" y="1625"> 81     |  |  |  * MATCH "M\&S"</text>
+  <text fill="black" xml:space='preserve' x="20" y="1645"> 82     |  |  * MATCH "\n\nThe contractor shall employ modeling and simulation "</text>
+  <text fill="black" xml:space='preserve' x="20" y="1665"> 83     |  * MATCH "\n\nThe contractor shall employ modeling and simulation (M\&"</text>
+  <text fill="black" xml:space='preserve' x="20" y="1685"> 84     |  contractual-element</text>
+  <text fill="black" xml:space='preserve' x="20" y="1705"> 85     |  * FAIL</text>
+  <text fill="black" xml:space='preserve' x="20" y="1725"> 86     * MATCH "The contractor shall grant government and associated support"</text>
+  <text fill="black" xml:space='preserve' x="20" y="1745"> 87     The contract language is valid.</text>
+  <text fill="black" xml:space='preserve' x="20" y="1765"> 88     C:\Users\marty\Projects\Active_Template\Contract_Language></text>
+</svg>                                                    
+                                                   
+</body>                                            
+</html>

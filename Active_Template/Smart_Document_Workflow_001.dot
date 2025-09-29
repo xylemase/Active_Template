@@ -1,0 +1,40 @@
+strict digraph "main"
+{
+    layout="dot";
+    fontname="Arial"
+    rankdir="TB";
+    //splines="ortho";
+    ranksep=1.5;
+    fillcolor=white;
+    style=filled
+    shape="rect"
+
+    node[ shape="ellipse"; style = filled; fillcolor = white; ];
+
+    rank = same; 
+    drracket [label="Dr. Racket"]
+    llm [label="ChatGPT\n(or other)"]
+    ex_dr_racket_html_doc
+    fully_css_styled_racket_html_doc
+    cl_scribble
+    find_gt_lt [label="/><"]
+    replace_gt_lt [label=":%s//>^M</g" tooltip="This is the vim colon command that interposes a newline between tag end and tag begin."]
+    plus_plus_style_param [label="++style" tooltip="The \"++style\" command line parameter to the \"scribble\" command."]   
+    interactive_text_svgs
+    subgraph cluster_manual_action {
+         label="manual actions"
+         css_additions_in_rkt [label="manual css\nadditions to .rkt"]
+    }
+    homegrown_tool
+    star_dot_css [label="*.css"]
+    gvim [label="GVim" tooltip="This is the Graphical Vim Editor on MS Windows, or Linux. You could also use other Vims such as Macintosh MVim, or just plain Vim in the command line."]
+    rkt_file [label="*.rkt file" tooltip="We use the rkt vs. the scrbl format, because the former can be opened and read by humans, edited, and changes saved back, in an editor other than Dr. Racket. Other editors, such as GVim, sometimes have advantages over Dr. Racket editor. Actual .scrbl files have sections that are either in binary or have large sections that are not human readable or editable."] 
+    
+    rkt_file -> {drracket; cl_scribble}
+    drracket -> {rkt_file; html_doc}    
+    {cl_scribble;star_dot_css} -> plus_plus_style_param
+    plus_plus_style_param -> ex_dr_racket_html_doc
+    ex_dr_racket_html_doc -> gvim -> find_gt_lt -> replace_gt_lt
+    llm -> llm [tooltip="refinement of prompt"]
+    llm -> star_dot_css
+    }

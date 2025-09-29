@@ -1,0 +1,81 @@
+[1mTOP[0m
+|  [1mcontractual-element[0m
+|  |  [1mnetwork-access[0m
+|  |  |  [1mcontractor-shall[0m
+|  |  |  * [37;42mMATCH[0m[37m "The contractor shall "[0m
+|  |  * [37;42mMATCH[0m[37m "The contractor shall grant government and associated s"[0m
+|  * [37;42mMATCH[0m[37m "The contractor shall grant government and associated supp"[0m
+|  [1mcontractual-element[0m
+|  |  [1mplanning[0m
+|  |  |  [1mcontractor-shall[0m
+|  |  |  * [37;42mMATCH[0m[37m "The contractor shall "[0m
+|  |  |  [1mconj-and[0m
+|  |  |  * [37;42mMATCH[0m[37m "and"[0m
+|  |  * [37;42mMATCH[0m[37m "\n\nThe contractor shall assemble, integrate, and test s"[0m
+|  * [37;42mMATCH[0m[37m "\n\nThe contractor shall assemble, integrate, and test soft"[0m
+|  [1mcontractual-element[0m
+|  |  [1mplanning[0m
+|  |  |  [1mcontractor-shall[0m
+|  |  |  * [37;42mMATCH[0m[37m "The contractor shall "[0m
+|  |  |  [1mconj-and[0m
+|  |  |  * [37;42mMATCH[0m[37m "\&"[0m
+|  |  * [37;42mMATCH[0m[37m "\n\nThe contractor shall assemble, integrate, and test s"[0m
+|  * [37;42mMATCH[0m[37m "\n\nThe contractor shall assemble, integrate, and test soft"[0m
+|  [1mcontractual-element[0m
+|  |  [1msme-support[0m
+|  |  |  [1mcontractor-shall[0m
+|  |  |  * [37;42mMATCH[0m[37m "The contractor shall "[0m
+|  |  * [37;42mMATCH[0m[37m "\n\nThe contractor shall provide SME support to all Join"[0m
+|  * [37;42mMATCH[0m[37m "\n\nThe contractor shall provide SME support to all Joint R"[0m
+|  [1mcontractual-element[0m
+|  |  [1mdata-rights[0m
+|  |  |  [1mcontractor-shall[0m
+|  |  |  * [37;42mMATCH[0m[37m "The contractor shall "[0m
+|  |  |  [1mm-and-s[0m
+|  |  |  * [37;42mMATCH[0m[37m "M\&S"[0m
+|  |  |  [1mconj-and[0m
+|  |  |  * [37;42mMATCH[0m[37m "and"[0m
+|  |  |  [1mm-and-s[0m
+|  |  |  * [37;42mMATCH[0m[37m "M\&S"[0m
+|  |  * [37;42mMATCH[0m[37m "\n\nThe contractor shall employ M\&S capabilities for the"[0m
+|  * [37;42mMATCH[0m[37m "\n\nThe contractor shall employ M\&S capabilities for the de"[0m
+|  [1mcontractual-element[0m
+|  |  [1mdata-rights[0m
+|  |  |  [1mcontractor-shall[0m
+|  |  |  * [37;42mMATCH[0m[37m "The contractor shall "[0m
+|  |  |  [1mm-and-s[0m
+|  |  |  * [37;42mMATCH[0m[37m "modeling and simulation"[0m
+|  |  |  [1mconj-and[0m
+|  |  |  * [37;42mMATCH[0m[37m "and"[0m
+|  |  |  [1mm-and-s[0m
+|  |  |  * [37;42mMATCH[0m[37m "mod \& sim"[0m
+|  |  * [37;42mMATCH[0m[37m "\n\nThe contractor shall employ modeling and simulation "[0m
+|  * [37;42mMATCH[0m[37m "\n\nThe contractor shall employ modeling and simulation cap"[0m
+|  [1mcontractual-element[0m
+|  |  [1mdata-rights[0m
+|  |  |  [1mcontractor-shall[0m
+|  |  |  * [37;42mMATCH[0m[37m "The contractor shall "[0m
+|  |  |  [1mm-and-s[0m
+|  |  |  * [37;42mMATCH[0m[37m "mod and sim"[0m
+|  |  |  [1mconj-and[0m
+|  |  |  * [37;42mMATCH[0m[37m "and"[0m
+|  |  |  [1mm-and-s[0m
+|  |  |  * [37;42mMATCH[0m[37m "m \& s"[0m
+|  |  * [37;42mMATCH[0m[37m "\n\nThe contractor shall employ mod and sim capabilities"[0m
+|  * [37;42mMATCH[0m[37m "\n\nThe contractor shall employ mod and sim capabilities fo"[0m
+|  [1mcontractual-element[0m
+|  |  [1mdata-rights[0m
+|  |  |  [1mcontractor-shall[0m
+|  |  |  * [37;42mMATCH[0m[37m "The contractor shall "[0m
+|  |  |  [1mm-and-s[0m
+|  |  |  * [37;42mMATCH[0m[37m "modeling and simulation (M\&S)"[0m
+|  |  |  [1mconj-and[0m
+|  |  |  * [37;42mMATCH[0m[37m "and"[0m
+|  |  |  [1mm-and-s[0m
+|  |  |  * [37;42mMATCH[0m[37m "M\&S"[0m
+|  |  * [37;42mMATCH[0m[37m "\n\nThe contractor shall employ modeling and simulation "[0m
+|  * [37;42mMATCH[0m[37m "\n\nThe contractor shall employ modeling and simulation (M\&"[0m
+|  [1mcontractual-element[0m
+|  * [37;41mFAIL[0m
+* [37;42mMATCH[0m[37m "The contractor shall grant government and associated support"[0m
+The contract language is valid.
